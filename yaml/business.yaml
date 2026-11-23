@@ -2503,6 +2503,19 @@ paths:
       tags:
         - Cards
       parameters:
+        - name: created_after
+          in: query
+          required: false
+          description: |-
+            Retrieves cards with `created_at` > `created_after`.
+            Must be earlier than `created_before`, or the current date and time if `created_before` is not specified.
+
+            Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+            The time component is optional — if you omit it, it defaults to `T00:00:00.000000Z`.
+          schema:
+            type: string
+            format: date-time
+          example: '2025-10-15T14:30:00Z'
         - in: query
           name: created_before
           schema:
@@ -2538,14 +2551,27 @@ paths:
                 list_of_cards:
                   $ref: '#/components/examples/cardsListSimple'
         '400':
-          description: Bad pagination parameters
+          description: |-
+            Bad request
+
+            Returned, for example, when you provide invalid query parameters.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-              example:
-                code: 2101
-                message: 'Parameter limit must be a valid integer in range: [1, 100].'
+                $ref: '#/components/schemas/ErrorWithId'
+              examples:
+                invalid_limit_parameter:
+                  summary: Invalid limit parameter
+                  value:
+                    error_id: 25ee6103-fd85-4c90-a82e-2079fcd6cab8
+                    code: 2101
+                    message: 'Parameter limit must be a valid integer in range: [1, 100].'
+                invalid_created_after:
+                  summary: created_after is not earlier than created_before
+                  value:
+                    error_id: 6afc6c35-e4da-a8bd-8b99-855ca47ba11c
+                    code: 2101
+                    message: Query parameter 'created_after' must be earlier than 'created_before' (which defaults to the current time)
         default:
           description: Unexpected error
           content:
