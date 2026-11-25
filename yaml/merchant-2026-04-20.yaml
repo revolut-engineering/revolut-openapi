@@ -5687,7 +5687,14 @@ paths:
     post:
       summary: Create a location
       operationId: createLocation
-      description: Create a `Location` object. Supports `online` and `physical` location types.
+      description: |-
+        Create a `Location` object. Supports `online` and `physical` location types.
+
+        :::note [Duplicate handling]
+        Location names, addresses, and geolocations must be unique across all locations. If the request duplicates an existing location, the API returns a `400` error with one of the following error codes: `duplicated_location_name`, `duplicated_location_address`, or `duplicated_location_geolocation` (physical locations).
+
+        If two identical requests are processed concurrently, one of them creates the location, and the other returns `201` with the already-created location.
+        :::
       requestBody:
         content:
           application/json:
@@ -5716,6 +5723,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error-v2'
+              examples:
+                duplicated_location_name:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Name'
+                duplicated_location_address:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Address'
+                duplicated_location_geolocation:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Geolocation'
+                validation_error:
+                  $ref: '#/components/examples/Res-Error-Validation-Location'
         '401':
           description: Unauthorized
           content:
@@ -5779,41 +5795,7 @@ paths:
                   $ref: '#/components/schemas/Location'
               examples:
                 list_of_locations:
-                  summary: Location list
-                  value:
-                    - id: 8d9a7125-805f-40f3-a405-bc89765db996
-                      name: Grocery website
-                      type: online
-                      details:
-                        domain: groceries.example.com
-                    - id: 066223df-d5a8-42f0-b3ce-688c7a76f9a8
-                      name: Cars website
-                      type: online
-                      details:
-                        domain: cars.example.com
-                    - id: 299050a4-cc7a-44b0-8b2b-7cd1e335ef38
-                      name: Example Street Store
-                      type: physical
-                      details:
-                        address:
-                          street_line_1: 123 Example Street
-                          city: Example city
-                          postcode: '12345'
-                          country_code: GB
-                        geo_location:
-                          lat: 12.3456
-                          lon: -12.3456
-                        opening_hours:
-                          monday:
-                            - from: '09:00'
-                              to: '15:00'
-                            - from: '16:00'
-                              to: '18:00'
-                          tuesday:
-                            - from: '10:00'
-                              to: '13:00'
-                            - from: '16:00'
-                              to: '18:00'
+                  $ref: '#/components/examples/Res-Locations-List'
         '401':
           description: Unauthorized
         '403':
@@ -5901,7 +5883,11 @@ paths:
         Only the fields provided in the request will be updated. Any omitted fields will retain their current values.
 
         :::note
-        The value of the location's `type` parameter cannot be updated.
+        The value of the location's `type` parameter cannot be updated. If the `type` in the request body doesn't match the location's current `type`, the request fails.
+        :::
+
+        :::warning [Updating physical location details]
+        When updating a physical location, always specify `"type": "physical"` in the request body. If the `type` parameter is omitted, the request is processed as an online location update, and the physical `details` fields in the request body are silently ignored.
         :::
       requestBody:
         content:
@@ -5910,23 +5896,9 @@ paths:
               $ref: '#/components/schemas/Location-Update'
             examples:
               online_location:
-                summary: Online location example
-                value:
-                  name: Cars website - Name update
-                  details:
-                    domain: cars.example.com
+                $ref: '#/components/examples/Req-Location-Update-Online'
               physical_location:
-                summary: Physical location example
-                value:
-                  name: Example Street Store
-                  details:
-                    opening_hours:
-                      monday:
-                        - from: '10:00'
-                          to: '18:00'
-                      wednesday:
-                        - from: '11:00'
-                          to: '18:00'
+                $ref: '#/components/examples/Req-Location-Update-Physical'
       responses:
         '200':
           description: Location updated
@@ -5936,46 +5908,24 @@ paths:
                 $ref: '#/components/schemas/Location'
               examples:
                 online_location:
-                  summary: Online location example
-                  value:
-                    id: 8d9a7125-805f-40f3-a405-bc89765db996
-                    name: Cars website - Name update
-                    type: online
-                    details:
-                      domain: cars.example.com
+                  $ref: '#/components/examples/Res-Location-Update-Online'
                 physical_location:
-                  summary: Physical location example
-                  value:
-                    id: 299050a4-cc7a-44b0-8b2b-7cd1e335ef38
-                    name: Example Street Store
-                    type: physical
-                    details:
-                      address:
-                        street_line_1: 123 Example Street
-                        city: Example city
-                        postcode: '12345'
-                        country_code: GB
-                      geo_location:
-                        lat: 12.3456
-                        lon: -12.3456
-                      opening_hours:
-                        monday:
-                          - from: '10:00'
-                            to: '18:00'
-                        tuesday:
-                          - from: '10:00'
-                            to: '13:00'
-                          - from: '16:00'
-                            to: '18:00'
-                        wednesday:
-                          - from: '11:00'
-                            to: '18:00'
+                  $ref: '#/components/examples/Res-Location-Update-Physical'
         '400':
           description: Bad Request
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error-v2'
+              examples:
+                duplicated_location_name:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Name'
+                duplicated_location_address:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Address'
+                duplicated_location_geolocation:
+                  $ref: '#/components/examples/Res-Error-Duplicated-Location-Geolocation'
+                validation_error:
+                  $ref: '#/components/examples/Res-Error-Validation-Location'
         '401':
           description: Unauthorized
           content:
@@ -14298,12 +14248,7 @@ components:
       properties:
         domain:
           type: string
-          description: |-
-            Domain address of the location. Required for online locations.
-
-            :::warning
-            The `domain` parameter's value must be unique across all locations.
-            :::
+          description: Domain address of the location. Required for online locations.
       required:
         - domain
     Location-Online:
@@ -14338,7 +14283,7 @@ components:
         lon:
           type: number
           format: double
-          description: To longitude of the location, in decimal degrees.
+          description: The longitude of the location, in decimal degrees.
           minimum: -180
           maximum: 180
       required:
@@ -14409,7 +14354,12 @@ components:
     Location-Physical-Details:
       title: Location-Physical-Details
       type: object
-      description: Additional details of the location.
+      description: |-
+        Additional details of a physical location, as returned in API responses.
+
+        :::note
+        The `geo_location` field may be absent for locations created outside the API, for example in the Revolut Dashboard.
+        :::
       properties:
         address:
           $ref: '#/components/schemas/Address-v3'
@@ -14419,7 +14369,6 @@ components:
           $ref: '#/components/schemas/Opening-Hours'
       required:
         - address
-        - geo_location
         - opening_hours
     Location-Physical:
       title: Location-Physical
@@ -14466,6 +14415,21 @@ components:
         - name
         - type
         - details
+    Location-Creation-Physical-Details:
+      title: Location-Creation-Physical-Details
+      type: object
+      description: Additional details of the physical location to create. All fields are required.
+      properties:
+        address:
+          $ref: '#/components/schemas/Address-v3'
+        geo_location:
+          $ref: '#/components/schemas/Geo-Location'
+        opening_hours:
+          $ref: '#/components/schemas/Opening-Hours'
+      required:
+        - address
+        - geo_location
+        - opening_hours
     Location-Creation-Physical:
       title: Location-Creation-Physical
       description: Request body for creating a physical merchant location.
@@ -14476,7 +14440,7 @@ components:
         type:
           $ref: '#/components/schemas/Location-Type'
         details:
-          $ref: '#/components/schemas/Location-Physical-Details'
+          $ref: '#/components/schemas/Location-Creation-Physical-Details'
       required:
         - name
         - type
@@ -14493,27 +14457,60 @@ components:
         mapping:
           online: '#/components/schemas/Location-Creation-Online'
           physical: '#/components/schemas/Location-Creation-Physical'
+    Location-Update-Online-Details:
+      title: Location-Update-Online-Details
+      type: object
+      description: Additional details of the online location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.
+      properties:
+        domain:
+          type: string
+          description: Domain address of the location.
     Location-Update-Online:
       title: Location-Update-Online
-      description: Request body for updating an online merchant location's name or details.
+      description: Request body for updating an online merchant location.
       type: object
       properties:
         name:
           $ref: '#/components/schemas/Location-Name'
+        type:
+          type: string
+          description: Type of the location to update.
+          enum:
+            - online
         details:
-          $ref: '#/components/schemas/Location-Online-Details'
+          $ref: '#/components/schemas/Location-Update-Online-Details'
+      required:
+        - type
+    Location-Update-Physical-Details:
+      title: Location-Update-Physical-Details
+      type: object
+      description: |-
+        Additional details of the physical location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.
+
+        Each provided object replaces the stored value in full. For example, an `opening_hours` update replaces the complete weekly schedule; days not included in the request are removed.
+      properties:
+        address:
+          $ref: '#/components/schemas/Address-v3'
+        geo_location:
+          $ref: '#/components/schemas/Geo-Location'
+        opening_hours:
+          $ref: '#/components/schemas/Opening-Hours'
     Location-Update-Physical:
       title: Location-Update-Physical
+      description: Request body for updating a physical merchant location.
       type: object
-      description: Location object represents merchant locations depending on type.
-      oneOf:
-        - $ref: '#/components/schemas/Location-Online'
-        - $ref: '#/components/schemas/Location-Physical'
-      discriminator:
-        propertyName: type
-        mapping:
-          online: '#/components/schemas/Location-Online'
-          physical: '#/components/schemas/Location-Physical'
+      properties:
+        name:
+          $ref: '#/components/schemas/Location-Name'
+        type:
+          type: string
+          description: Type of the location to update.
+          enum:
+            - physical
+        details:
+          $ref: '#/components/schemas/Location-Update-Physical-Details'
+      required:
+        - type
     Location-Update:
       title: Location-Update
       type: object
@@ -17931,6 +17928,42 @@ components:
       summary: Webhook signing secret rotation request
       value:
         expiration_period: PT5H30M
+    Res-Locations-List:
+      summary: Location list
+      value:
+        - id: 8d9a7125-805f-40f3-a405-bc89765db996
+          name: Grocery website
+          type: online
+          details:
+            domain: groceries.example.com
+        - id: 066223df-d5a8-42f0-b3ce-688c7a76f9a8
+          name: Cars website
+          type: online
+          details:
+            domain: cars.example.com
+        - id: 299050a4-cc7a-44b0-8b2b-7cd1e335ef38
+          name: Example Street Store
+          type: physical
+          details:
+            address:
+              street_line_1: 123 Example Street
+              city: Example city
+              postcode: '12345'
+              country_code: GB
+            geo_location:
+              lat: 12.3456
+              lon: -12.3456
+            opening_hours:
+              monday:
+                - from: '09:00:00'
+                  to: '15:00:00'
+                - from: '16:00:00'
+                  to: '18:00:00'
+              tuesday:
+                - from: '10:00:00'
+                  to: '13:00:00'
+                - from: '16:00:00'
+                  to: '18:00:00'
     Req-Location-Online:
       summary: Online location request example
       value:
@@ -17954,17 +17987,17 @@ components:
             lon: -12.3456
           opening_hours:
             monday:
-              - from: '09:00'
-                to: '15:00'
-              - from: '16:00'
-                to: '18:00'
+              - from: '09:00:00'
+                to: '15:00:00'
+              - from: '16:00:00'
+                to: '18:00:00'
             tuesday:
-              - from: '10:00'
-                to: '13:00'
-              - from: '16:00'
-                to: '18:00'
+              - from: '10:00:00'
+                to: '13:00:00'
+              - from: '16:00:00'
+                to: '18:00:00'
     Res-Location-Online:
-      summary: Online location request example
+      summary: Online location response example
       value:
         id: 8d9a7125-805f-40f3-a405-bc89765db996
         name: Grocery website
@@ -17972,7 +18005,7 @@ components:
         details:
           domain: groceries.example.com
     Res-Location-Physical:
-      summary: Physical location request example
+      summary: Physical location response example
       value:
         id: 8d9a7125-805f-40f3-a405-bc89765db996
         name: Example Street Store
@@ -17988,15 +18021,89 @@ components:
             lon: -12.3456
           opening_hours:
             monday:
-              - from: '09:00'
-                to: '15:00'
-              - from: '16:00'
-                to: '18:00'
+              - from: '09:00:00'
+                to: '15:00:00'
+              - from: '16:00:00'
+                to: '18:00:00'
             tuesday:
-              - from: '10:00'
-                to: '13:00'
-              - from: '16:00'
-                to: '18:00'
+              - from: '10:00:00'
+                to: '13:00:00'
+              - from: '16:00:00'
+                to: '18:00:00'
+    Res-Error-Duplicated-Location-Name:
+      summary: Duplicated location name
+      value:
+        code: duplicated_location_name
+        message: Duplicated location name
+        timestamp: 1768397646286
+    Res-Error-Duplicated-Location-Address:
+      summary: Duplicated location address
+      value:
+        code: duplicated_location_address
+        message: Duplicated location address
+        timestamp: 1768397646286
+    Res-Error-Duplicated-Location-Geolocation:
+      summary: Duplicated location geolocation
+      value:
+        code: duplicated_location_geolocation
+        message: Duplicated location geolocation
+        timestamp: 1768397646286
+    Res-Error-Validation-Location:
+      summary: Validation error (missing required field)
+      value:
+        code: validation
+        message: Required 'lat' is missing
+        timestamp: 1768397646286
+    Req-Location-Update-Online:
+      summary: Online location update request example
+      value:
+        type: online
+        name: Cars website - Name update
+        details:
+          domain: cars.example.com
+    Req-Location-Update-Physical:
+      summary: Physical location update request example
+      value:
+        type: physical
+        name: Example Street Store
+        details:
+          opening_hours:
+            monday:
+              - from: '10:00:00'
+                to: '18:00:00'
+            wednesday:
+              - from: '11:00:00'
+                to: '18:00:00'
+    Res-Location-Update-Online:
+      summary: Online location update response example
+      value:
+        id: 8d9a7125-805f-40f3-a405-bc89765db996
+        name: Cars website - Name update
+        type: online
+        details:
+          domain: cars.example.com
+    Res-Location-Update-Physical:
+      summary: Physical location update response example
+      value:
+        id: 299050a4-cc7a-44b0-8b2b-7cd1e335ef38
+        name: Example Street Store
+        type: physical
+        details:
+          address:
+            street_line_1: 123 Example Street
+            city: Example city
+            postcode: '12345'
+            country_code: GB
+          geo_location:
+            lat: 12.3456
+            lon: -12.3456
+          opening_hours:
+            monday:
+              - from: '10:00:00'
+                to: '18:00:00'
+            wednesday:
+              - from: '11:00:00'
+                to: '18:00:00'
     Res-Terminals-List:
       summary: List of terminals at a location
       value:
