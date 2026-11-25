@@ -1088,11 +1088,6 @@ paths:
           | ------------------------- | -------------------------------- | -------------------------------- |
           | **`initiator: customer`** | Allowed                          | Allowed                          |
           | **`initiator: merchant`** | Not allowed                      | Allowed                          |
-
-
-        :::note
-        Using this endpoint, only merchant initiated payments are supported with Revolut Pay.
-        :::
                   
         For more information about customers' payment methods, see the [Retrieve payment method list of a customer](https://developer.revolut.com/docs/api/merchant#retrieve-payment-method-list) operation.
       requestBody:
@@ -10242,12 +10237,7 @@ components:
               description: Saved payment method ID.
             initiator:
               type: string
-              description: |-
-                Indicates who is allowed to initiate the payment. 
-
-                :::note
-                Using this endpoint, only merchant initiated payments are supported with Revolut Pay.
-                :::
+              description: 'Indicates who is allowed to initiate the payment. '
               enum:
                 - customer
                 - merchant
