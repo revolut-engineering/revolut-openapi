@@ -6571,7 +6571,7 @@ components:
       schema:
         type: string
         format: date
-        example: '2026-09-22'
+        example: '2026-10-06'
         enum:
           - '2023-09-01'
           - '2024-05-01'
@@ -6582,6 +6582,7 @@ components:
           - '2026-04-20'
           - '2026-08-17'
           - '2026-09-22'
+          - '2026-10-06'
       required: true
       description: |-
         The version of the Merchant API, specified in `YYYY-MM-DD` format.
@@ -6668,7 +6669,7 @@ components:
       schema:
         type: string
         format: date
-        example: '2026-09-22'
+        example: '2026-10-06'
         enum:
           - '2023-09-01'
           - '2024-05-01'
@@ -6679,6 +6680,7 @@ components:
           - '2026-04-20'
           - '2026-08-17'
           - '2026-09-22'
+          - '2026-10-06'
       description: |-
         The version of the Merchant API, specified in `YYYY-MM-DD` format.
 
@@ -6705,7 +6707,7 @@ components:
       schema:
         type: string
         format: date
-        example: '2026-09-22'
+        example: '2026-10-06'
         enum:
           - '2024-09-01'
           - '2025-10-16'
@@ -6714,6 +6716,7 @@ components:
           - '2026-04-20'
           - '2026-08-17'
           - '2026-09-22'
+          - '2026-10-06'
       required: true
       description: |-
         The version of the Merchant API, specified in `YYYY-MM-DD` format.
@@ -14923,8 +14926,7 @@ components:
             enforce_challenge: automatic
             related_order_id: a1b2c3d4-0001-0000-0000-000000000001
             merchant_order_data:
-              order_id: ORD-2025-001
-              description: Customer-requested refund
+              reference: ORD-2025-001
           - id: a1b2c3d4-0004-0000-0000-000000000004
             token: b2c3d4e5-0004-0000-0000-000000000004
             type: payment

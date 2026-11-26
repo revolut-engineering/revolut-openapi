@@ -9270,7 +9270,7 @@
         "schema": {
           "type": "string",
           "format": "date",
-          "example": "2026-09-22",
+          "example": "2026-10-06",
           "enum": [
             "2023-09-01",
             "2024-05-01",
@@ -9280,7 +9280,8 @@
             "2026-03-12",
             "2026-04-20",
             "2026-08-17",
-            "2026-09-22"
+            "2026-09-22",
+            "2026-10-06"
           ]
         },
         "required": true,
@@ -9379,7 +9380,7 @@
         "schema": {
           "type": "string",
           "format": "date",
-          "example": "2026-09-22",
+          "example": "2026-10-06",
           "enum": [
             "2023-09-01",
             "2024-05-01",
@@ -9389,7 +9390,8 @@
             "2026-03-12",
             "2026-04-20",
             "2026-08-17",
-            "2026-09-22"
+            "2026-09-22",
+            "2026-10-06"
           ]
         },
         "description": "The version of the Merchant API, specified in `YYYY-MM-DD` format.\n\n:::info\nFor more information about API versioning, see: [API versions](https://developer.revolut.com/docs/guides/merchant/reference/versioning/api-versions).\n:::",
@@ -9411,7 +9413,7 @@
         "schema": {
           "type": "string",
           "format": "date",
-          "example": "2026-09-22",
+          "example": "2026-10-06",
           "enum": [
             "2024-09-01",
             "2025-10-16",
@@ -9419,7 +9421,8 @@
             "2026-03-12",
             "2026-04-20",
             "2026-08-17",
-            "2026-09-22"
+            "2026-09-22",
+            "2026-10-06"
           ]
         },
         "required": true,
@@ -17742,8 +17745,7 @@
               "enforce_challenge": "automatic",
               "related_order_id": "a1b2c3d4-0001-0000-0000-000000000001",
               "merchant_order_data": {
-                "order_id": "ORD-2025-001",
-                "description": "Customer-requested refund"
+                "reference": "ORD-2025-001"
               }
             },
             {

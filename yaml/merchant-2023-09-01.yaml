@@ -4458,7 +4458,7 @@ components:
       schema:
         type: string
         format: date
-        example: '2026-09-22'
+        example: '2026-10-06'
         enum:
           - '2023-09-01'
           - '2024-05-01'
@@ -4469,6 +4469,7 @@ components:
           - '2026-04-20'
           - '2026-08-17'
           - '2026-09-22'
+          - '2026-10-06'
       required: true
       description: |-
         The version of the Merchant API, specified in `YYYY-MM-DD` format.
@@ -4495,7 +4496,7 @@ components:
       schema:
         type: string
         format: date
-        example: '2026-09-22'
+        example: '2026-10-06'
         enum:
           - '2023-09-01'
           - '2024-05-01'
@@ -4506,6 +4507,7 @@ components:
           - '2026-04-20'
           - '2026-08-17'
           - '2026-09-22'
+          - '2026-10-06'
       description: |-
         The version of the Merchant API, specified in `YYYY-MM-DD` format.
 
