@@ -2430,7 +2430,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -2926,7 +2926,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -3472,7 +3472,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -3730,7 +3730,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -4676,7 +4676,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -5045,7 +5045,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -5267,7 +5267,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/AnalyticsForbidden"
+            "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
             "$ref": "#/components/responses/AnalyticsNotEnabled"
@@ -26163,7 +26163,7 @@
           "aggregations"
         ]
       },
-      "AnalyticsError": {
+      "ErrorV2": {
         "type": "object",
         "description": "An error response.",
         "properties": {
@@ -26381,7 +26381,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/AnalyticsError"
+              "$ref": "#/components/schemas/ErrorV2"
             },
             "examples": {
               "missing_required_field": {
@@ -26428,7 +26428,7 @@
           }
         }
       },
-      "AnalyticsForbidden": {
+      "ForbiddenAnalytics": {
         "description": "Forbidden\n\nReturned when your API key is missing the required `analytics:read` permission.",
         "headers": {
           "Request-Id": {
@@ -26438,7 +26438,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/AnalyticsError"
+              "$ref": "#/components/schemas/ErrorV2"
             },
             "example": {
               "code": "forbidden",
@@ -26458,7 +26458,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/AnalyticsError"
+              "$ref": "#/components/schemas/ErrorV2"
             },
             "example": {
               "code": "analytics_not_enabled",
@@ -26481,7 +26481,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/AnalyticsError"
+              "$ref": "#/components/schemas/ErrorV2"
             },
             "example": {
               "code": "rate_limit_exceeded",

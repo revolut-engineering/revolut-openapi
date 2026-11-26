@@ -1888,7 +1888,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -2239,7 +2239,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -2600,7 +2600,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -2785,7 +2785,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -3395,7 +3395,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -3639,7 +3639,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -3795,7 +3795,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/responses/AnalyticsForbidden'
+          $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
           $ref: '#/components/responses/AnalyticsNotEnabled'
         '429':
@@ -21287,7 +21287,7 @@ components:
       required:
         - total
         - aggregations
-    AnalyticsError:
+    ErrorV2:
       type: object
       description: An error response.
       properties:
@@ -21468,7 +21468,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/AnalyticsError'
+            $ref: '#/components/schemas/ErrorV2'
           examples:
             missing_required_field:
               summary: Missing required field
@@ -21500,7 +21500,7 @@ components:
                 code: bad_request
                 message: The reporting period must not include future dates (interpreted in the business's timezone)
                 error_id: 6b069cc4-2a04-a6d9-ab8f-f524b636c36c
-    AnalyticsForbidden:
+    ForbiddenAnalytics:
       description: |-
         Forbidden
 
@@ -21511,7 +21511,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/AnalyticsError'
+            $ref: '#/components/schemas/ErrorV2'
           example:
             code: forbidden
             message: 'The following scopes are required: [analytics:read]'
@@ -21529,7 +21529,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/AnalyticsError'
+            $ref: '#/components/schemas/ErrorV2'
           example:
             code: analytics_not_enabled
             message: Analytics is not enabled for this business
@@ -21548,7 +21548,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/AnalyticsError'
+            $ref: '#/components/schemas/ErrorV2'
           example:
             code: rate_limit_exceeded
             message: Request rate limit has been reached. Try again later.
