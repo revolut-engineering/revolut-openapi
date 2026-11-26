@@ -1881,6 +1881,3413 @@
         }
       }
     },
+    "/analytics/spending/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search spending reports",
+        "operationId": "searchSpending",
+        "description": "Get business spending as a time series over the requested period.\n\nThe results can be filtered. See the request body for the full list of filters.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsSpendingSearchRequest"
+              },
+              "examples": {
+                "monthly": {
+                  "summary": "Monthly spending for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month"
+                  }
+                },
+                "filtered": {
+                  "summary": "Monthly spending for 2025, filtered",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month",
+                    "filter": {
+                      "account_id": [
+                        "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
+                        "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+                      ],
+                      "merchant_id": [
+                        "5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b",
+                        "8f7e6d5c-4b3a-4928-8172-5f4e3d2c1b0a"
+                      ],
+                      "brand_id": [
+                        "1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f",
+                        "9a8b7c6d-5e4f-4839-8a1b-0c9d8e7f6a5b"
+                      ],
+                      "spend_program_id": [
+                        "a1b2c3d4-e5f6-4789-aabb-001122334455",
+                        "b2c3d4e5-f6a7-4898-9abb-112233445566"
+                      ],
+                      "team_member_id": [
+                        "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c",
+                        "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+                      ],
+                      "currency": [
+                        "GBP",
+                        "EUR"
+                      ],
+                      "merchant_category": [
+                        "software",
+                        "travel"
+                      ],
+                      "merchant_country": [
+                        "GB",
+                        "US"
+                      ],
+                      "transaction_type": [
+                        "transfer",
+                        "fee"
+                      ]
+                    }
+                  }
+                },
+                "daily": {
+                  "summary": "Daily spending for the first week of October",
+                  "value": {
+                    "from": "2025-10-01",
+                    "to": "2025-10-08",
+                    "aggregation_cycle": "day"
+                  }
+                },
+                "weekly": {
+                  "summary": "Weekly spending for three weeks in October",
+                  "value": {
+                    "from": "2025-09-28",
+                    "to": "2025-10-19",
+                    "aggregation_cycle": "week"
+                  }
+                },
+                "quarterly": {
+                  "summary": "Quarterly spending for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "quarter"
+                  }
+                },
+                "yearly": {
+                  "summary": "Yearly spending for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "year"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Spending report for the requested period",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSpendingSearchResponse"
+                },
+                "examples": {
+                  "monthly": {
+                    "summary": "Monthly spending for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-02-01",
+                          "total": {
+                            "amount": "525.63",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-02-01",
+                          "to": "2025-03-01",
+                          "total": {
+                            "amount": "1799.62",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-03-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "137.11",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-05-01",
+                          "total": {
+                            "amount": "754.78",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-05-01",
+                          "to": "2025-06-01",
+                          "total": {
+                            "amount": "346.35",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-06-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "37.85",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-08-01",
+                          "total": {
+                            "amount": "15.83",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-08-01",
+                          "to": "2025-09-01",
+                          "total": {
+                            "amount": "89.90",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-09-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "240.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-11-01",
+                          "total": {
+                            "amount": "74.25",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-11-01",
+                          "to": "2025-12-01",
+                          "total": {
+                            "amount": "193.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-12-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "121.30",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Monthly spending for 2025, filtered",
+                    "value": {
+                      "total": {
+                        "amount": "1557.00",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-02-01",
+                          "total": {
+                            "amount": "210.50",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-02-01",
+                          "to": "2025-03-01",
+                          "total": {
+                            "amount": "180.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-03-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-05-01",
+                          "total": {
+                            "amount": "340.25",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-05-01",
+                          "to": "2025-06-01",
+                          "total": {
+                            "amount": "95.75",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-06-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-08-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-08-01",
+                          "to": "2025-09-01",
+                          "total": {
+                            "amount": "260.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-09-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-11-01",
+                          "total": {
+                            "amount": "320.10",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-11-01",
+                          "to": "2025-12-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-12-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "150.00",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "daily": {
+                    "summary": "Daily spending for the first week of October",
+                    "value": {
+                      "total": {
+                        "amount": "67.70",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-10-02",
+                          "total": {
+                            "amount": "8.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-02",
+                          "to": "2025-10-03",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-03",
+                          "to": "2025-10-04",
+                          "total": {
+                            "amount": "19.65",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-04",
+                          "to": "2025-10-05",
+                          "total": {
+                            "amount": "6.20",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-05",
+                          "to": "2025-10-06",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-06",
+                          "to": "2025-10-07",
+                          "total": {
+                            "amount": "22.10",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-07",
+                          "to": "2025-10-08",
+                          "total": {
+                            "amount": "11.35",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "weekly": {
+                    "summary": "Weekly spending for three weeks in October",
+                    "value": {
+                      "total": {
+                        "amount": "70.55",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-09-28",
+                          "to": "2025-10-05",
+                          "total": {
+                            "amount": "48.60",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-05",
+                          "to": "2025-10-12",
+                          "total": {
+                            "amount": "9.15",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-12",
+                          "to": "2025-10-19",
+                          "total": {
+                            "amount": "12.80",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "quarterly": {
+                    "summary": "Quarterly spending for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "2462.36",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "1138.98",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "345.73",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "388.95",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "yearly": {
+                    "summary": "Yearly spending for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "4336.02",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/spending/breakdown/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search spending breakdown reports",
+        "operationId": "searchSpendingBreakdown",
+        "description": "Get business spending over the requested period grouped by a dimension of your choice: transaction type, merchant category, merchant country, merchant group, team member, currency, or spend program.\n\nTotals are in the business's base currency.\n\nThe results can be filtered and are paginated. See the request body for the full list of filters.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsSpendingBreakdownSearchRequest"
+              },
+              "examples": {
+                "by_transaction_type": {
+                  "summary": "Grouped by transaction type",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "transaction_type"
+                  }
+                },
+                "filtered": {
+                  "summary": "Grouped by transaction type, filtered",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "transaction_type",
+                    "filter": {
+                      "merchant_category": [
+                        "software",
+                        "travel"
+                      ],
+                      "currency": [
+                        "GBP",
+                        "EUR"
+                      ]
+                    }
+                  }
+                },
+                "by_merchant_category": {
+                  "summary": "Grouped by merchant category",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "merchant_category"
+                  }
+                },
+                "by_merchant_country": {
+                  "summary": "Grouped by merchant country",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "merchant_country"
+                  }
+                },
+                "by_merchant_group": {
+                  "summary": "Grouped by merchant or brand group",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "merchant_group"
+                  }
+                },
+                "by_team_member": {
+                  "summary": "Grouped by team member",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "team_member"
+                  }
+                },
+                "by_currency": {
+                  "summary": "Grouped by currency",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "currency"
+                  }
+                },
+                "by_spend_program": {
+                  "summary": "Grouped by spend program",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "spend_program"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Spending grouped by the requested dimension",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSpendingBreakdownResponse"
+                },
+                "examples": {
+                  "by_transaction_type": {
+                    "summary": "Grouped by transaction type",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "transfer"
+                          },
+                          "total": {
+                            "amount": "2943.67",
+                            "currency": "GBP"
+                          },
+                          "percentage": 67.89,
+                          "transaction_count": 271
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "other"
+                          },
+                          "total": {
+                            "amount": "1392.35",
+                            "currency": "GBP"
+                          },
+                          "percentage": 32.11,
+                          "transaction_count": 15
+                        }
+                      ],
+                      "excluded": {
+                        "total": {
+                          "amount": "109.09",
+                          "currency": "GBP"
+                        },
+                        "transaction_count": 10
+                      }
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Grouped by transaction type, filtered",
+                    "value": {
+                      "total": {
+                        "amount": "1557.00",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "transfer"
+                          },
+                          "total": {
+                            "amount": "1250.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 80.28,
+                          "transaction_count": 60
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "other"
+                          },
+                          "total": {
+                            "amount": "307.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 19.72,
+                          "transaction_count": 12
+                        }
+                      ],
+                      "excluded": {
+                        "total": {
+                          "amount": "55.00",
+                          "currency": "GBP"
+                        },
+                        "transaction_count": 5
+                      }
+                    }
+                  },
+                  "by_merchant_category": {
+                    "summary": "Grouped by merchant category",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_category",
+                            "name": "software"
+                          },
+                          "total": {
+                            "amount": "2854.35",
+                            "currency": "GBP"
+                          },
+                          "percentage": 65.81,
+                          "transaction_count": 172
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_category",
+                            "name": "travel"
+                          },
+                          "total": {
+                            "amount": "1481.67",
+                            "currency": "GBP"
+                          },
+                          "percentage": 34.19,
+                          "transaction_count": 114
+                        }
+                      ]
+                    }
+                  },
+                  "by_merchant_country": {
+                    "summary": "Grouped by merchant country",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_country",
+                            "country": "GB"
+                          },
+                          "total": {
+                            "amount": "3861.06",
+                            "currency": "GBP"
+                          },
+                          "percentage": 89.05,
+                          "transaction_count": 251
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_country",
+                            "country": "US"
+                          },
+                          "total": {
+                            "amount": "474.96",
+                            "currency": "GBP"
+                          },
+                          "percentage": 10.95,
+                          "transaction_count": 35
+                        }
+                      ]
+                    }
+                  },
+                  "by_merchant_group": {
+                    "summary": "Grouped by merchant or brand group",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_group",
+                            "id": "71c2f8e4-6a30-4e77-99f0-2b8d5f4c9a1b",
+                            "group": "brand",
+                            "name": "Amazon"
+                          },
+                          "total": {
+                            "amount": "1150.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 26.52,
+                          "transaction_count": 44
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "merchant_group",
+                            "id": "2f4ea1b8-9d47-4d30-a855-4b40e0e2d1d2",
+                            "group": "merchant",
+                            "name": "Joe's Café"
+                          },
+                          "total": {
+                            "amount": "3186.02",
+                            "currency": "GBP"
+                          },
+                          "percentage": 73.48,
+                          "transaction_count": 242
+                        }
+                      ]
+                    }
+                  },
+                  "by_team_member": {
+                    "summary": "Grouped by team member",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "team_member",
+                            "id": "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c"
+                          },
+                          "total": {
+                            "amount": "2601.61",
+                            "currency": "GBP"
+                          },
+                          "percentage": 60,
+                          "transaction_count": 172
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "team_member",
+                            "id": "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+                          },
+                          "total": {
+                            "amount": "1734.41",
+                            "currency": "GBP"
+                          },
+                          "percentage": 40,
+                          "transaction_count": 114
+                        }
+                      ]
+                    }
+                  },
+                  "by_currency": {
+                    "summary": "Grouped by currency",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "GBP"
+                          },
+                          "total": {
+                            "amount": "4124.87",
+                            "currency": "GBP"
+                          },
+                          "percentage": 95.15,
+                          "transaction_count": 278
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "EUR"
+                          },
+                          "total": {
+                            "amount": "211.15",
+                            "currency": "GBP"
+                          },
+                          "percentage": 4.85,
+                          "transaction_count": 8
+                        }
+                      ]
+                    }
+                  },
+                  "by_spend_program": {
+                    "summary": "Grouped by spend program",
+                    "value": {
+                      "total": {
+                        "amount": "4336.02",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "spend_program",
+                            "id": "a1b2c3d4-e5f6-4789-aabb-001122334455",
+                            "name": "Team budget"
+                          },
+                          "total": {
+                            "amount": "3010.42",
+                            "currency": "GBP"
+                          },
+                          "percentage": 69.43,
+                          "transaction_count": 198
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "spend_program",
+                            "id": "b2c3d4e5-f6a7-4898-9abb-112233445566",
+                            "name": "Travel"
+                          },
+                          "total": {
+                            "amount": "1325.60",
+                            "currency": "GBP"
+                          },
+                          "percentage": 30.57,
+                          "transaction_count": 88
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/income/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search income reports",
+        "operationId": "searchIncome",
+        "description": "Get business income as a time series over the requested period.\n\nThe results can be filtered. See the request body for the full list of filters.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsIncomeSearchRequest"
+              },
+              "examples": {
+                "monthly": {
+                  "summary": "Monthly income for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month"
+                  }
+                },
+                "filtered": {
+                  "summary": "Monthly income for 2025, filtered",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month",
+                    "filter": {
+                      "account_id": [
+                        "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
+                        "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+                      ],
+                      "currency": [
+                        "GBP",
+                        "EUR"
+                      ],
+                      "transaction_type": [
+                        "topup",
+                        "transfer"
+                      ]
+                    }
+                  }
+                },
+                "daily": {
+                  "summary": "Daily income for the first week of October",
+                  "value": {
+                    "from": "2025-10-01",
+                    "to": "2025-10-08",
+                    "aggregation_cycle": "day"
+                  }
+                },
+                "weekly": {
+                  "summary": "Weekly income for three weeks in October",
+                  "value": {
+                    "from": "2025-09-28",
+                    "to": "2025-10-19",
+                    "aggregation_cycle": "week"
+                  }
+                },
+                "quarterly": {
+                  "summary": "Quarterly income for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "quarter"
+                  }
+                },
+                "yearly": {
+                  "summary": "Yearly income for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "year"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Income report for the requested period",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsIncomeSearchResponse"
+                },
+                "examples": {
+                  "monthly": {
+                    "summary": "Monthly income for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "10209.15",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-02-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-02-01",
+                          "to": "2025-03-01",
+                          "total": {
+                            "amount": "2650.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-03-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-05-01",
+                          "total": {
+                            "amount": "3400.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-05-01",
+                          "to": "2025-06-01",
+                          "total": {
+                            "amount": "600.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-06-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-08-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-08-01",
+                          "to": "2025-09-01",
+                          "total": {
+                            "amount": "890.25",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-09-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-11-01",
+                          "total": {
+                            "amount": "1560.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-11-01",
+                          "to": "2025-12-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-12-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "1108.50",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Monthly income for 2025, filtered",
+                    "value": {
+                      "total": {
+                        "amount": "4540.25",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-02-01",
+                          "total": {
+                            "amount": "500.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-02-01",
+                          "to": "2025-03-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-03-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-05-01",
+                          "total": {
+                            "amount": "2650.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-05-01",
+                          "to": "2025-06-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-06-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-08-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-08-01",
+                          "to": "2025-09-01",
+                          "total": {
+                            "amount": "890.25",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-09-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-11-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-11-01",
+                          "to": "2025-12-01",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-12-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "500.00",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "daily": {
+                    "summary": "Daily income for the first week of October",
+                    "value": {
+                      "total": {
+                        "amount": "1137.05",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-10-01",
+                          "to": "2025-10-02",
+                          "total": {
+                            "amount": "180.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-02",
+                          "to": "2025-10-03",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-03",
+                          "to": "2025-10-04",
+                          "total": {
+                            "amount": "412.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-04",
+                          "to": "2025-10-05",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-05",
+                          "to": "2025-10-06",
+                          "total": {
+                            "amount": "225.75",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-06",
+                          "to": "2025-10-07",
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-07",
+                          "to": "2025-10-08",
+                          "total": {
+                            "amount": "318.90",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "weekly": {
+                    "summary": "Weekly income for three weeks in October",
+                    "value": {
+                      "total": {
+                        "amount": "1292.00",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-09-28",
+                          "to": "2025-10-05",
+                          "total": {
+                            "amount": "690.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-05",
+                          "to": "2025-10-12",
+                          "total": {
+                            "amount": "312.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-12",
+                          "to": "2025-10-19",
+                          "total": {
+                            "amount": "289.60",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "quarterly": {
+                    "summary": "Quarterly income for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "10209.15",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2025-04-01",
+                          "total": {
+                            "amount": "2650.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-04-01",
+                          "to": "2025-07-01",
+                          "total": {
+                            "amount": "4000.00",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-07-01",
+                          "to": "2025-10-01",
+                          "total": {
+                            "amount": "890.25",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2025-10-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "2668.90",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "yearly": {
+                    "summary": "Yearly income for 2025",
+                    "value": {
+                      "total": {
+                        "amount": "10209.15",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2025-01-01",
+                          "to": "2026-01-01",
+                          "total": {
+                            "amount": "10209.15",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/income/breakdown/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search income breakdown reports",
+        "operationId": "searchIncomeBreakdown",
+        "description": "Get business income over the requested period grouped by transaction type or currency.\n\nTotals are converted to the business's base currency.\n\nThe results can be filtered and are paginated. See the request body for the full list of filters.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsIncomeBreakdownSearchRequest"
+              },
+              "examples": {
+                "by_currency": {
+                  "summary": "Grouped by currency",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "currency"
+                  }
+                },
+                "filtered": {
+                  "summary": "Grouped by currency, filtered",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "currency",
+                    "filter": {
+                      "team_member_id": [
+                        "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c",
+                        "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+                      ],
+                      "transaction_type": [
+                        "topup",
+                        "transfer"
+                      ]
+                    }
+                  }
+                },
+                "by_transaction_type": {
+                  "summary": "Grouped by transaction type",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "dimension": "transaction_type"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Income grouped by the requested dimension",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsIncomeBreakdownResponse"
+                },
+                "examples": {
+                  "by_currency": {
+                    "summary": "Grouped by currency",
+                    "value": {
+                      "total": {
+                        "amount": "10209.15",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "GBP"
+                          },
+                          "total": {
+                            "amount": "10000.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 97.95,
+                          "transaction_count": 26
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "PLN"
+                          },
+                          "total": {
+                            "amount": "209.15",
+                            "currency": "GBP"
+                          },
+                          "percentage": 2.05,
+                          "transaction_count": 2
+                        }
+                      ]
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Grouped by currency, filtered",
+                    "value": {
+                      "total": {
+                        "amount": "4540.25",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "GBP"
+                          },
+                          "total": {
+                            "amount": "4230.25",
+                            "currency": "GBP"
+                          },
+                          "percentage": 93.17,
+                          "transaction_count": 8
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "currency",
+                            "currency": "PLN"
+                          },
+                          "total": {
+                            "amount": "310.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 6.83,
+                          "transaction_count": 2
+                        }
+                      ],
+                      "excluded": {
+                        "total": {
+                          "amount": "40.00",
+                          "currency": "GBP"
+                        },
+                        "transaction_count": 3
+                      }
+                    }
+                  },
+                  "by_transaction_type": {
+                    "summary": "Grouped by transaction type",
+                    "value": {
+                      "total": {
+                        "amount": "10209.15",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "transfer"
+                          },
+                          "total": {
+                            "amount": "9320.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 91.29,
+                          "transaction_count": 20
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "transaction_type",
+                            "transaction_type": "topup"
+                          },
+                          "total": {
+                            "amount": "889.15",
+                            "currency": "GBP"
+                          },
+                          "percentage": 8.71,
+                          "transaction_count": 8
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/cashflow/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search cashflow reports",
+        "operationId": "searchCashflow",
+        "description": "Get business cashflow over the requested period as income and spending time series, together with the period totals.\n\nThe results can be filtered by accounts.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsCashflowSearchRequest"
+              },
+              "examples": {
+                "monthly": {
+                  "summary": "Monthly cashflow for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month"
+                  }
+                },
+                "filtered": {
+                  "summary": "Monthly cashflow for 2025, filtered by accounts",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "month",
+                    "filter": {
+                      "account_id": [
+                        "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
+                        "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+                      ]
+                    }
+                  }
+                },
+                "daily": {
+                  "summary": "Daily cashflow for the first week of October",
+                  "value": {
+                    "from": "2025-10-01",
+                    "to": "2025-10-08",
+                    "aggregation_cycle": "day"
+                  }
+                },
+                "weekly": {
+                  "summary": "Weekly cashflow for three weeks in October",
+                  "value": {
+                    "from": "2025-09-28",
+                    "to": "2025-10-19",
+                    "aggregation_cycle": "week"
+                  }
+                },
+                "quarterly": {
+                  "summary": "Quarterly cashflow for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "quarter"
+                  }
+                },
+                "yearly": {
+                  "summary": "Yearly cashflow for 2025",
+                  "value": {
+                    "from": "2025-01-01",
+                    "to": "2026-01-01",
+                    "aggregation_cycle": "year"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cashflow report for the requested period",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsCashflowResponse"
+                },
+                "examples": {
+                  "monthly": {
+                    "summary": "Monthly cashflow for 2025",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "5873.13",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "10209.15",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "4336.02",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-02-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-02-01",
+                            "to": "2025-03-01",
+                            "total": {
+                              "amount": "2650.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-03-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-05-01",
+                            "total": {
+                              "amount": "3400.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-05-01",
+                            "to": "2025-06-01",
+                            "total": {
+                              "amount": "600.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-06-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-08-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-08-01",
+                            "to": "2025-09-01",
+                            "total": {
+                              "amount": "890.25",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-09-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-11-01",
+                            "total": {
+                              "amount": "1560.40",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-11-01",
+                            "to": "2025-12-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-12-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "1108.50",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-02-01",
+                            "total": {
+                              "amount": "525.63",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-02-01",
+                            "to": "2025-03-01",
+                            "total": {
+                              "amount": "1799.62",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-03-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "137.11",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-05-01",
+                            "total": {
+                              "amount": "754.78",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-05-01",
+                            "to": "2025-06-01",
+                            "total": {
+                              "amount": "346.35",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-06-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "37.85",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-08-01",
+                            "total": {
+                              "amount": "15.83",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-08-01",
+                            "to": "2025-09-01",
+                            "total": {
+                              "amount": "89.90",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-09-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "240.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-11-01",
+                            "total": {
+                              "amount": "74.25",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-11-01",
+                            "to": "2025-12-01",
+                            "total": {
+                              "amount": "193.40",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-12-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "121.30",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Monthly cashflow for 2025, filtered by accounts",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "1350.00",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "1500.00",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "150.00",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-02-01",
+                            "total": {
+                              "amount": "300.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-02-01",
+                            "to": "2025-03-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-03-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-05-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-05-01",
+                            "to": "2025-06-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-06-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-08-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-08-01",
+                            "to": "2025-09-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-09-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-11-01",
+                            "total": {
+                              "amount": "1200.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-11-01",
+                            "to": "2025-12-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-12-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-02-01",
+                            "total": {
+                              "amount": "100.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-02-01",
+                            "to": "2025-03-01",
+                            "total": {
+                              "amount": "50.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-03-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-05-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-05-01",
+                            "to": "2025-06-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-06-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-08-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-08-01",
+                            "to": "2025-09-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-09-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-11-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-11-01",
+                            "to": "2025-12-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-12-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "daily": {
+                    "summary": "Daily cashflow for the first week of October",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "1069.35",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "1137.05",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "67.70",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-10-02",
+                            "total": {
+                              "amount": "180.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-02",
+                            "to": "2025-10-03",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-03",
+                            "to": "2025-10-04",
+                            "total": {
+                              "amount": "412.40",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-04",
+                            "to": "2025-10-05",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-05",
+                            "to": "2025-10-06",
+                            "total": {
+                              "amount": "225.75",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-06",
+                            "to": "2025-10-07",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-07",
+                            "to": "2025-10-08",
+                            "total": {
+                              "amount": "318.90",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-10-01",
+                            "to": "2025-10-02",
+                            "total": {
+                              "amount": "8.40",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-02",
+                            "to": "2025-10-03",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-03",
+                            "to": "2025-10-04",
+                            "total": {
+                              "amount": "19.65",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-04",
+                            "to": "2025-10-05",
+                            "total": {
+                              "amount": "6.20",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-05",
+                            "to": "2025-10-06",
+                            "total": {
+                              "amount": "0.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-06",
+                            "to": "2025-10-07",
+                            "total": {
+                              "amount": "22.10",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-07",
+                            "to": "2025-10-08",
+                            "total": {
+                              "amount": "11.35",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "weekly": {
+                    "summary": "Weekly cashflow for three weeks in October",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "1221.45",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "1292.00",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "70.55",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-09-28",
+                            "to": "2025-10-05",
+                            "total": {
+                              "amount": "690.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-05",
+                            "to": "2025-10-12",
+                            "total": {
+                              "amount": "312.40",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-12",
+                            "to": "2025-10-19",
+                            "total": {
+                              "amount": "289.60",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-09-28",
+                            "to": "2025-10-05",
+                            "total": {
+                              "amount": "48.60",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-05",
+                            "to": "2025-10-12",
+                            "total": {
+                              "amount": "9.15",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-12",
+                            "to": "2025-10-19",
+                            "total": {
+                              "amount": "12.80",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "quarterly": {
+                    "summary": "Quarterly cashflow for 2025",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "5873.13",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "10209.15",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "4336.02",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "2650.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "4000.00",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "890.25",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "2668.90",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2025-04-01",
+                            "total": {
+                              "amount": "2462.36",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-04-01",
+                            "to": "2025-07-01",
+                            "total": {
+                              "amount": "1138.98",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-07-01",
+                            "to": "2025-10-01",
+                            "total": {
+                              "amount": "345.73",
+                              "currency": "GBP"
+                            }
+                          },
+                          {
+                            "from": "2025-10-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "388.95",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "yearly": {
+                    "summary": "Yearly cashflow for 2025",
+                    "value": {
+                      "summary": {
+                        "total": {
+                          "amount": "5873.13",
+                          "currency": "GBP"
+                        },
+                        "total_income": {
+                          "amount": "10209.15",
+                          "currency": "GBP"
+                        },
+                        "total_spent": {
+                          "amount": "4336.02",
+                          "currency": "GBP"
+                        }
+                      },
+                      "income": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "10209.15",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      },
+                      "spent": {
+                        "data_points": [
+                          {
+                            "from": "2025-01-01",
+                            "to": "2026-01-01",
+                            "total": {
+                              "amount": "4336.02",
+                              "currency": "GBP"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/total-wealth/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search total wealth reports",
+        "operationId": "searchTotalWealth",
+        "description": "Get the total wealth of the business as a time series over the requested period.\n\nThe response always contains daily data points. Can be filtered by asset type.\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsTotalWealthSearchRequest"
+              },
+              "examples": {
+                "daily": {
+                  "summary": "Daily total wealth in November 2026",
+                  "value": {
+                    "from": "2026-11-01",
+                    "to": "2026-11-15"
+                  }
+                },
+                "filtered": {
+                  "summary": "Daily total wealth in November 2026, crypto only",
+                  "value": {
+                    "from": "2026-11-01",
+                    "to": "2026-11-15",
+                    "filter": {
+                      "asset_type": "crypto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Total wealth report for the requested period",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsTotalWealthSearchResponse"
+                },
+                "examples": {
+                  "daily": {
+                    "summary": "Daily total wealth in November 2026",
+                    "value": {
+                      "total": {
+                        "amount": "716.98",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2026-11-01",
+                          "to": "2026-11-02",
+                          "total": {
+                            "amount": "706.26",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-02",
+                          "to": "2026-11-03",
+                          "total": {
+                            "amount": "703.10",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-03",
+                          "to": "2026-11-04",
+                          "total": {
+                            "amount": "699.84",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-04",
+                          "to": "2026-11-05",
+                          "total": {
+                            "amount": "704.52",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-05",
+                          "to": "2026-11-06",
+                          "total": {
+                            "amount": "708.93",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-06",
+                          "to": "2026-11-07",
+                          "total": {
+                            "amount": "705.41",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-07",
+                          "to": "2026-11-08",
+                          "total": {
+                            "amount": "702.66",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-08",
+                          "to": "2026-11-09",
+                          "total": {
+                            "amount": "707.19",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-09",
+                          "to": "2026-11-10",
+                          "total": {
+                            "amount": "710.83",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-10",
+                          "to": "2026-11-11",
+                          "total": {
+                            "amount": "713.57",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-11",
+                          "to": "2026-11-12",
+                          "total": {
+                            "amount": "711.02",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-12",
+                          "to": "2026-11-13",
+                          "total": {
+                            "amount": "714.45",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-13",
+                          "to": "2026-11-14",
+                          "total": {
+                            "amount": "712.90",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-14",
+                          "to": "2026-11-15",
+                          "total": {
+                            "amount": "716.98",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Daily total wealth in November 2026, crypto only",
+                    "value": {
+                      "total": {
+                        "amount": "558.90",
+                        "currency": "GBP"
+                      },
+                      "data_points": [
+                        {
+                          "from": "2026-11-01",
+                          "to": "2026-11-02",
+                          "total": {
+                            "amount": "541.26",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-02",
+                          "to": "2026-11-03",
+                          "total": {
+                            "amount": "536.72",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-03",
+                          "to": "2026-11-04",
+                          "total": {
+                            "amount": "528.40",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-04",
+                          "to": "2026-11-05",
+                          "total": {
+                            "amount": "533.15",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-05",
+                          "to": "2026-11-06",
+                          "total": {
+                            "amount": "545.02",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-06",
+                          "to": "2026-11-07",
+                          "total": {
+                            "amount": "549.87",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-07",
+                          "to": "2026-11-08",
+                          "total": {
+                            "amount": "547.31",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-08",
+                          "to": "2026-11-09",
+                          "total": {
+                            "amount": "539.66",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-09",
+                          "to": "2026-11-10",
+                          "total": {
+                            "amount": "543.20",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-10",
+                          "to": "2026-11-11",
+                          "total": {
+                            "amount": "551.94",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-11",
+                          "to": "2026-11-12",
+                          "total": {
+                            "amount": "549.08",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-12",
+                          "to": "2026-11-13",
+                          "total": {
+                            "amount": "556.43",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-13",
+                          "to": "2026-11-14",
+                          "total": {
+                            "amount": "553.77",
+                            "currency": "GBP"
+                          }
+                        },
+                        {
+                          "from": "2026-11-14",
+                          "to": "2026-11-15",
+                          "total": {
+                            "amount": "558.90",
+                            "currency": "GBP"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/total-wealth/breakdown/search": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "post": {
+        "summary": "Search total wealth breakdown reports",
+        "operationId": "searchTotalWealthBreakdown",
+        "description": "Get the total wealth of the business grouped by asset type (e.g. cash, savings deposits, savings money market funds, merchant, or crypto) or asset group (e.g. cash, treasury, or merchant).\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Analytics** | Analytics | Read | `analytics:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "analytics:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "bad_request",
+              "description": "The request contains invalid fields or a date range that is empty, reversed, or includes future dates."
+            }
+          ],
+          "422": [
+            {
+              "code": "analytics_not_enabled",
+              "description": "Analytics is not enabled for this business."
+            }
+          ]
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsTotalWealthBreakdownSearchRequest"
+              },
+              "examples": {
+                "by_asset_type": {
+                  "summary": "Grouped by asset type",
+                  "value": {
+                    "from": "2026-11-01",
+                    "to": "2026-11-15",
+                    "dimension": "asset_type"
+                  }
+                },
+                "by_asset_group": {
+                  "summary": "Grouped by asset group",
+                  "value": {
+                    "from": "2026-11-01",
+                    "to": "2026-11-15",
+                    "dimension": "asset_group"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Total wealth grouped by the requested dimension",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsTotalWealthBreakdownResponse"
+                },
+                "examples": {
+                  "by_asset_type": {
+                    "summary": "Grouped by asset type",
+                    "value": {
+                      "total": {
+                        "amount": "716.98",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_type",
+                            "asset_type": "crypto"
+                          },
+                          "total": {
+                            "amount": "558.90",
+                            "currency": "GBP"
+                          },
+                          "percentage": 77.95,
+                          "account_count": 10
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_type",
+                            "asset_type": "cash"
+                          },
+                          "total": {
+                            "amount": "158.08",
+                            "currency": "GBP"
+                          },
+                          "percentage": 22.05,
+                          "account_count": 51
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_type",
+                            "asset_type": "merchant"
+                          },
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 0,
+                          "account_count": 1
+                        }
+                      ]
+                    }
+                  },
+                  "by_asset_group": {
+                    "summary": "Grouped by asset group",
+                    "value": {
+                      "total": {
+                        "amount": "716.98",
+                        "currency": "GBP"
+                      },
+                      "aggregations": [
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_group",
+                            "asset_group": "treasury"
+                          },
+                          "total": {
+                            "amount": "558.90",
+                            "currency": "GBP"
+                          },
+                          "percentage": 77.95,
+                          "account_count": 12
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_group",
+                            "asset_group": "cash"
+                          },
+                          "total": {
+                            "amount": "158.08",
+                            "currency": "GBP"
+                          },
+                          "percentage": 22.05,
+                          "account_count": 51
+                        },
+                        {
+                          "record_type": "default",
+                          "record_info": {
+                            "type": "asset_group",
+                            "asset_group": "merchant"
+                          },
+                          "total": {
+                            "amount": "0.00",
+                            "currency": "GBP"
+                          },
+                          "percentage": 0,
+                          "account_count": 1
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/AnalyticsBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AnalyticsForbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/AnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/AnalyticsRateLimited"
+          },
+          "default": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorWithId"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/card-invitations": {
       "parameters": [
         {
@@ -16406,6 +19813,22 @@
     }
   },
   "components": {
+    "headers": {
+      "Request-Id": {
+        "description": "The unique ID of the original request.\nCan be used for reference when contacting support or debugging issues.",
+        "schema": {
+          "type": "string",
+          "example": "19NKYQ7EBT9ZX"
+        }
+      },
+      "Retry-After": {
+        "description": "Time in seconds before the client should retry.",
+        "schema": {
+          "type": "integer",
+          "example": 120
+        }
+      }
+    },
     "securitySchemes": {
       "ApiKey": {
         "type": "http",
@@ -21511,6 +24934,1258 @@
             "default": "P0D"
           }
         }
+      },
+      "AnalyticsAggregationCycle": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "quarter",
+          "year"
+        ],
+        "example": "month",
+        "description": "The length of the interval that each returned data point covers, for example `month` returns one data point per month in the requested period."
+      },
+      "AnalyticsAssetType": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "savings_deposits",
+          "savings_mmf",
+          "merchant",
+          "crypto"
+        ],
+        "example": "cash",
+        "description": "The type of the asset contributing to the total wealth:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |"
+      },
+      "AnalyticsAssetGroup": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "treasury",
+          "merchant"
+        ],
+        "example": "treasury",
+        "description": "A group of asset types:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Cash accounts. |\n| **`treasury`** | Combines `savings_deposits`, `savings_mmf`, and `crypto`. |\n| **`merchant`** | Merchant balances. |"
+      },
+      "AnalyticsMoney": {
+        "type": "object",
+        "description": "A monetary amount and the currency it is expressed in.",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "example": "1099.72",
+            "description": "The monetary amount as a decimal string."
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AnalyticsCurrency"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ]
+      },
+      "AnalyticsCurrency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "example": "GBP",
+        "description": "The currency of the amount, provided as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code or a standard cryptocurrency code such as `BTC` or `ETH`."
+      },
+      "AnalyticsTransactionType": {
+        "type": "string",
+        "example": "topup",
+        "description": "The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added."
+      },
+      "AnalyticsTransactionTypes": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "topup",
+          "transfer"
+        ],
+        "description": "Restricts the analytics to transactions of the given types.",
+        "items": {
+          "$ref": "#/components/schemas/AnalyticsTransactionType",
+          "description": "**Array item:** The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added."
+        }
+      },
+      "AnalyticsPageToken": {
+        "type": "string",
+        "maxLength": 4096,
+        "example": "eyJvZmZzZXQiOjJ9",
+        "description": "An opaque cursor taken from `next_page_token` in a previous response.\nOmit it to retrieve the first page."
+      },
+      "AnalyticsLimit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 100,
+        "example": 20,
+        "description": "The maximum number of rows to return per page."
+      },
+      "AnalyticsReportingPeriodStart": {
+        "type": "string",
+        "format": "date",
+        "example": "2025-01-01",
+        "description": "The start date of the reporting period (inclusive).\nInterpreted in the business's timezone.\nCannot be in the future."
+      },
+      "AnalyticsReportingPeriodEnd": {
+        "type": "string",
+        "format": "date",
+        "example": "2025-02-01",
+        "description": "The end date of the reporting period (exclusive).\nInterpreted in the business's timezone.\nMust be 1-365 days after `from`.\nCannot be in the future.\nFor example, to cover all of January 2025, set the dates as follows: `from` -> `2025-01-01`, `to` -> `2025-02-01`."
+      },
+      "AnalyticsAccountIds": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
+          "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+        ],
+        "description": "Restricts the analytics to transactions on the given accounts. If not provided, the analytics cover all accounts of the business.",
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "description": "**Array item:** The ID of an account to include in the analytics."
+        }
+      },
+      "AnalyticsCurrencies": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "GBP",
+          "EUR"
+        ],
+        "description": "Restricts the analytics to transactions in the given currencies.",
+        "items": {
+          "$ref": "#/components/schemas/AnalyticsCurrency",
+          "description": "**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code or a standard cryptocurrency code such as `BTC` or `ETH`."
+        }
+      },
+      "AnalyticsMerchantIds": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b"
+        ],
+        "description": "Restricts the analytics to transactions made with the given merchants.",
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "description": "**Array item:** The ID of a merchant to include in the analytics."
+        }
+      },
+      "AnalyticsBrandIds": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f"
+        ],
+        "description": "Restricts the analytics to transactions made with the given brands.\nA brand groups multiple merchants.\nFor example, `Amazon UK` and `Amazon PL` are merchants, and `Amazon` is their brand.",
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "description": "**Array item:** The ID of a brand to include in the analytics."
+        }
+      },
+      "AnalyticsSpendProgramIds": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "a1b2c3d4-e5f6-4789-aabb-001122334455",
+          "b2c3d4e5-f6a7-4898-9abb-112233445566"
+        ],
+        "description": "Restricts the analytics to transactions made under the given spend programs.",
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "description": "**Array item:** The ID of a spend program to include in the analytics."
+        }
+      },
+      "AnalyticsTeamMemberIds": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c",
+          "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+        ],
+        "description": "Restricts the analytics to transactions made by the given team members.",
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "description": "**Array item:** The ID of a team member to include in the analytics."
+        }
+      },
+      "AnalyticsMerchantCategories": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "food",
+          "software"
+        ],
+        "description": "Restricts the analytics to transactions with merchants in the given categories.",
+        "items": {
+          "type": "string",
+          "example": "food",
+          "description": "**Array item:** A merchant category to include in the analytics."
+        }
+      },
+      "AnalyticsMerchantCountries": {
+        "type": "array",
+        "maxItems": 100,
+        "example": [
+          "GB",
+          "US"
+        ],
+        "description": "Restricts the analytics to transactions with merchants in the given countries.",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "example": "GB",
+          "description": "**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code."
+        }
+      },
+      "AnalyticsSpendingSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "aggregation_cycle": {
+            "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsSpendingFilter"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "aggregation_cycle"
+        ]
+      },
+      "AnalyticsSpendingBreakdownSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "transaction_type",
+              "merchant_category",
+              "merchant_country",
+              "merchant_group",
+              "team_member",
+              "currency",
+              "spend_program"
+            ],
+            "example": "merchant_category",
+            "description": "The dimension to group spending by."
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsSpendingFilter"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/AnalyticsLimit"
+          },
+          "page_token": {
+            "$ref": "#/components/schemas/AnalyticsPageToken"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "dimension"
+        ]
+      },
+      "AnalyticsIncomeSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "aggregation_cycle": {
+            "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsIncomeFilter"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "aggregation_cycle"
+        ]
+      },
+      "AnalyticsIncomeBreakdownSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "transaction_type",
+              "currency"
+            ],
+            "example": "transaction_type",
+            "description": "The dimension to group income by."
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsIncomeFilter"
+          },
+          "limit": {
+            "$ref": "#/components/schemas/AnalyticsLimit"
+          },
+          "page_token": {
+            "$ref": "#/components/schemas/AnalyticsPageToken"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "dimension"
+        ]
+      },
+      "AnalyticsCashflowSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "aggregation_cycle": {
+            "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsCashflowFilter"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "aggregation_cycle"
+        ]
+      },
+      "AnalyticsTotalWealthSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/AnalyticsTotalWealthFilter"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "AnalyticsSpendingFilter": {
+        "type": "object",
+        "description": "Filters for the spending report.",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/AnalyticsAccountIds"
+          },
+          "merchant_id": {
+            "$ref": "#/components/schemas/AnalyticsMerchantIds"
+          },
+          "brand_id": {
+            "$ref": "#/components/schemas/AnalyticsBrandIds"
+          },
+          "spend_program_id": {
+            "$ref": "#/components/schemas/AnalyticsSpendProgramIds"
+          },
+          "team_member_id": {
+            "$ref": "#/components/schemas/AnalyticsTeamMemberIds"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AnalyticsCurrencies"
+          },
+          "merchant_category": {
+            "$ref": "#/components/schemas/AnalyticsMerchantCategories"
+          },
+          "merchant_country": {
+            "$ref": "#/components/schemas/AnalyticsMerchantCountries"
+          },
+          "transaction_type": {
+            "$ref": "#/components/schemas/AnalyticsTransactionTypes"
+          }
+        }
+      },
+      "AnalyticsIncomeFilter": {
+        "type": "object",
+        "description": "Filters for the income report.",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/AnalyticsAccountIds"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AnalyticsCurrencies"
+          },
+          "transaction_type": {
+            "$ref": "#/components/schemas/AnalyticsTransactionTypes"
+          }
+        }
+      },
+      "AnalyticsCashflowFilter": {
+        "type": "object",
+        "description": "Filters for the cashflow report.",
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/AnalyticsAccountIds"
+          }
+        }
+      },
+      "AnalyticsTotalWealthFilter": {
+        "type": "object",
+        "description": "Filters for the total wealth report.",
+        "properties": {
+          "asset_type": {
+            "description": "Restricts the report to the given asset type.\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |\n\nOmit it to include all asset types.",
+            "type": "string",
+            "enum": [
+              "cash",
+              "savings_deposits",
+              "savings_mmf",
+              "merchant",
+              "crypto"
+            ],
+            "example": "crypto"
+          }
+        }
+      },
+      "AnalyticsTotalWealthBreakdownSearchRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+          },
+          "to": {
+            "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "asset_type",
+              "asset_group"
+            ],
+            "example": "asset_type",
+            "description": "The dimension to group wealth by:\n\n| Dimension value | Example groupings |\n| --- | --- |\n| **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |\n| **`asset_group`** | `cash`, `treasury`, `merchant` |"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "dimension"
+        ]
+      },
+      "AnalyticsTimeSeriesDataPoint": {
+        "type": "object",
+        "description": "A single data point of a time series.",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "example": "2025-08-01",
+            "description": "The start date of this data point (inclusive). Interpreted in the business's timezone."
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "example": "2025-08-02",
+            "description": "The end date of this data point (exclusive). Interpreted in the business's timezone."
+          },
+          "total": {
+            "description": "The total for this data point's interval, i.e. the sum of the transactions in this interval.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "total"
+        ]
+      },
+      "AnalyticsSpendingSearchResponse": {
+        "type": "object",
+        "description": "A spending time series report with the period total.",
+        "properties": {
+          "total": {
+            "description": "The total spending for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "data_points": {
+            "type": "array",
+            "description": "Data points for the requested aggregation cycle.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
+              "description": "**Array item:** A single data point of the spending time series."
+            }
+          }
+        },
+        "required": [
+          "total",
+          "data_points"
+        ]
+      },
+      "AnalyticsIncomeSearchResponse": {
+        "type": "object",
+        "description": "An income time series report with the period total.",
+        "properties": {
+          "total": {
+            "description": "The total income for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "data_points": {
+            "type": "array",
+            "description": "Data points for the requested aggregation cycle.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
+              "description": "**Array item:** A single data point of the income time series."
+            }
+          }
+        },
+        "required": [
+          "total",
+          "data_points"
+        ]
+      },
+      "AnalyticsTotalWealthSearchResponse": {
+        "type": "object",
+        "description": "A total wealth time series report with the period total.",
+        "properties": {
+          "total": {
+            "description": "The total wealth of the business.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "data_points": {
+            "type": "array",
+            "description": "Daily data points over the requested period.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTotalWealthDataPoint",
+              "description": "**Array item:** A single data point of the total wealth time series."
+            }
+          }
+        },
+        "required": [
+          "total",
+          "data_points"
+        ]
+      },
+      "AnalyticsTotalWealthDataPoint": {
+        "type": "object",
+        "description": "A single data point of a total wealth time series.",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-08-01",
+            "description": "The start date of this data point (inclusive). Interpreted in the business's timezone."
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-08-02",
+            "description": "The end date of this data point (exclusive). Interpreted in the business's timezone."
+          },
+          "total": {
+            "description": "The total value of the business's assets.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "total"
+        ]
+      },
+      "AnalyticsTimeSeries": {
+        "type": "object",
+        "description": "A time series of a cashflow side.",
+        "properties": {
+          "data_points": {
+            "type": "array",
+            "description": "Data points for the requested aggregation cycle.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
+              "description": "**Array item:** A single data point of the cashflow time series."
+            }
+          }
+        },
+        "required": [
+          "data_points"
+        ]
+      },
+      "AnalyticsCashflowSummary": {
+        "type": "object",
+        "description": "The period totals of a cashflow report.",
+        "properties": {
+          "total": {
+            "description": "The net cashflow, calculated as income minus spending.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "total_income": {
+            "description": "The total income for the requested period.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "total_spent": {
+            "description": "The total spending for the requested period.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          }
+        },
+        "required": [
+          "total",
+          "total_income",
+          "total_spent"
+        ]
+      },
+      "AnalyticsCashflowResponse": {
+        "type": "object",
+        "description": "A cashflow report with income and spending time series and the period totals.",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/AnalyticsCashflowSummary"
+          },
+          "income": {
+            "description": "The income time series.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTimeSeries"
+              }
+            ]
+          },
+          "spent": {
+            "description": "The spending time series.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTimeSeries"
+              }
+            ]
+          }
+        },
+        "required": [
+          "summary",
+          "income",
+          "spent"
+        ]
+      },
+      "AnalyticsExcludedSummary": {
+        "type": "object",
+        "description": "Summary of the transactions that a user excluded from analytics.",
+        "properties": {
+          "total": {
+            "description": "The total amount of the excluded transactions.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "transaction_count": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 2,
+            "description": "The number of excluded transactions."
+          }
+        },
+        "required": [
+          "total",
+          "transaction_count"
+        ]
+      },
+      "AnalyticsSpendingRecordInfo": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AnalyticsMerchantCategoryRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsMerchantCountryRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsMerchantGroupRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsTeamMemberRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsTransactionTypeRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsCurrencyRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsSpendProgramRecordInfo"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "merchant_category": "#/components/schemas/AnalyticsMerchantCategoryRecordInfo",
+            "merchant_country": "#/components/schemas/AnalyticsMerchantCountryRecordInfo",
+            "merchant_group": "#/components/schemas/AnalyticsMerchantGroupRecordInfo",
+            "team_member": "#/components/schemas/AnalyticsTeamMemberRecordInfo",
+            "transaction_type": "#/components/schemas/AnalyticsTransactionTypeRecordInfo",
+            "currency": "#/components/schemas/AnalyticsCurrencyRecordInfo",
+            "spend_program": "#/components/schemas/AnalyticsSpendProgramRecordInfo"
+          }
+        },
+        "description": "The dimension value that a spending breakdown row represents, for example a merchant category name or a team member ID."
+      },
+      "AnalyticsIncomeRecordInfo": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AnalyticsTransactionTypeRecordInfo"
+          },
+          {
+            "$ref": "#/components/schemas/AnalyticsCurrencyRecordInfo"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "transaction_type": "#/components/schemas/AnalyticsTransactionTypeRecordInfo",
+            "currency": "#/components/schemas/AnalyticsCurrencyRecordInfo"
+          }
+        },
+        "description": "The dimension value that an income breakdown row represents, for example a currency code or transaction type."
+      },
+      "AnalyticsMerchantCategoryRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "merchant_category"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "software",
+            "description": "Merchant category display name."
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ]
+      },
+      "AnalyticsMerchantCountryRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "merchant_country"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "example": "GB",
+            "description": "Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code."
+          }
+        },
+        "required": [
+          "type",
+          "country"
+        ]
+      },
+      "AnalyticsMerchantGroupRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "merchant_group"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The merchant UUID for the `merchant` group, or the brand UUID for the `brand` group."
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "merchant",
+              "brand"
+            ],
+            "description": "Whether the record represents a merchant or a brand.\n\n| Value | Meaning | Example |\n|-------|---------|---------|\n| `merchant` | The merchant doesn't belong to any brand. | Joe's Café |\n| `brand` | The merchant belongs to a brand. | Amazon |"
+          },
+          "name": {
+            "type": "string",
+            "example": "Software Ltd",
+            "description": "Display name of the merchant or brand."
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "group"
+        ]
+      },
+      "AnalyticsTeamMemberRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "team_member"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The team member UUID."
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "AnalyticsTransactionTypeRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "transaction_type"
+            ]
+          },
+          "transaction_type": {
+            "$ref": "#/components/schemas/AnalyticsTransactionType"
+          }
+        },
+        "required": [
+          "type",
+          "transaction_type"
+        ]
+      },
+      "AnalyticsCurrencyRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "currency"
+            ]
+          },
+          "currency": {
+            "$ref": "#/components/schemas/AnalyticsCurrency"
+          }
+        },
+        "required": [
+          "type",
+          "currency"
+        ]
+      },
+      "AnalyticsSpendProgramRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "spend_program"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The spend program UUID."
+          },
+          "name": {
+            "type": "string",
+            "example": "Team budget",
+            "description": "Display name of the spend program."
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "AnalyticsAssetTypeRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "asset_type"
+            ]
+          },
+          "asset_type": {
+            "$ref": "#/components/schemas/AnalyticsAssetType"
+          }
+        },
+        "required": [
+          "type",
+          "asset_type"
+        ]
+      },
+      "AnalyticsAssetGroupRecordInfo": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "asset_group"
+            ]
+          },
+          "asset_group": {
+            "$ref": "#/components/schemas/AnalyticsAssetGroup"
+          }
+        },
+        "required": [
+          "type",
+          "asset_group"
+        ]
+      },
+      "AnalyticsSpendingAggregationRecord": {
+        "type": "object",
+        "description": "A single row of a spending breakdown, i.e. one group of transactions that share the value of the requested dimension.",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "default",
+              "other",
+              "excluded"
+            ],
+            "example": "default",
+            "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |"
+          },
+          "record_info": {
+            "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsSpendingRecordInfo"
+              }
+            ]
+          },
+          "total": {
+            "description": "The total of the transactions in this group, in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 27.4,
+            "description": "The share of the overall total that this group represents, on a 0-100 scale."
+          },
+          "transaction_count": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 42,
+            "description": "The number of transactions in this group."
+          }
+        },
+        "required": [
+          "record_type",
+          "total",
+          "percentage",
+          "transaction_count"
+        ]
+      },
+      "AnalyticsIncomeAggregationRecord": {
+        "type": "object",
+        "description": "A single row of a income breakdown, i.e. one group of transactions that share the value of the requested dimension.",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "default",
+              "other",
+              "excluded"
+            ],
+            "example": "default",
+            "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |"
+          },
+          "record_info": {
+            "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsIncomeRecordInfo"
+              }
+            ]
+          },
+          "total": {
+            "description": "The total of the transactions in this group, in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 27.4,
+            "description": "The share of the overall total that this group represents, on a 0-100 scale."
+          },
+          "transaction_count": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 42,
+            "description": "The number of transactions in this group."
+          }
+        },
+        "required": [
+          "record_type",
+          "total",
+          "percentage",
+          "transaction_count"
+        ]
+      },
+      "AnalyticsSpendingBreakdownResponse": {
+        "type": "object",
+        "description": "A spending breakdown report with the period total and one row per dimension value.",
+        "properties": {
+          "total": {
+            "description": "The total spending for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "aggregations": {
+            "type": "array",
+            "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsSpendingAggregationRecord",
+              "description": "**Array item:** A single row of the breakdown."
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "An opaque cursor for the next page. Omitted when no further pages exist."
+          },
+          "excluded": {
+            "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsExcludedSummary"
+              }
+            ]
+          }
+        },
+        "required": [
+          "total",
+          "aggregations"
+        ]
+      },
+      "AnalyticsIncomeBreakdownResponse": {
+        "type": "object",
+        "description": "An income breakdown report with the period total and one row per dimension value.",
+        "properties": {
+          "total": {
+            "description": "The total income for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "aggregations": {
+            "type": "array",
+            "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsIncomeAggregationRecord",
+              "description": "**Array item:** A single row of the breakdown."
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "An opaque cursor for the next page. Omitted when no further pages exist."
+          },
+          "excluded": {
+            "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsExcludedSummary"
+              }
+            ]
+          }
+        },
+        "required": [
+          "total",
+          "aggregations"
+        ]
+      },
+      "AnalyticsTotalWealthAggregationRecord": {
+        "type": "object",
+        "description": "A single row of a total wealth breakdown, i.e. one asset type or asset group.",
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "default"
+            ],
+            "example": "default",
+            "description": "The type of this record.\nTotal wealth breakdowns contain only `default` records.\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of assets sharing the requested dimension value. |"
+          },
+          "record_info": {
+            "description": "The asset type or group of this row.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsAssetTypeRecordInfo"
+              },
+              {
+                "$ref": "#/components/schemas/AnalyticsAssetGroupRecordInfo"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "asset_type": "#/components/schemas/AnalyticsAssetTypeRecordInfo",
+                "asset_group": "#/components/schemas/AnalyticsAssetGroupRecordInfo"
+              }
+            }
+          },
+          "total": {
+            "description": "The total value of the assets in this group, in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 60,
+            "description": "The share of the overall total that this group represents, on a 0-100 scale."
+          },
+          "account_count": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 3,
+            "description": "The number of accounts included in this group."
+          }
+        },
+        "required": [
+          "record_type",
+          "record_info",
+          "total",
+          "percentage",
+          "account_count"
+        ]
+      },
+      "AnalyticsTotalWealthBreakdownResponse": {
+        "type": "object",
+        "description": "A total wealth breakdown by asset type or asset group.",
+        "properties": {
+          "total": {
+            "description": "The total wealth of the business.\nExpressed in the business's base currency.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsMoney"
+              }
+            ]
+          },
+          "aggregations": {
+            "type": "array",
+            "description": "Rows for the requested dimension, ordered by total in the business's base currency in descending order.\nRows with the same total keep the order in which the values are listed in the enum - see `record_info.asset_type` and `record_info.asset_group`.\nGroup totals and account counts are combined before percentages are calculated.",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTotalWealthAggregationRecord",
+              "description": "**Array item:** A single row of the total wealth breakdown."
+            }
+          }
+        },
+        "required": [
+          "total",
+          "aggregations"
+        ]
+      },
+      "AnalyticsError": {
+        "type": "object",
+        "description": "An error response.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "The description of the error."
+          },
+          "error_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The ID of the specific error instance. Used for traceability."
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "error_id"
+        ]
       }
     },
     "parameters": {
@@ -21556,24 +26231,37 @@
     "responses": {
       "Unauthorized": {
         "description": "Unauthorized – authentication credentials are missing or invalid\n\nReturned when the request was not fulfilled because authentication has failed or has not been provided.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/ErrorWithId"
             },
             "examples": {
-              "access_token_invalid_or_expired": {
-                "summary": "Access token invalid or expired",
+              "invalid_api_key": {
+                "summary": "Invalid API key",
                 "value": {
-                  "error_id": "69bb3be2-24b7-afe7-8c69-c9f26aa37a69",
+                  "error_id": "6b043594-38a0-a398-aa83-156fb0a47794",
+                  "code": "unauthenticated",
+                  "message": "Invalid API key"
+                }
+              },
+              "access_token_invalid_or_expired": {
+                "summary": "Access token invalid or expired (legacy auth)",
+                "value": {
+                  "error_id": "6b044267-34ee-a331-8eee-197195c59574",
                   "code": 1000,
                   "message": "Access token is invalid or has expired. Please refresh your access token or generate a new one following the 'Get a new access token' guide in the Revolut API docs."
                 }
               },
               "invalid_token": {
-                "summary": "Invalid token",
+                "summary": "Invalid Authorization header value",
                 "value": {
-                  "error_id": "7835beae-98ed-42dc-b993-95f4ded951a1",
+                  "error_id": "6b0442ff-f1ad-af28-bcc5-432f748d4679",
                   "code": 1000,
                   "message": "Invalid token. The authorization header must follow the 'Bearer <token>' format."
                 }
@@ -21584,6 +26272,11 @@
       },
       "Forbidden": {
         "description": "Action forbidden - insufficient permissions to perform this action\n\nReturned, for example, when you don't have permissions necessary to perform this action.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -21598,7 +26291,15 @@
         }
       },
       "TooManyRequests": {
-        "description": "Too many requests\n\nReturned, for example, when the rate limit has been exceeded.\nIf the response includes the `Retry-After` instruction, please respect it and refrain from earlier retry attempts.",
+        "description": "Too many requests\n\nReturned, for example, when the rate limit has been exceeded.\nIf the response includes the `Retry-After` header, check it for the number of seconds to wait, and retry only after that time has passed - not earlier.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -21618,7 +26319,7 @@
                 "value": {
                   "error_id": "06153eec-c5cd-4db8-8898-7ae96b9d89ab",
                   "code": 3162,
-                  "message": "Request rate limit has been reached. Try again after 30 seconds."
+                  "message": "Request rate limit has been reached. Try again later."
                 }
               }
             }
@@ -21627,6 +26328,11 @@
       },
       "InternalServerError": {
         "description": "Internal server error\n\nAn unexpected application error occurred.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -21642,6 +26348,11 @@
       },
       "ServiceUnavailable": {
         "description": "Service Unavailable\n\nThe system is temporarily unavailable.\nIf the response includes the `Retry-After` header instruction, please respect it and refrain from earlier retry attempts.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
@@ -21656,6 +26367,126 @@
                   "message": "The service is temporarily unavailable. Try again in a few moments. If the issue persists, please contact support"
                 }
               }
+            }
+          }
+        }
+      },
+      "AnalyticsBadRequest": {
+        "description": "Bad Request\n\nReturned when the request contains invalid fields or a date range that is empty, reversed, or includes future dates.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AnalyticsError"
+            },
+            "examples": {
+              "missing_required_field": {
+                "summary": "Missing required field",
+                "value": {
+                  "code": "bad_request",
+                  "message": "'from' is required",
+                  "error_id": "3b1f6c2a-9e4d-4f7a-b1c8-6e2f8a9d0c4b"
+                }
+              },
+              "invalid_date_format": {
+                "summary": "Invalid date format",
+                "value": {
+                  "code": "bad_request",
+                  "message": "'from' must be a valid date (YYYY-MM-DD)",
+                  "error_id": "8a4d2e6f-1c3b-4a5d-9e7f-2b8c0d1e3a5c"
+                }
+              },
+              "empty_or_reversed_range": {
+                "summary": "Empty or reversed period",
+                "value": {
+                  "code": "bad_request",
+                  "message": "from must be before to",
+                  "error_id": "6b06a635-e558-a87f-a3ba-1da73ed4b642"
+                }
+              },
+              "period_too_long": {
+                "summary": "Period longer than 365 days",
+                "value": {
+                  "code": "bad_request",
+                  "message": "The period between 'from' and 'to' must not exceed 365 days",
+                  "error_id": "5c7e9a1b-3d5f-4c6e-8a0b-1d3f5a7c9e2b"
+                }
+              },
+              "period_includes_future_dates": {
+                "summary": "Period includes future dates",
+                "value": {
+                  "code": "bad_request",
+                  "message": "The reporting period must not include future dates (interpreted in the business's timezone)",
+                  "error_id": "6b069cc4-2a04-a6d9-ab8f-f524b636c36c"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AnalyticsForbidden": {
+        "description": "Forbidden\n\nReturned when your API key is missing the required `analytics:read` permission.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AnalyticsError"
+            },
+            "example": {
+              "code": "forbidden",
+              "message": "The following scopes are required: [analytics:read]",
+              "error_id": "e2a4c6b8-1d3f-4a5c-9e7b-0f2d4a6c8e1b"
+            }
+          }
+        }
+      },
+      "AnalyticsNotEnabled": {
+        "description": "Unprocessable entity\n\nReturned when the Analytics capability is not enabled for your business.\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AnalyticsError"
+            },
+            "example": {
+              "code": "analytics_not_enabled",
+              "message": "Analytics is not enabled for this business",
+              "error_id": "b6d8f0a2-4c6e-4d8f-9a1b-3c5e7a9d1f3b"
+            }
+          }
+        }
+      },
+      "AnalyticsRateLimited": {
+        "description": "Too many requests\n\nReturned when the request rate limit has been exceeded.\nThe response includes a `Retry-After` header: check it for the number of seconds to wait, and retry only after that time has passed - not earlier.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AnalyticsError"
+            },
+            "example": {
+              "code": "rate_limit_exceeded",
+              "message": "Request rate limit has been reached. Try again later.",
+              "error_id": "c9e1a3b5-7d9f-4e1a-8b3c-5d7f9a1c3e5d"
             }
           }
         }
@@ -23294,6 +28125,10 @@
     {
       "name": "Accounts",
       "description": "Get the balances, full banking details, and other details of your business accounts. \n\nFor more information, see the guides: [Get your account details](https://developer.revolut.com/docs/guides/manage-accounts/accounts-and-transactions/manage-your-accounts)."
+    },
+    {
+      "name": "Analytics",
+      "description": "Get business analytics: spending, income, cashflow, and total wealth metrics over time, with optional segmentation and breakdowns.\n\n- **Spending reports**: as a [time series](https://developer.revolut.com/docs/api/business#search-spending), as a [breakdown](https://developer.revolut.com/docs/api/business#search-spending-breakdown)\n- **Income reports**: as a [time series](https://developer.revolut.com/docs/api/business#search-income), as a [breakdown](https://developer.revolut.com/docs/api/business#search-income-breakdown)\n- **Cashflow report**: [income and spending time series with period totals](https://developer.revolut.com/docs/api/business#search-cashflow)\n- **Total wealth reports**: as a [time series](https://developer.revolut.com/docs/api/business#search-total-wealth), as a [breakdown](https://developer.revolut.com/docs/api/business#search-total-wealth-breakdown)\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).\n\n:::info\nThe Analytics endpoints are read-only.\nThe search requests are safe to retry and do not require an `Idempotency-Key`.\n:::"
     },
     {
       "name": "Cards",
