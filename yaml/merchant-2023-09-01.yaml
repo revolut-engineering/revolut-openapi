@@ -6866,7 +6866,7 @@ components:
           $ref: '#/components/schemas/Address-v2'
         payments:
           type: array
-          description: The details of all the payments that have been made towards this order (successful or unsuccessful).
+          description: The details of all the payments that have been made towards this order (successful or unsuccessful). If no payment attempts have been submitted towards this order, this array is omitted from the response.
           items:
             $ref: '#/components/schemas/Payment-v2'
         location_id:
@@ -7595,7 +7595,7 @@ components:
           $ref: '#/components/schemas/Address'
         payments:
           type: array
-          description: The details of all the payment attempts that have been made towards this order (successful or unsuccessful).
+          description: The details of all the payment attempts that have been made towards this order (successful or unsuccessful). If no payment attempts have been submitted towards this order, this array is omitted from the response.
           items:
             $ref: '#/components/schemas/Payment'
         related:
