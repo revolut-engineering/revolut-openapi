@@ -21318,7 +21318,7 @@ components:
       required: true
       schema:
         type: string
-        example: Bearer r_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ
+        example: Bearer sk_rev_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ
       description: |-
         This parameter authorises requests with your API key, passed as a `Bearer` token in the request header.
         If you haven't migrated to the API key yet, it accepts your access token instead (deprecated).
