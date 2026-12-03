@@ -1442,6 +1442,14 @@ paths:
       description: |-
         Create a `customer` object.
 
+        :::tip [When do you need a customer email?]
+        You only need a `customer` with an `email` if you want to save payment details with the Revolut Checkout Widget, or accept [Revolut Pay](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-pay/introduction) payments with a card payment source.
+
+        For one-off payments — including card payments and Revolut Pay payments made with the customer's Revolut account balance — you don't need a `customer` object or an `email` in the order: for Revolut Pay account payments, the customer's Revolut profile email is used automatically.
+
+        If you accept card payments with the Revolut Checkout Widget, the widget still collects the customer's name and email in its payment flow — in the pop-up, or through `createCardField()` / `submit()` with the card field — even for one-off payments. This doesn't change the order-level requirements above: see the [card field guide](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/card-payments/web/card-field).
+        :::
+
         :::note [No automatic deduplication]
         The API does not prevent creating multiple customers with the same email address or phone number.
 
@@ -8401,6 +8409,10 @@ components:
         :::info
         To avoid unintentional duplication of customer records, search for an existing customer by email or phone using the [List customers](https://developer.revolut.com/docs/api/merchant#retrieve-customer-list) endpoint first, then provide `customer.id` in the order.
         :::
+
+        A `customer` with an `email` is only necessary if you want to save the customer's payment details with the Revolut Checkout Widget, or accept [Revolut Pay](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-pay/introduction) payments with a card payment source. For one-off payments — including card payments and Revolut Pay payments made with the customer's Revolut account balance — you don't need a `customer` object or an `email`: for Revolut Pay account payments, the customer's Revolut profile email is used automatically.
+
+        If you accept card payments with the Revolut Checkout Widget, the widget still collects the customer's name and email in its payment flow, even for one-off payments.
       properties:
         id:
           type: string
