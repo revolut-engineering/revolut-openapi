@@ -14,7 +14,7 @@ info:
 
     You can view accounts, manage counterparties, make payments or currency exchanges without manual effort in the Web UI:
 
-    - Accounting: [Account management](https://developer.revolut.com/docs/api/business#get-account), [Accounting settings](https://developer.revolut.com/docs/api/business#tag-accounting), [Expense management](https://developer.revolut.com/docs/api/business#get-expense), [Transactions](https://developer.revolut.com/docs/api/business#get-transactions) 
+    - Accounting: [Account management](https://developer.revolut.com/docs/api/business#get-account), [Accounting settings](https://developer.revolut.com/docs/api/business#tag-accounting), [Suppliers](https://developer.revolut.com/docs/api/business#tag-suppliers), [Expense management](https://developer.revolut.com/docs/api/business#get-expense), [Transactions](https://developer.revolut.com/docs/api/business#get-transactions) 
     - Payments: 
       - [Counterparty management](https://developer.revolut.com/docs/api/business#get-counterparties)
       - Payment management: [Payment drafts](https://developer.revolut.com/docs/api/business#delete-payment-draft), [Payout links](https://developer.revolut.com/docs/api/business#get-payout-link), [Transfers](https://developer.revolut.com/docs/api/business#tag-transfers)
@@ -11827,6 +11827,1498 @@ paths:
           $ref: '#/components/responses/UnexpectedError'
       tags:
         - Simulations
+  /suppliers:
+    parameters:
+      - $ref: '#/components/parameters/Authorization'
+      - $ref: '#/components/parameters/Revolut-Api-Timestamp'
+      - $ref: '#/components/parameters/Revolut-Api-Signature'
+    post:
+      summary: Create a supplier
+      operationId: createSupplier
+      description: |-
+        Create a supplier for your business.
+
+        Suppliers are the accounting suppliers that your [bills](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/) are matched against, including those synchronised from connected accounting integrations (BillPay).
+
+        You must provide an `Idempotency-Key` header with each creation request.
+        The key is stored and honoured for at least 24 hours; the retention period can be longer.
+        - Each key can be used to create only one supplier. Reusing a previously used key returns a `409` error, regardless of the request payload.
+        - Failed requests do not consume the key, so you can safely retry a failed request with the same key.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Write | `suppliers:write` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - WRITE
+      x-api-access:
+        scopes:
+          - suppliers:write
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: |-
+            A unique key for this supplier creation, provided as a UUID and scoped to your business.
+            Each key can create only one supplier.
+            Reusing a previously used key returns a `409` error, regardless of the request payload.
+            A used key remains consumed, including after the created supplier is archived.
+            Failed requests do not consume the key.
+          schema:
+            type: string
+            format: uuid
+          example: e0d4131c-42b5-4d06-9f3b-8d0a3f5c7a91
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSupplierRequest'
+            examples:
+              supplier_with_recipient:
+                summary: Supplier with a recipient mapping
+                value:
+                  name: Office Supplies Ltd
+                  recipients:
+                    - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                      recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                      recipient_type: external
+                  currency: GBP
+              supplier_with_email_override:
+                summary: Supplier with a manual email override
+                value:
+                  name: Marketing Services Ltd
+                  recipients: []
+                  email: accounts@marketingservices.example.com
+      responses:
+        '201':
+          description: |-
+            Supplier created.
+            The response returns the full details of the new supplier.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierResponse'
+              examples:
+                supplier_with_recipient:
+                  summary: Supplier with a recipient mapping
+                  value:
+                    id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                    name: Office Supplies Ltd
+                    state: active
+                    created_at: '2026-03-11T17:03:25.570942Z'
+                    updated_at: '2026-03-11T17:03:25.570942Z'
+                    currency: GBP
+                    multi_currency_supported: false
+                    recipients:
+                      - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                        recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                        recipient_type: external
+                        name: Office Supplies Ltd
+                supplier_with_email_override:
+                  summary: Supplier with a manual email override
+                  value:
+                    id: 8d749b93-4a2e-4f28-8b5b-9d64fe2e1d62
+                    name: Marketing Services Ltd
+                    state: active
+                    created_at: '2026-03-10T09:15:42.104318Z'
+                    updated_at: '2026-03-10T09:15:42.104318Z'
+                    multi_currency_supported: true
+                    recipients: []
+                    email: accounts@marketingservices.example.com
+                    manual_override_email: accounts@marketingservices.example.com
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when a required parameter is missing or malformatted, a required currency is missing, or the email is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                idempotency_key_missing:
+                  summary: Idempotency-Key header missing or empty
+                  value:
+                    error_id: 6b05b808-ddbf-a0fa-a933-9fb60dac66ad
+                    code: 2101
+                    message: '''header.Idempotency-Key'' must not be empty'
+                param_required:
+                  summary: Required parameter(s) missing
+                  value:
+                    error_id: 6b0f4d92-f151-a605-a1c2-82eff6f7d003
+                    code: 2101
+                    message: '''name'' is required, ''recipients'' is required'
+                param_value_too_long:
+                  summary: Parameter value too long
+                  value:
+                    error_id: 6b0fdb66-03ca-a1ec-a4b0-03641282b124
+                    code: 2101
+                    message: '''name'' must be at most 80 characters'
+                invalid_email:
+                  summary: Invalid email
+                  value:
+                    error_id: 6b0f2d40-b618-a868-ad3e-442be3bda701
+                    code: 2101
+                    message: '''email'' must be a valid email address'
+                currency_required:
+                  summary: Currency is required
+                  value:
+                    error_id: 6b0f8f06-32b7-ab68-adff-a5f8223cd529
+                    code: 2101
+                    message: '''currency'' is required'
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersWrite'
+        '404':
+          description: |-
+            Not found
+
+            Returned when a requested recipient does not exist in your business.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fe6aa-2f6a-af2e-a39a-cb3d0a04ad4d
+                code: 3006
+                message: Recipient with id 2a3520af-e6f7-416c-821e-0e83ffac1dfa not found
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '409':
+          description: |-
+            Conflict
+
+            Request conflicts with the current state of the resource.
+            Returned, for example, when the `Idempotency-Key` was already used to create a supplier, a supplier with the provided name already exists, or a recipient is already mapped to another supplier and `reassign` is not set to `true`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                idempotency_key_reused:
+                  summary: Idempotency key already used
+                  value:
+                    error_id: 6b0f6c6e-7dfd-a99c-a510-3f98361fc484
+                    code: 3020
+                    message: Supplier with Idempotency-Key 'e0d4131c-42b5-4d06-9f3b-8d0a3f5c7a91' already exists
+                supplier_name_exists:
+                  summary: Supplier name must be unique
+                  value:
+                    error_id: 6b0f67a3-07c6-af2f-a9ec-22e912aa71d4
+                    code: 3563
+                    message: Supplier name already exists
+                recipient_already_mapped:
+                  summary: Recipient already mapped to another supplier
+                  value:
+                    error_id: 6b0f2783-416b-a271-afe7-912077bb6a7c
+                    code: 3555
+                    message: Recipient is already mapped to another supplier
+                concurrent_change:
+                  summary: Recipient mappings changed concurrently
+                  value:
+                    error_id: 6b0f5af7-ba2c-a330-a6fa-9f39d6fa0353
+                    code: 3012
+                    message: Recipient mappings changed concurrently; retry the request
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers, or when the recipient and supplier currencies differ.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                business_verification_required:
+                  summary: Business verification required
+                  value:
+                    error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                    code: 3024
+                    message: Business verification is required to manage suppliers
+                currency_mismatch:
+                  summary: Recipient and supplier currencies differ
+                  value:
+                    error_id: 6b0f4294-866a-a0ff-a2aa-5cde842d402b
+                    code: 3579
+                    message: Recipient currency does not match supplier currency
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: |-
+            Service Unavailable
+
+            Returned, for example, when recipient details are temporarily unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc7d1-816f-a472-af12-1b2e0810d0d8
+                code: 5003
+                message: Recipient details are temporarily unavailable. Try again in a few moments.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+    get:
+      summary: Retrieve a list of suppliers
+      operationId: getSuppliers
+      description: |-
+        Retrieve a list of suppliers for your business.
+
+        The list includes suppliers in `active` and `pending` state.
+        Results are sorted by the `created_at` date in reverse chronological order.
+        Suppliers created at the same time are sorted by supplier ID in descending order.
+        The list is **paginated**. The default page size is 100, and you can request up to 500 suppliers per page.
+        - If the number of results exceeds the page size, the response also returns a cursor for the next page under `next_page_token`.
+          To get the next page of results, make a new request using that `next_page_token` value in `page_token`.
+        - If the number of results is smaller than the page size, `next_page_token` is not returned.
+
+        You can narrow down the results by creation date with the `from` and `to` parameters. Both bounds are inclusive.
+
+        Each supplier in the response is a simplified representation.
+        To get the full details of a supplier, including the `creator`, [retrieve the supplier by ID](https://developer.revolut.com/docs/api/business#get-supplier).
+
+        :::note
+        To look up suppliers by recipient, provide all three recipient lookup parameters together: `counterparty_id`, `recipient_id`, and `recipient_type`.
+        This lookup returns every supplier that is mapped to the recipient, including suppliers linked to the same recipient in different currencies.
+        Each supplier appears once in the results, and normal pagination applies.
+        :::
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Read | `suppliers:read` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - READ
+      x-api-access:
+        scopes:
+          - suppliers:read
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: |-
+            The page size, that is, the maximum number of suppliers to return per page.
+
+            To get the next page of results, use `page_token`.
+          schema:
+            $ref: '#/components/schemas/Limit'
+        - $ref: '#/components/parameters/PageToken'
+        - name: from
+          in: query
+          required: false
+          description: |-
+            Retrieves only suppliers created at or after this timestamp (`created_at` >= `from`).
+            Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          schema:
+            type: string
+            format: date-time
+          example: '2026-01-01T00:00:00Z'
+        - name: to
+          in: query
+          required: false
+          description: |-
+            Retrieves only suppliers created at or before this timestamp (`created_at` <= `to`).
+            Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          schema:
+            type: string
+            format: date-time
+          example: '2026-01-31T23:59:59Z'
+        - name: currency
+          in: query
+          required: false
+          description: |-
+            Retrieves suppliers filtered by the specified currencies.
+            The filter matches the currency assigned to the supplier, so suppliers that support multiple currencies are **not** matched.
+            To specify multiple values, follow this pattern: `currency={VALUE1}&currency={VALUE2}`.
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/CurrencyItem'
+          style: form
+          explode: true
+          example: currency=GBP&currency=USD
+        - name: counterparty_id
+          in: query
+          required: false
+          description: |-
+            The ID of the counterparty whose recipients you want to look up.
+            Must be provided together with `recipient_id` and `recipient_type`.
+          schema:
+            type: string
+            format: uuid
+        - name: recipient_id
+          in: query
+          required: false
+          description: |-
+            The ID of the recipient to look up.
+            Must be provided together with `counterparty_id` and `recipient_type`.
+          schema:
+            type: string
+            format: uuid
+        - name: recipient_type
+          in: query
+          required: false
+          description: |-
+            The type of the recipient to look up.
+            Must be provided together with `counterparty_id` and `recipient_id`.
+
+            The API supports:
+            | Value | Description |
+            | --- | --- |
+            | **`external`** | A recipient bank account belonging to the specified counterparty. |
+            | **`internal`** | A Revolut recipient identified by the profile associated with the counterparty. |
+            | **`card`** | A recipient card belonging to the specified counterparty. |
+
+            :::note
+            The `biller` and `pix` types are reserved for future support and are rejected with a validation error.
+            :::
+          schema:
+            type: string
+            enum:
+              - external
+              - internal
+              - card
+              - biller
+              - pix
+      responses:
+        '200':
+          description: List of suppliers and the next page token if the number of results exceeds the page size
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierListResponse'
+              examples:
+                results_single_page:
+                  summary: Results fit within page size, no more pages available
+                  value:
+                    suppliers:
+                      - id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                        name: Office Supplies Ltd
+                        state: active
+                        created_at: '2026-03-11T17:03:25.570942Z'
+                        updated_at: '2026-03-11T17:03:25.570942Z'
+                        currency: GBP
+                        recipients:
+                          - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                            recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                            recipient_type: external
+                            name: Office Supplies Ltd
+                      - id: 8d749b93-4a2e-4f28-8b5b-9d64fe2e1d62
+                        name: Marketing Services Ltd
+                        state: active
+                        created_at: '2026-03-10T09:15:42.104318Z'
+                        updated_at: '2026-03-10T09:15:42.104318Z'
+                        recipients: []
+                next_page_available:
+                  summary: More results available, cursor returned for the next page
+                  value:
+                    suppliers:
+                      - id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                        name: Office Supplies Ltd
+                        state: active
+                        created_at: '2026-03-11T17:03:25.570942Z'
+                        updated_at: '2026-03-11T17:03:25.570942Z'
+                        currency: GBP
+                        recipients:
+                          - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                            recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                            recipient_type: external
+                            name: Office Supplies Ltd
+                    next_page_token: MjAyNi0wMy0zMVQwNzo0MjowOS4zMTA0NDNaAGMxNzkzNDM1LWE3N2YtNDg3Ny04OWJmLWZjMjcxODFmODViNA
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when a query parameter is invalid or an incomplete recipient lookup is provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                param_value_too_low:
+                  summary: Query parameter value too low
+                  value:
+                    error_id: 6b0f3e12-199a-a8f5-add6-2fd2f5a0c043
+                    code: 2101
+                    message: Query parameter 'limit' must be at least 1
+                limit_wrong_type:
+                  summary: Limit is not an integer
+                  value:
+                    error_id: 6b05b8e4-bf87-a64a-a990-ca7662bb6a26
+                    code: 2101
+                    message: '''limit'' must be an integer'
+                bad_page_token:
+                  summary: Incorrect page token
+                  value:
+                    error_id: 6b0f1c10-8f97-ace4-a168-1f2fe6efd5d5
+                    code: 2101
+                    message: Query parameter 'page_token' is invalid. Use a value from a previous response's next_page_token field.
+                reversed_date_range:
+                  summary: Reversed creation date range
+                  value:
+                    error_id: 6b0fc57c-96d5-a8b4-ae24-106527d3a1c9
+                    code: 2101
+                    message: Query parameter 'from' must not be after 'to'
+                incomplete_recipient_lookup:
+                  summary: Incomplete recipient lookup
+                  value:
+                    error_id: 6b0fdb66-03ca-a1ec-a4b0-03641282b124
+                    code: 2101
+                    message: Query parameters 'counterparty_id', 'recipient_id' and 'recipient_type' must be provided together
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersRead'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                code: 3024
+                message: Business verification is required
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: |-
+            Service Unavailable
+
+            Returned, for example, when recipient details are temporarily unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc7d1-816f-a472-af12-1b2e0810d0d8
+                code: 5003
+                message: Recipient details are temporarily unavailable. Try again in a few moments.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+  /suppliers/configuration:
+    parameters:
+      - $ref: '#/components/parameters/Authorization'
+      - $ref: '#/components/parameters/Revolut-Api-Timestamp'
+      - $ref: '#/components/parameters/Revolut-Api-Signature'
+    get:
+      summary: Get the supplier creation configuration
+      operationId: getSupplierConfiguration
+      description: |-
+        Get the supplier creation configuration for your business.
+
+        The response tells you whether suppliers that you create must have a currency set (`currency_required`), and which currencies your business can use (`available_currencies`).
+        A currency is required for some accounting integrations, such as NetSuite, QuickBooks Online, Zoho Books, and Visma eAccounting.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Read | `suppliers:read` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - READ
+      x-api-access:
+        scopes:
+          - suppliers:read
+      responses:
+        '200':
+          description: Supplier creation configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierConfigurationResponse'
+              example:
+                currency_required: true
+                available_currencies:
+                  - GBP
+                  - USD
+                  - EUR
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersRead'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                code: 3024
+                message: Business verification is required
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+  /suppliers/search:
+    parameters:
+      - $ref: '#/components/parameters/Authorization'
+      - $ref: '#/components/parameters/Revolut-Api-Timestamp'
+      - $ref: '#/components/parameters/Revolut-Api-Signature'
+    post:
+      summary: Search suppliers by name
+      operationId: searchSuppliers
+      description: |-
+        Search suppliers by name with a case-insensitive partial match.
+
+        All matching suppliers are returned, including suppliers that are linked to the same recipient in different currencies.
+
+        Each supplier in the response is a simplified representation.
+        To get the full details of a supplier, including the `creator`, [retrieve the supplier by ID](https://developer.revolut.com/docs/api/business#get-supplier).
+
+        :::info
+        The supplier search is read-only.
+        The search request is safe to retry and does not require an `Idempotency-Key`.
+        :::
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Read | `suppliers:read` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - READ
+      x-api-access:
+        scopes:
+          - suppliers:read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchSuppliersRequest'
+            examples:
+              search_by_partial_name:
+                summary: Search suppliers whose name contains "office"
+                value:
+                  filter:
+                    name: office
+      responses:
+        '200':
+          description: A page of matching suppliers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierListResponse'
+              examples:
+                search_by_partial_name:
+                  summary: Search suppliers whose name contains "office"
+                  value:
+                    suppliers:
+                      - id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                        name: Office Supplies Ltd
+                        state: active
+                        created_at: '2026-03-11T17:03:25.570942Z'
+                        updated_at: '2026-03-11T17:03:25.570942Z'
+                        currency: GBP
+                        recipients:
+                          - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                            recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                            recipient_type: external
+                            name: Office Supplies Ltd
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when the search body is invalid or a date range, page token, or limit value is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                param_required:
+                  summary: Required parameter missing
+                  value:
+                    error_id: 6b0f4d92-f151-a605-a1c2-82eff6f7d003
+                    code: 2101
+                    message: '''filter.name'' is required'
+                param_value_too_low:
+                  summary: Parameter value too low
+                  value:
+                    error_id: 6b0f3e12-199a-a8f5-add6-2fd2f5a0c043
+                    code: 2101
+                    message: '''limit'' must be at least 1'
+                limit_wrong_type:
+                  summary: Limit is not an integer
+                  value:
+                    error_id: 6b05b8e4-bf87-a64a-a990-ca7662bb6a26
+                    code: 2101
+                    message: '''limit'' must be an integer'
+                bad_page_token:
+                  summary: Incorrect page token
+                  value:
+                    error_id: 6b0f1c10-8f97-ace4-a168-1f2fe6efd5d5
+                    code: 2101
+                    message: Query parameter 'page_token' is invalid. Use a value from a previous response's next_page_token field.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersRead'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                code: 3024
+                message: Business verification is required
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: |-
+            Service Unavailable
+
+            Returned, for example, when recipient details are temporarily unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc7d1-816f-a472-af12-1b2e0810d0d8
+                code: 5003
+                message: Recipient details are temporarily unavailable. Try again in a few moments.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+  /suppliers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Authorization'
+      - $ref: '#/components/parameters/Revolut-Api-Timestamp'
+      - $ref: '#/components/parameters/Revolut-Api-Signature'
+    get:
+      summary: Retrieve supplier details
+      operationId: getSupplier
+      description: |-
+        Get the details of a specific supplier, based on its ID.
+
+        Returns suppliers in `active` or `pending` state.
+        Archived suppliers return a `404` error.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Read | `suppliers:read` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - READ
+      x-api-access:
+        scopes:
+          - suppliers:read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the supplier to retrieve.
+          schema:
+            type: string
+            format: uuid
+            example: 8d831292-f950-4c5a-83f9-030df8cacd3f
+      responses:
+        '200':
+          description: Supplier details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierResponse'
+              examples:
+                supplier_details:
+                  summary: Supplier details
+                  value:
+                    id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                    name: Office Supplies Ltd
+                    state: active
+                    created_at: '2026-03-11T17:03:25.570942Z'
+                    updated_at: '2026-03-11T17:03:25.570942Z'
+                    currency: GBP
+                    multi_currency_supported: false
+                    recipients:
+                      - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                        recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                        recipient_type: external
+                        name: Office Supplies Ltd
+                supplier_with_creator:
+                  summary: Supplier with creator details
+                  value:
+                    id: 8d831292-f950-4c5a-83f9-030df8cacd3f
+                    name: Office Supplies Ltd
+                    state: active
+                    created_at: '2026-03-11T17:03:25.570942Z'
+                    updated_at: '2026-03-11T17:03:25.570942Z'
+                    currency: GBP
+                    multi_currency_supported: false
+                    recipients:
+                      - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                        recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                        recipient_type: external
+                        name: Office Supplies Ltd
+                    creator:
+                      id: 5f2a9c8e-3b41-4d67-9e12-a7b8c3d4e5f6
+                      first_name: Laura
+                      last_name: Novak
+                supplier_managed_by_integration:
+                  summary: Supplier managed by integration
+                  value:
+                    id: 9c2e7a41-5d83-4b6f-9e2a-1f4d8c3b7a52
+                    name: Cloud Accounting Services Ltd
+                    state: active
+                    external_id: '42'
+                    created_at: '2026-03-05T10:22:47.310942Z'
+                    updated_at: '2026-03-11T14:45:12.104318Z'
+                    currency: GBP
+                    multi_currency_supported: false
+                    recipients:
+                      - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                        recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                        recipient_type: external
+                        name: Office Supplies Ltd
+                    email: accounts@cloudaccounting.example.com
+                    integration:
+                      qualifier: NETSUITE
+                      name: NetSuite
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when the required path parameter is missing or malformatted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0faf35-694e-a42d-a74c-65c564f756e6
+                code: 2101
+                message: Path parameter 'id' must be a valid UUID
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersRead'
+        '404':
+          description: |-
+            Not found
+
+            Returned when the supplier that you're trying to retrieve cannot be found.
+            This can happen, for example, when the supplier doesn't exist, is archived or deleted, or belongs to another business.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fe6aa-2f6a-af2e-a39a-cb3d0a04ad4d
+                code: 3006
+                message: Supplier with id 8d831292-f950-4c5a-83f9-030df8cacd3f not found
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                code: 3024
+                message: Business verification is required
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: |-
+            Service Unavailable
+
+            Returned, for example, when recipient details are temporarily unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc7d1-816f-a472-af12-1b2e0810d0d8
+                code: 5003
+                message: Recipient details are temporarily unavailable. Try again in a few moments.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+    patch:
+      summary: Update a supplier
+      operationId: updateSupplier
+      description: |-
+        Update a supplier, based on its ID.
+
+        You can update only the supplier's `name` and `email`. The currency of a supplier cannot be changed.
+        Updates apply to active suppliers only: pending, archived and deleted suppliers return a `404` error.
+
+        To clear the manual email override, send an explicit `null` value for `email`.
+        Omitting the field preserves the current override.
+
+        The request uses JSON Merge Patch semantics.
+        The `application/merge-patch+json` content type is recommended; `application/json` is also accepted.
+
+        :::note
+        Suppliers managed by a connected accounting integration cannot be renamed.
+        You can still update their email override, even when an export to the integration is in progress.
+        :::
+
+        A successful response does not get any content in return.
+        [Retrieve the supplier](https://developer.revolut.com/docs/api/business#get-supplier) to read its current details.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Write | `suppliers:write` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - WRITE
+      x-api-access:
+        scopes:
+          - suppliers:write
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the supplier to update.
+          schema:
+            type: string
+            format: uuid
+            example: 8d831292-f950-4c5a-83f9-030df8cacd3f
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/UpdateSupplierRequest'
+            examples:
+              update_name:
+                summary: Update the supplier name
+                value:
+                  name: Office Supplies International Ltd
+              clear_email_override:
+                summary: Clear the manual email override
+                value:
+                  email: null
+              update_name_and_email:
+                summary: Update both the name and the email override
+                value:
+                  name: Office Supplies International Ltd
+                  email: officesupplies@example.com
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSupplierRequest'
+            examples:
+              update_name:
+                summary: Update the supplier name
+                value:
+                  name: Office Supplies International Ltd
+              clear_email_override:
+                summary: Clear the manual email override
+                value:
+                  email: null
+              update_name_and_email:
+                summary: Update both the name and the email override
+                value:
+                  name: Office Supplies International Ltd
+                  email: officesupplies@example.com
+      responses:
+        '204':
+          description: Supplier updated
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when the request body or the supplier identifier is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                param_required:
+                  summary: Body is empty
+                  value:
+                    error_id: 6b0fe1dc-5c23-aa0e-aedc-9dbe6c2c70e2
+                    code: 2101
+                    message: Request body must not be empty
+                bad_param_format:
+                  summary: Incorrect parameter format
+                  value:
+                    error_id: 6b0f2d40-b618-a868-ad3e-442be3bda701
+                    code: 2101
+                    message: Path parameter 'id' must be a valid UUID
+                invalid_json:
+                  summary: Invalid JSON
+                  value:
+                    error_id: 6b0f4f69-de81-ae09-a3c2-f8e1cab12061
+                    code: 2101
+                    message: Request body is not valid JSON
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersWrite'
+        '404':
+          description: |-
+            Not found
+
+            Returned when the supplier that you're trying to update cannot be found.
+            This can happen, for example, when the supplier doesn't exist, is pending, is archived or deleted, or belongs to another business.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0f9c28-4e17-a521-adc0-0f38ce0d5a69
+                code: 3006
+                message: Supplier with id 8d831292-f950-4c5a-83f9-030df8cacd3f not found
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '409':
+          description: |-
+            Conflict
+
+            Request conflicts with the current state of the resource.
+            Returned, for example, when an active supplier with the provided name already exists, or when the supplier changed concurrently.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                supplier_name_exists:
+                  summary: Supplier name must be unique
+                  value:
+                    error_id: 6b0f67a3-07c6-af2f-a9ec-22e912aa71d4
+                    code: 3563
+                    message: Supplier name already exists
+                concurrent_change:
+                  summary: Supplier changed concurrently
+                  value:
+                    error_id: 6b0f5af7-ba2c-a330-a6fa-9f39d6fa0353
+                    code: 3012
+                    message: Supplier changed concurrently; retry the request
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers, or when you try to rename a supplier that is managed by a connected accounting integration.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                business_verification_required:
+                  summary: Business verification required
+                  value:
+                    error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                    code: 3024
+                    message: Business verification is required to manage suppliers
+                cannot_rename_integration_managed_supplier:
+                  summary: Integration-managed supplier cannot be renamed
+                  value:
+                    error_id: 6b0ff6ad-5506-aece-ad2c-e7187dbea1d4
+                    code: 3569
+                    message: Suppliers managed by your connected accounting integration cannot be renamed
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+    delete:
+      summary: Archive a supplier
+      operationId: archiveSupplier
+      description: |-
+        Archive a supplier, based on its ID.
+
+        Archiving is a soft delete: the supplier is archived, not deleted.
+        Historical records that reference the supplier, such as bills, keep a snapshot of its details.
+        Repeating the request for an already archived supplier returns a `404` error.
+
+        :::note
+        Suppliers managed by a connected accounting integration, and suppliers with an export to the integration in progress, cannot be archived.
+        :::
+
+        A successful response does not get any content in return.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Write | `suppliers:write` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - WRITE
+      x-api-access:
+        scopes:
+          - suppliers:write
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the supplier to archive.
+          schema:
+            type: string
+            format: uuid
+            example: 8d831292-f950-4c5a-83f9-030df8cacd3f
+      responses:
+        '204':
+          description: Supplier archived
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when the required path parameter is missing or malformatted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0faf35-694e-a42d-a74c-65c564f756e6
+                code: 2101
+                message: Path parameter 'id' must be a valid UUID
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersWrite'
+        '404':
+          description: |-
+            Not found
+
+            Returned when the supplier that you're trying to archive cannot be found.
+            This can happen, for example, when the supplier doesn't exist, is pending, is archived or deleted, or belongs to another business.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0f9844-5ecd-ae01-aeba-014d9f36278a
+                code: 3006
+                message: Supplier with id 8d831292-f950-4c5a-83f9-030df8cacd3f not found
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '409':
+          description: |-
+            Conflict
+
+            Request conflicts with the current state of the resource.
+            Returned, for example, when the supplier changed concurrently while being archived.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0f5af7-ba2c-a330-a6fa-9f39d6fa0353
+                code: 3012
+                message: Supplier changed concurrently while archiving; retry the request
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers, or when the supplier is managed by a connected accounting integration or has an export in progress.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                cannot_archive_integration_managed_supplier:
+                  summary: Integration-managed supplier or export in progress
+                  value:
+                    error_id: 6b0fc87b-69f6-a8de-a308-1e1227a6fb86
+                    code: 3570
+                    message: Suppliers managed by a connected accounting integration, and suppliers with an export in progress, cannot be archived
+                business_verification_required:
+                  summary: Business verification required
+                  value:
+                    error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                    code: 3024
+                    message: Business verification is required to manage suppliers
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
+  /suppliers/{id}/recipients:
+    parameters:
+      - $ref: '#/components/parameters/Authorization'
+      - $ref: '#/components/parameters/Revolut-Api-Timestamp'
+      - $ref: '#/components/parameters/Revolut-Api-Signature'
+    put:
+      summary: Replace a supplier's recipients
+      operationId: replaceSupplierRecipients
+      description: |-
+        Replace the complete recipient mapping set of a supplier, based on its ID.
+
+        The request atomically replaces the supplier's existing recipient mappings with the provided set.
+        - Send an empty `recipients` array to remove all mappings from the supplier.
+        - Set `reassign` to `true` to move recipient mappings that conflict with the supplier's currency from another supplier to this one. The other supplier keeps its mappings in non-conflicting currencies.
+        - A request can contain at most 100 recipients. Duplicate recipients are deduplicated.
+
+        A successful response does not get any content in return.
+
+        ### Required API key permissions
+        To call this endpoint, your API key must have the following permissions (scopes):
+
+        | Product | Resource | Permission | Mapped scope |
+        |---------|----------|-------------|--------------|
+        | **Accounting** | Suppliers | Write | `suppliers:write` |
+
+        For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
+      security:
+        - ApiKey: []
+        - AccessToken:
+            - WRITE
+      x-api-access:
+        scopes:
+          - suppliers:write
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the supplier whose recipients you want to replace.
+          schema:
+            type: string
+            format: uuid
+            example: 8d831292-f950-4c5a-83f9-030df8cacd3f
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceSupplierRecipientsRequest'
+            examples:
+              replace_with_new_mappings:
+                summary: Replace the recipient mappings
+                value:
+                  recipients:
+                    - counterparty_id: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+                      recipient_id: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+                      recipient_type: external
+                  reassign: true
+              unmap_all_recipients:
+                summary: Remove all recipient mappings
+                value:
+                  recipients: []
+      responses:
+        '204':
+          description: Complete recipient mapping set replaced
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '400':
+          description: |-
+            Bad Request
+
+            Returned, for example, when the request contains more than 100 recipients, or an unsupported `biller` or `pix` recipient.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                too_many_recipients:
+                  summary: Too many recipients
+                  value:
+                    error_id: 6b0fdb66-03ca-a1ec-a4b0-03641282b124
+                    code: 2101
+                    message: '''recipients'' must contain at most 100 items'
+                unsupported_recipient_type:
+                  summary: Unsupported recipient type
+                  value:
+                    error_id: 6b0f2d40-b618-a868-ad3e-442be3bda701
+                    code: 2101
+                    message: Recipient type 'biller' is reserved for future support
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ForbiddenSuppliersWrite'
+        '404':
+          description: |-
+            Not found
+
+            Returned when the supplier, counterparty, or recipient that you're trying to use cannot be found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                supplier_not_found:
+                  summary: Supplier not found
+                  value:
+                    error_id: 6b0fe6aa-2f6a-af2e-a39a-cb3d0a04ad4d
+                    code: 3006
+                    message: Supplier with id 8d831292-f950-4c5a-83f9-030df8cacd3f not found
+                recipient_not_found:
+                  summary: Recipient not found
+                  value:
+                    error_id: 6b0fe6aa-2f6a-af2e-a39a-cb3d0a04ad4d
+                    code: 3006
+                    message: Recipient with id 2a3520af-e6f7-416c-821e-0e83ffac1dfa not found
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '409':
+          description: |-
+            Conflict
+
+            Request conflicts with the current state of the resource.
+            Returned, for example, when a recipient is already mapped to another supplier and `reassign` is not set to `true`, or when the recipient mappings changed concurrently.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                recipient_already_mapped:
+                  summary: Recipient already mapped to another supplier
+                  value:
+                    error_id: 6b0f2783-416b-a271-afe7-912077bb6a7c
+                    code: 3555
+                    message: Recipient is already mapped to another supplier
+                concurrent_change:
+                  summary: Recipient mappings changed concurrently
+                  value:
+                    error_id: 6b0f5af7-ba2c-a330-a6fa-9f39d6fa0353
+                    code: 3012
+                    message: Recipient mappings changed concurrently; retry the request
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '422':
+          description: |-
+            Unprocessable entity
+
+            Returned, for example, when business verification is required before you can manage suppliers, or when a recipient currency does not match the supplier currency.
+
+            The request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.
+            Retrying the same request won't succeed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                currency_mismatch:
+                  summary: Recipient currency does not match supplier currency
+                  value:
+                    error_id: 6b0f4294-866a-a0ff-a2aa-5cde842d402b
+                    code: 3579
+                    message: Recipient currency does not match supplier currency
+                business_verification_required:
+                  summary: Business verification required
+                  value:
+                    error_id: 6b0fc602-3510-a79f-a248-d87a5584ae48
+                    code: 3024
+                    message: Business verification is required to manage suppliers
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          description: |-
+            Service Unavailable
+
+            Returned, for example, when recipient validation is temporarily unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error_id: 6b0fc7d1-816f-a472-af12-1b2e0810d0d8
+                code: 5003
+                message: Recipient validation is temporarily unavailable. Try again in a few moments.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/Request-Id'
+        default:
+          $ref: '#/components/responses/UnexpectedError'
+      tags:
+        - Accounting
+        - Suppliers
   /tax-rates:
     parameters:
       - $ref: '#/components/parameters/Authorization'
@@ -17715,7 +19207,7 @@ components:
           type: array
           description: The currencies available for counterparty creation in this country.
           items:
-            $ref: '#/components/schemas/Currency'
+            $ref: '#/components/schemas/CurrencyItem'
       required:
         - country
         - currencies
@@ -18045,6 +19537,68 @@ components:
           $ref: '#/components/schemas/PayoutLinkExpiryPeriod'
         transfer_reason_code:
           $ref: '#/components/schemas/TransferReasonCode'
+    CreateSupplierRequest:
+      type: object
+      description: The details of the supplier to create.
+      required:
+        - name
+        - recipients
+      properties:
+        name:
+          type: string
+          description: The name of the supplier. Must be unique among your active suppliers.
+          minLength: 1
+          maxLength: 80
+          example: Office Supplies Ltd
+        recipients:
+          type: array
+          description: |-
+            The recipient mappings to assign to the supplier.
+            A mapping associates the supplier with a payment recipient from your [counterparties](https://developer.revolut.com/docs/api/business#tag-counterparties).
+            You can replace the whole mapping set later with the [replace recipient mappings operation](https://developer.revolut.com/docs/api/business#replace-supplier-recipients).
+          uniqueItems: true
+          maxItems: 100
+          items:
+            type: object
+            description: '**Array item:** A recipient to map to the supplier.'
+            required:
+              - counterparty_id
+              - recipient_id
+              - recipient_type
+            properties:
+              counterparty_id:
+                type: string
+                format: uuid
+                description: |-
+                  The ID of the counterparty that the recipient belongs to.
+                  The counterparty must belong to your business.
+              recipient_id:
+                type: string
+                format: uuid
+                description: The ID of the recipient (account or card) within the counterparty.
+              recipient_type:
+                $ref: '#/components/schemas/SupplierRecipientType'
+        email:
+          type: string
+          format: email
+          nullable: true
+          description: |-
+            The manually added contact email override for the supplier.
+            Takes precedence over the contact email provided by the connected accounting integration.
+            When set, the value appears in both `email` and `manual_override_email` in the response.
+            Omit the field or send `null` for no override on creation.
+        currency:
+          $ref: '#/components/schemas/Currency'
+          description: |-
+            The currency to set for the supplier.
+            Only applies when your business configuration requires a currency (`currency_required` is `true` in the [supplier creation configuration](https://developer.revolut.com/docs/api/business#get-supplier-configuration)).
+            If your business does not require a currency, the field is ignored and the supplier supports multiple currencies.
+        reassign:
+          type: boolean
+          default: false
+          description: |-
+            Set to `true` to move recipient mappings that conflict with the supplier's currency from another supplier to this one, instead of returning a conflict.
+            The other supplier keeps its mappings in non-conflicting currencies.
     CreateTaxRateRequest:
       allOf:
         - $ref: '#/components/schemas/AccountingTaxRate'
@@ -18074,6 +19628,12 @@ components:
       type: string
       pattern: ^[A-Z]{3}$
       description: '[ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.'
+      example: GBP
+    CurrencyItem:
+      type: string
+      pattern: ^[A-Z]{3}$
+      description: '**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.'
+      example: GBP
     Department:
       type: object
       properties:
@@ -18754,13 +20314,6 @@ components:
           format: date-time
           description: The date and time the label was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
           readOnly: true
-    Limit:
-      type: integer
-      minimum: 1
-      maximum: 500
-      default: 100
-      example: 20
-      description: The page size, that is, the maximum number of items to return per page.
     MerchantControlsSchema:
       type: object
       description: The merchant-level controls for card spending.
@@ -19421,6 +20974,55 @@ components:
         - name
         - created_at
         - updated_at
+    SearchSuppliersRequest:
+      type: object
+      description: The search criteria for finding suppliers by name.
+      required:
+        - filter
+      properties:
+        filter:
+          type: object
+          description: The filters to apply to the search.
+          required:
+            - name
+          properties:
+            name:
+              type: string
+              description: The partial supplier name to search for. The match is case-insensitive.
+              minLength: 1
+              maxLength: 80
+              example: office
+            currency:
+              type: array
+              description: |-
+                Restricts the search to suppliers with the given currencies.
+                The filter matches the currency assigned to the supplier, so suppliers that support multiple currencies are **not** matched.
+              maxItems: 500
+              example:
+                - GBP
+                - EUR
+              items:
+                $ref: '#/components/schemas/CurrencyItem'
+            created_at:
+              type: object
+              description: The creation date range to filter by.
+              properties:
+                from:
+                  type: string
+                  format: date-time
+                  description: The start of the creation date range to filter by (inclusive), in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+                  example: '2026-01-01T00:00:00Z'
+                to:
+                  type: string
+                  format: date-time
+                  description: The end of the creation date range to filter by (inclusive), in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+                  example: '2026-01-31T23:59:59Z'
+        limit:
+          $ref: '#/components/schemas/Limit'
+        page_token:
+          allOf:
+            - $ref: '#/components/schemas/PageToken'
+          maxLength: 1024
     SimpleFee:
       type: object
       description: A specific fee component.
@@ -19572,6 +21174,308 @@ components:
         - required:
             - end_date
             - end_date_action
+    SupplierConfigurationResponse:
+      type: object
+      description: The supplier creation configuration for your business.
+      required:
+        - currency_required
+        - available_currencies
+      properties:
+        currency_required:
+          type: boolean
+          description: |-
+            Indicates whether suppliers that you create must have a currency set.
+            This is required for some accounting integrations, such as NetSuite, QuickBooks Online, Zoho Books, and Visma eAccounting.
+        available_currencies:
+          type: array
+          description: The currencies that your business can use for suppliers.
+          items:
+            $ref: '#/components/schemas/CurrencyItem'
+    SupplierIntegration:
+      type: object
+      description: Details of the accounting integration that manages the supplier.
+      required:
+        - qualifier
+        - name
+      properties:
+        qualifier:
+          type: string
+          description: |-
+            The identifier of the integration type that manages the supplier.
+            For example, `NETSUITE`, `QUICKBOOKS_ONLINE`, `XERO2`, or `FREEAGENT`.
+          example: NETSUITE
+        name:
+          type: string
+          description: The display name of the integration.
+          example: NetSuite
+    SupplierListItem:
+      type: object
+      description: |-
+        **Array item:** A simplified representation of the supplier.
+        For more details, [retrieve the specific supplier](https://developer.revolut.com/docs/api/business#get-supplier) by ID.
+      required:
+        - id
+        - name
+        - state
+        - created_at
+        - updated_at
+        - recipients
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique ID of the supplier.
+        name:
+          type: string
+          description: The name of the supplier.
+        state:
+          $ref: '#/components/schemas/SupplierState'
+        created_at:
+          type: string
+          format: date-time
+          description: The date and time the supplier was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          example: '2026-03-11T17:03:25.570942Z'
+        updated_at:
+          type: string
+          format: date-time
+          description: The date and time the supplier was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          example: '2026-03-11T17:03:25.570942Z'
+        currency:
+          description: |-
+            The supplier's currency in [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) format.
+            Absent when the supplier supports multiple currencies.
+          allOf:
+            - $ref: '#/components/schemas/Currency'
+        recipients:
+          type: array
+          description: |-
+            The recipients mapped to the supplier.
+            A mapping associates the supplier with a payment recipient from your [counterparties](https://developer.revolut.com/docs/api/business#tag-counterparties).
+          items:
+            $ref: '#/components/schemas/SupplierRecipient'
+        export_failure_reason:
+          type: string
+          description: |-
+            The reason for the latest failed export of the supplier to the connected accounting integration.
+            Omitted when unavailable or when the supplier has already been exported.
+
+            The API can return:
+            | Value | Description |
+            | --- | --- |
+            | **`unsupported_multicurrency`** | The export failed because the supplier has no currency set, but the connected accounting integration requires a single currency. See [Get the supplier creation configuration](https://developer.revolut.com/docs/api/business#get-supplier-configuration). |
+            | **`unknown`** | The export kept failing for a reason that isn't specifically classified, even after the maximum number of export attempts. |
+    SupplierListResponse:
+      type: object
+      description: A page of suppliers.
+      required:
+        - suppliers
+      properties:
+        suppliers:
+          type: array
+          description: The list of suppliers in the current page.
+          items:
+            $ref: '#/components/schemas/SupplierListItem'
+        next_page_token:
+          $ref: '#/components/schemas/PageToken'
+    SupplierMember:
+      type: object
+      description: The team member who created the supplier.
+      required:
+        - id
+        - first_name
+        - last_name
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The ID of the team member.
+          example: 5f2a9c8e-3b41-4d67-9e12-a7b8c3d4e5f6
+        first_name:
+          type: string
+          description: The first name of the team member.
+          example: Laura
+        last_name:
+          type: string
+          description: The last name of the team member.
+          example: Novak
+    SupplierRecipientType:
+      type: string
+      description: |-
+        The type of the recipient.
+
+        The API supports:
+        | Value | Description |
+        | --- | --- |
+        | **`external`** | A recipient bank account belonging to the specified counterparty. |
+        | **`internal`** | A Revolut recipient identified by the profile associated with the counterparty. |
+        | **`card`** | A recipient card belonging to the specified counterparty. |
+
+        :::note
+        The biller and pix types are reserved for future support and are rejected with a validation error.
+        :::
+      enum:
+        - external
+        - internal
+        - card
+        - biller
+        - pix
+    SupplierRecipient:
+      type: object
+      description: '**Array item:** A recipient mapped to a supplier.'
+      required:
+        - counterparty_id
+        - recipient_id
+        - recipient_type
+        - name
+      properties:
+        counterparty_id:
+          type: string
+          format: uuid
+          description: The ID of your [counterparty](https://developer.revolut.com/docs/api/business#get-counterparty) that the recipient belongs to.
+        recipient_id:
+          type: string
+          format: uuid
+          description: The ID of the recipient (account or card) within the counterparty.
+        recipient_type:
+          $ref: '#/components/schemas/SupplierRecipientType'
+        name:
+          type: string
+          description: The name of the recipient.
+    SupplierRecipientReference:
+      type: object
+      description: '**Array item:** A reference to a recipient to map to a supplier.'
+      required:
+        - counterparty_id
+        - recipient_id
+        - recipient_type
+      properties:
+        counterparty_id:
+          type: string
+          format: uuid
+          description: The ID of your [counterparty](https://developer.revolut.com/docs/api/business#get-counterparty) that the recipient belongs to.
+          example: 6a37383e-cfd3-4a2f-aa81-e3a6e6939efa
+        recipient_id:
+          type: string
+          format: uuid
+          description: The ID of the recipient (account or card) within the counterparty.
+          example: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+        recipient_type:
+          $ref: '#/components/schemas/SupplierRecipientType'
+    SupplierState:
+      type: string
+      description: |-
+        The state of the supplier.
+
+        The API can return:
+        | Value | Description |
+        | --- | --- |
+        | **`active`** | The supplier is active. Suppliers created through the API are active immediately. |
+        | **`pending`** | The supplier is awaiting asynchronous creation in the connected accounting system. When the creation completes, the supplier becomes `active`. |
+      enum:
+        - active
+        - pending
+    SupplierResponse:
+      type: object
+      description: The details of a supplier.
+      required:
+        - id
+        - name
+        - state
+        - created_at
+        - updated_at
+        - multi_currency_supported
+        - recipients
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The unique ID of the supplier.
+        name:
+          type: string
+          description: The name of the supplier.
+        state:
+          $ref: '#/components/schemas/SupplierState'
+        external_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: |-
+            The identifier of the supplier in the connected accounting integration.
+            Omitted when unavailable.
+        created_at:
+          type: string
+          format: date-time
+          description: The date and time the supplier was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          example: '2026-03-11T17:03:25.570942Z'
+        updated_at:
+          type: string
+          format: date-time
+          description: The date and time the supplier was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          example: '2026-03-11T17:03:25.570942Z'
+        currency:
+          description: |-
+            The supplier's currency in [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) format.
+            Absent when the supplier supports multiple currencies.
+          allOf:
+            - $ref: '#/components/schemas/Currency'
+        multi_currency_supported:
+          type: boolean
+          description: |-
+            Indicates whether the supplier can be mapped to recipients in more than one currency.
+            The value is `true` when the supplier has no currency set and `false` when a currency is set.
+        recipients:
+          type: array
+          description: |-
+            The recipients mapped to the supplier.
+            A mapping associates the supplier with a payment recipient from your [counterparties](https://developer.revolut.com/docs/api/business#tag-counterparties).
+          items:
+            $ref: '#/components/schemas/SupplierRecipient'
+        creator:
+          description: |-
+            The details of the team member who created the supplier.
+            Omitted when:
+              - The supplier was created through the API, because such a creation is business-scoped and no individual creator is recorded.
+              - The stored creator's identity is no longer available, for example when the team member has left the company.
+          allOf:
+            - $ref: '#/components/schemas/SupplierMember'
+        email:
+          type: string
+          format: email
+          description: |-
+            The effective contact email of the supplier.
+            The manually added override (`manual_override_email`) takes precedence over the email from the accounting integration.
+            Omitted when neither value exists.
+        manual_override_email:
+          type: string
+          format: email
+          description: The manually added contact email override set for the supplier.
+          example: officesupplies@example.com
+        integration:
+          $ref: '#/components/schemas/SupplierIntegration'
+    ReplaceSupplierRecipientsRequest:
+      type: object
+      description: The new recipient mapping set for the supplier.
+      additionalProperties: false
+      required:
+        - recipients
+      properties:
+        recipients:
+          type: array
+          description: |-
+            The **complete new** recipient mapping set, up to 100 entries before deduplication.
+            Duplicate recipients are deduplicated.
+            Send an empty array to remove all mappings from the supplier.
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/SupplierRecipientReference'
+        reassign:
+          type: boolean
+          nullable: true
+          default: false
+          description: |-
+            Set to `true` to move recipient mappings that conflict with the supplier's currency from another supplier to this one, instead of returning a conflict.
+            The other supplier keeps its mappings in non-conflicting currencies.
+            When omitted or `null`, this defaults to `false`.
     TaxRate:
       type: object
       description: The [tax rate](https://developer.revolut.com/docs/api/business#delete-tax-rate) applied to the expense split.
@@ -20238,6 +22142,27 @@ components:
             :::
 
             To clear the scheduled date, provide `null`.
+    UpdateSupplierRequest:
+      type: object
+      description: The supplier fields to update.
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          description: The new name of the supplier. Must be unique among your active suppliers.
+          minLength: 1
+          maxLength: 80
+          example: Office Supplies International Ltd
+        email:
+          type: string
+          format: email
+          nullable: true
+          description: |-
+            The manually added contact email override for the supplier.
+            When set, the value appears in both `email` and `manual_override_email` in the response.
+            Send an explicit `null` value to clear the override; `email` then falls back to the stored supplier email, if available.
+            Omitting the field preserves the current override.
     UpdateTaxRateRequest:
       type: object
       description: The new setting for the tax rate.
@@ -20959,13 +22884,13 @@ components:
       description: |-
         An opaque cursor taken from `next_page_token` in a previous response.
         Omit it to retrieve the first page.
-    AnalyticsLimit:
+    Limit:
       type: integer
       minimum: 1
       maximum: 500
       default: 100
       example: 20
-      description: The maximum number of rows to return per page.
+      description: The page size, that is, the maximum number of items to return per page.
     AnalyticsReportingPeriodStart:
       type: string
       format: date
@@ -21110,7 +23035,7 @@ components:
         filter:
           $ref: '#/components/schemas/AnalyticsSpendingFilter'
         limit:
-          $ref: '#/components/schemas/AnalyticsLimit'
+          $ref: '#/components/schemas/Limit'
         page_token:
           $ref: '#/components/schemas/AnalyticsPageToken'
       required:
@@ -21149,7 +23074,7 @@ components:
         filter:
           $ref: '#/components/schemas/AnalyticsIncomeFilter'
         limit:
-          $ref: '#/components/schemas/AnalyticsLimit'
+          $ref: '#/components/schemas/Limit'
         page_token:
           $ref: '#/components/schemas/AnalyticsPageToken'
       required:
@@ -21943,18 +23868,18 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
           examples:
-            access_token_invalid_or_expired:
-              summary: Access token invalid or expired (legacy auth)
-              value:
-                error_id: 6b0f3b46-b565-a875-af7e-8ed93f1be0d0
-                code: 1000
-                message: Access token is invalid or has expired. Please refresh your access token or generate a new one following the 'Get a new access token' guide in the Revolut API docs.
             invalid_token:
               summary: Invalid Authorization header value
               value:
                 error_id: 6b0f3b8e-98d4-a732-a986-93f8c56bad4c
                 code: 1000
                 message: Invalid token. The authorization header must follow the 'Bearer <token>' format.
+            access_token_invalid_or_expired:
+              summary: Access token invalid or expired (legacy auth)
+              value:
+                error_id: 6b0f3b46-b565-a875-af7e-8ed93f1be0d0
+                code: 1000
+                message: Access token is invalid or has expired. Please refresh your access token or generate a new one following the 'Get a new access token' guide in the Revolut API docs.
     UnauthorizedV2:
       description: |-
         Unauthorized – authentication credentials are missing or invalid
@@ -22006,6 +23931,38 @@ components:
             error_id: 6b0f3e36-1e4a-a2dc-a76e-1318efc9909e
             code: forbidden
             message: 'The following scopes are required: [analytics:read]'
+    ForbiddenSuppliersRead:
+      description: |-
+        Forbidden
+
+        Returned when your API key is missing the required `suppliers:read` permission.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_id: 6b084535-1c46-a15f-ae03-a38845b4c7a0
+            code: 9002
+            message: 'The following scopes are required: [suppliers:read]'
+    ForbiddenSuppliersWrite:
+      description: |-
+        Forbidden
+
+        Returned when your API key is missing the required `suppliers:write` permission.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error_id: 6b084536-8d2f-a9a1-8e4c-9f0d1b2c3d4e
+            code: 9002
+            message: 'The following scopes are required: [suppliers:write]'
     UnprocessableEntityAnalyticsNotEnabled:
       description: |-
         Unprocessable entity
@@ -22039,19 +23996,10 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
-          examples:
-            rateLimitExceededNoRetryAfter:
-              summary: Rate limit exceeded (no Retry-After)
-              value:
-                error_id: 6b0f3c64-b0b5-a4af-a94b-93440ac4de85
-                code: 3162
-                message: Request rate limit has been reached. Try again later.
-            rateLimitExceededWithRetryAfter:
-              summary: Rate limit exceeded (with Retry-After)
-              value:
-                error_id: 6b0f3cc0-2876-ab15-ae27-834ca7edc8d8
-                code: 3162
-                message: Request rate limit has been reached. Try again later.
+          example:
+            error_id: 6b0f3c64-b0b5-a4af-a94b-93440ac4de85
+            code: 3162
+            message: Request rate limit has been reached. Try again later.
     TooManyRequestsV2:
       description: |-
         Too many requests
@@ -23407,7 +25355,7 @@ tags:
 
       Create, retrieve, update, and delete settings such as accounting categories, tax rates, and labels.
 
-      For more information, see the guides: [Manage accounting settings](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-accounting-settings), [Manage accounting categories](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-accounting-categories), [Manage tax rates](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-tax-rates) and [Manage labels and label groups](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-labels-and-label-groups), .
+      For more information, see the guides: [Manage accounting settings](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-accounting-settings), [Manage accounting categories](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-accounting-categories), [Manage tax rates](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-tax-rates), and [Manage labels and label groups](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-labels-and-label-groups).
 
       See also the Revolut Help Centre: [Expenses](https://help.revolut.com/business/help/managing-my-business/expenses/) and [BillPay](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/).
 
@@ -23527,6 +25475,13 @@ tags:
       :::
 
       For more information, see the guides: [Send money via payout link](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payout-links).
+  - name: Suppliers
+    description: |-
+      Create, search, retrieve, update, and archive suppliers that your [bills](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/) are matched against, including suppliers synchronised from connected accounting integrations.
+
+      For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
+      See also the Revolut Help Centre: [Expenses](https://help.revolut.com/business/help/managing-my-business/expenses/) and [BillPay](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/).
   - name: Simulations
     description: |-
       The Simulations API is only available in the Sandbox environment. 
@@ -23537,6 +25492,14 @@ tags:
       :::note
       To play around with Sandbox, [create a Sandbox account](https://sandbox-business.revolut.com/).
       :::
+  - name: Suppliers
+    description: |-
+      Manage suppliers for your business.
+      Create, search, retrieve, update, and archive suppliers that your [bills](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/) are matched against, including suppliers synchronised from connected accounting integrations.
+
+      For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
+      See also the Revolut Help Centre: [Expenses](https://help.revolut.com/business/help/managing-my-business/expenses/) and [BillPay](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/).
   - name: Tax rates
     description: |-
       Manage tax rates for your business.
