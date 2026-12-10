@@ -8923,9 +8923,11 @@ components:
         - customer_wallet_limits_exceeded
         - do_not_honour
         - expired_card
+        - gambling_blocked
         - high_risk
         - insufficient_funds
         - insufficient_refundable_amount
+        - internal_risk_rule_triggered
         - invalid_account
         - invalid_address
         - invalid_amount
@@ -8942,6 +8944,7 @@ components:
         - issuer_not_available
         - law_violation
         - lost_card
+        - merchant_risk_rule_triggered
         - new_card_not_unblocked
         - no_common_supported_three_ds_version
         - no_such_issuer
