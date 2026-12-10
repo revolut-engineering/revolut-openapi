@@ -11520,7 +11520,7 @@
             "description": "The list of payments included in the file payment.\nEach element in the list corresponds to a single payment and contains the amount, reference, and status of that individual payment.",
             "items": {
               "type": "object",
-              "description": "Detailes for a single payment.",
+              "description": "Details for a single payment.",
               "required": [
                 "Amount",
                 "Reference",

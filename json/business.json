@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.1.2",
   "info": {
     "version": "1.0",
     "title": "Business API",
@@ -185,7 +185,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - accounting category cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - accounting category cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -394,7 +394,7 @@
                           "name": "Meals & Entertainment",
                           "code": "500",
                           "created_at": "2026-03-11T17:03:25.570919Z",
-                          "updated_at": "2026-03-11T17:03:25.570919Zs"
+                          "updated_at": "2026-03-11T17:03:25.570919Z"
                         }
                       ]
                     }
@@ -533,7 +533,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "64a2d310-e2a0-43c2-872f-969098141ebb"
+              "examples": [
+                "64a2d310-e2a0-43c2-872f-969098141ebb"
+              ]
             }
           }
         ],
@@ -668,7 +670,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "64a2d310-e2a0-43c2-872f-969098141ebb"
+              "examples": [
+                "64a2d310-e2a0-43c2-872f-969098141ebb"
+              ]
             }
           }
         ],
@@ -852,7 +856,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - accounting category cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.\nMay also be returned if you try to modify a category that has already been deleted, or when you try to clear `name` and/or `code` values using `null`. \n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - accounting category cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.\nMay also be returned if you try to modify a category that has already been deleted, or when you try to clear `name` and/or `code` values using `null`. \n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -954,7 +958,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "64a2d310-e2a0-43c2-872f-969098141ebb"
+              "examples": [
+                "64a2d310-e2a0-43c2-872f-969098141ebb"
+              ]
             }
           }
         ],
@@ -1019,7 +1025,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - accounting category cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting category are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - accounting category cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting category are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -1715,7 +1721,7 @@
                 },
                 "example": [
                   {
-                    "id": "b7ec67d3-5af1-42c8-bece-3d28nlmo894d",
+                    "id": "b7ec67d3-5af1-42c8-aace-3d2811ab894d",
                     "name": "International account",
                     "balance": 3171.89,
                     "currency": "GBP",
@@ -1726,7 +1732,7 @@
                     "account_type": "current"
                   },
                   {
-                    "id": "bssc67d3-5afd-42c2-bece-3d28nlmo894d",
+                    "id": "b9cc67d3-5afd-42c2-aace-3d2811ab894d",
                     "name": "International account 2",
                     "balance": 411561.89,
                     "currency": "EUR",
@@ -1809,7 +1815,7 @@
                   "$ref": "#/components/schemas/Account"
                 },
                 "example": {
-                  "id": "b7ec67d3-5af1-42c8-bece-3d28nlmo894d",
+                  "id": "b7ec67d3-5af1-42c8-aace-3d2811ab894d",
                   "name": "International account",
                   "balance": 3171.89,
                   "currency": "GBP",
@@ -2472,7 +2478,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -2961,7 +2967,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -3500,7 +3506,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -3751,7 +3757,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -4690,7 +4696,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -5052,7 +5058,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -5267,7 +5273,7 @@
             "$ref": "#/components/responses/ForbiddenAnalytics"
           },
           "422": {
-            "$ref": "#/components/responses/UnprocessableEntityAnalyticsNotEnabled"
+            "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -5330,7 +5336,9 @@
                     "description": "The period after which the card invitation expires if it hasn't been claimed or cancelled. \nMust be specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) duration format.\nThe duration is counted from the card invitation creation.\n- **Minimum duration:** 1 day (`P1D`)\n- **Maximum duration:** 90 days (`P90D`)\n- **Default duration:** 90 days (`P90D`)",
                     "pattern": "^P\\d+D$",
                     "default": "P90D",
-                    "example": "P3D"
+                    "examples": [
+                      "P3D"
+                    ]
                   },
                   "holder_id": {
                     "type": "string",
@@ -5359,11 +5367,7 @@
                   "spending_period": {
                     "description": "The controls for the card's spending period.\n\nThey let you set the dates when the card becomes available or unavailable for spending, and define what happens after the end date.\n\nIf specified, you must provide at least one of these:\n- `start_date`\n- `end_date` together with `end_date_action`\n\nThe dates provided must be in the future.",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/SpendingPeriodSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/SpendingPeriodSchema"
                   },
                   "categories": {
                     "type": "array",
@@ -5380,11 +5384,7 @@
                   "mcc_controls": {
                     "description": "Restricts card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/MccControlsSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/MccControlsSchema"
                   },
                   "countries": {
                     "description": "Restricts card use to specified countries, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
@@ -5392,7 +5392,9 @@
                     "items": {
                       "type": "string",
                       "pattern": "^[A-Z]{2}$",
-                      "example": "GB"
+                      "examples": [
+                        "GB"
+                      ]
                     }
                   },
                   "accounts": {
@@ -5546,7 +5548,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nFor example, you try to set more than one periodic limit at a time, create an invitation for a deleted team member, or an unexpected error occurred when the initial request with the same `request_id` was sent.",
+            "description": "Unprocessable content\n\nFor example, you try to set more than one periodic limit at a time, create an invitation for a deleted team member, or an unexpected error occurred when the initial request with the same `request_id` was sent.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -5689,10 +5691,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CardInvitationsResponse"
-                  }
+                  "$ref": "#/components/schemas/CardInvitationsResponse"
                 },
                 "examples": {
                   "list_of_card_invitations": {
@@ -5959,8 +5958,7 @@
                     "type": "string",
                     "description": "The label of the card.\n\nCards without labels are not allowed.\nIf set to `null`, the default label will be set according to the card's type.\n\n:::tip[Default labels]\nFor virtual cards, the default label is `Virtual`.\nFor physical cards, depending on the type, it can be, for example, `Standard` or `Metal`. \n\nAs these values depend on available card types, they are subject to change over time.\n:::",
                     "minLength": 1,
-                    "maxLength": 30,
-                    "default": "Default label according to card's type"
+                    "maxLength": 30
                   },
                   "spending_limits": {
                     "description": "All spending limits to be set for the card.\n\nYou can have at most 1 periodic (day/week/month/quarter/all-time) and 1 non-periodic (single transaction) limit at a time.\nIf you try to specify 2 periodic limits at a time, it will result in an error.\n\nUse `null` as the value for a specific limit to erase that limit.\nUse `null` as the value for the `spending_limits` object to erase all limits.",
@@ -5970,11 +5968,7 @@
                   "spending_period": {
                     "description": "The controls for the card's spending period.\n\nThey let you set or modify the dates when the card should become available or unavailable for spending, and define what happens after the end date.\n\nIf specified, you must provide at least one of these:\n- `start_date`\n- `end_date` together with `end_date_action`\n\nThe spending period dates must be in the future.\n\nThe dates are inclusive.\nThis means that:\n- If you set the `start_date` to `2026-03-31`, the card will become active on that day.\n- If you set the `end_date` to `2027-12-31`, the card will be active through that day, and will be locked/terminated starting on 1st Jan 2028.\n\n:::note\nYou can update the spending period settings in a few ways, depending on your use case:\n- To remove the start date, but keep the end date settings, provide the current `spending_period` settings without the `start_date`.\n- To remove the start date when no end date is set, provide the `spending_period.start_date` set to `null`.\n- To remove **all** spending period settings, provide `spending_period` set to `null`.\n\nIf you wish to erase a spending period end date, you can do this in a similar way, applying the steps to `spending_period.end_date` and `spending_period.end_date_action`.\n:::",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/SpendingPeriodSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/SpendingPeriodSchema"
                   },
                   "categories": {
                     "type": "array",
@@ -5989,14 +5983,7 @@
                     "$ref": "#/components/schemas/MerchantControlsSchema"
                   },
                   "mcc_controls": {
-                    "nullable": true,
-                    "type": "object",
-                    "description": "The MCC controls for card spending.\nSet to `null` to remove MCC controls.\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/MccControlsSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/NullableMccControlsSchema"
                   },
                   "countries": {
                     "description": "The list of countries where the card can be used, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
@@ -6004,7 +5991,9 @@
                     "items": {
                       "type": "string",
                       "pattern": "^[A-Z]{2}$",
-                      "example": "GB"
+                      "examples": [
+                        "GB"
+                      ]
                     }
                   },
                   "accounts": {
@@ -6255,7 +6244,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nReturned, for example, when you try to update a card invitation that's not in state `created`.\nSuch an invitation is no longer active and therefore cannot be modified.",
+            "description": "Unprocessable content\n\nReturned, for example, when you try to update a card invitation that's not in state `created`.\nSuch an invitation is no longer active and therefore cannot be modified.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -6402,7 +6391,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nReturned, for example, when you try to cancel a card invitation that's not in state `created`.\nSuch an invitation is no longer active and therefore cannot be cancelled.",
+            "description": "Unprocessable content\n\nReturned, for example, when you try to cancel a card invitation that's not in state `created`.\nSuch an invitation is no longer active and therefore cannot be cancelled.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -6473,20 +6462,46 @@
             "required": false,
             "description": "Retrieves cards with `created_at` > `created_after`.\nMust be earlier than `created_before`, or the current date and time if `created_before` is not specified.\n\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\nThe time component is optional — if you omit it, it defaults to `T00:00:00.000000Z`.",
             "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "example": "2025-10-15T14:30:00Z"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2025-10-15T14:30:00Z"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2025-10-15"
+                  ]
+                }
+              ]
+            }
           },
           {
             "in": "query",
             "name": "created_before",
             "schema": {
-              "type": "string",
-              "format": "date-time"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-01-01T00:00:00Z"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2026-01-01"
+                  ]
+                }
+              ]
             },
-            "example": "2026-01-01T00:00:00Z",
-            "description": "Retrieves cards with `created_at` < `created_before`.\nThe default value is the current date and time at which you are calling the endpoint.\n\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+            "description": "Retrieves cards with `created_at` < `created_before`.\nThe default value is the current date and time at which you are calling the endpoint.\n\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\nThe time component is optional — if you omit it, it defaults to `T00:00:00.000000Z`."
           },
           {
             "name": "limit",
@@ -6621,7 +6636,9 @@
                       "code": {
                         "type": "string",
                         "description": "The code of the card product.",
-                        "example": "MBJ"
+                        "examples": [
+                          "MBJ"
+                        ]
                       }
                     }
                   },
@@ -6649,11 +6666,7 @@
                   "spending_period": {
                     "description": "The controls for the card's spending period.\n\nThey let you set the dates when the card becomes available or unavailable for spending, and define what happens after the end date.\n\nIf specified, you must provide at least one of these:\n- `start_date`\n- `end_date` together with `end_date_action`\n\nThe dates provided must be in the future.",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/SpendingPeriodSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/SpendingPeriodSchema"
                   },
                   "categories": {
                     "type": "array",
@@ -6670,11 +6683,7 @@
                   "mcc_controls": {
                     "description": "Restricts card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/MccControlsSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/MccControlsSchema"
                   },
                   "countries": {
                     "description": "Restricts card use to specified countries, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
@@ -6682,7 +6691,9 @@
                     "items": {
                       "type": "string",
                       "pattern": "^[A-Z]{2}$",
-                      "example": "GB"
+                      "examples": [
+                        "GB"
+                      ]
                     }
                   },
                   "accounts": {
@@ -6871,7 +6882,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nFor example, the team member exceeds the limit for virtual cards per account, or an unexpected error occurred when the initial request with the same `request_id` was sent.",
+            "description": "Unprocessable content\n\nFor example, the team member exceeds the limit for virtual cards per account, or an unexpected error occurred when the initial request with the same `request_id` was sent.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -7118,11 +7129,7 @@
                   "spending_period": {
                     "description": "The controls for the card's spending period.\n\nThey let you set or modify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.\n\nIf specified, you must provide at least one of these:\n- `start_date`\n- `end_date` together with `end_date_action`\n\nThe spending period dates must be in the future.\n\nThe dates are inclusive.\nThis means that:\n- If you set the `start_date` to `2025-12-31`, the card will become active on that day.\n- If you set the `end_date` to `2026-06-01`, the card will be active through that day, and will be locked/terminated starting on 2nd June 2026.\n\n:::note []\nIf you wish to unlock a card with a spending period starting in the future and make it available for spending right away, you can do it in a few ways, depending on your use case:\n- To remove the start date, but keep the end date settings, provide the current `spending_period` settings without the `start_date`.\n- To remove the start date when no end date is set, provide the `spending_period.start_date` set to `null`.\n- To remove **all** spending period settings, either provide `spending_period` set to `null`, or use the dedicated endpoint to [unlock](https://developer.revolut.com/docs/api/business#unlock-card) the card.\n\nIf you wish to erase a spending period end date, you can do this in a similar way, applying the steps to `spending_period.end_date` and `spending_period.end_date_action`.\n:::",
                     "type": "object",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/SpendingPeriodSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/SpendingPeriodSchema"
                   },
                   "categories": {
                     "type": "array",
@@ -7137,14 +7144,7 @@
                     "$ref": "#/components/schemas/MerchantControlsSchema"
                   },
                   "mcc_controls": {
-                    "nullable": true,
-                    "type": "object",
-                    "description": "The MCC controls for card spending.\nSet to `null` to remove MCC controls.\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/MccControlsSchema"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/NullableMccControlsSchema"
                   },
                   "countries": {
                     "description": "The list of countries where the card can be used, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
@@ -7152,7 +7152,9 @@
                     "items": {
                       "type": "string",
                       "pattern": "^[A-Z]{2}$",
-                      "example": "GB"
+                      "examples": [
+                        "GB"
+                      ]
                     }
                   },
                   "accounts": {
@@ -7351,7 +7353,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nFor example, you try to provide a spending period end date that's in the past.",
+            "description": "Unprocessable content\n\nFor example, you try to provide a spending period end date that's in the past.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -7617,7 +7619,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Content\n\nReturned, for example, when you try to update contacts for a card other than a [company card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards).",
+            "description": "Unprocessable content\n\nReturned, for example, when you try to update contacts for a card other than a [company card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards).",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -7807,7 +7809,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Content\n\nReturned, for example, when you try to amend references more than 10 times, or when you try to add them to a card that does not support references, like a card with a `holder_id` present.",
+            "description": "Unprocessable content\n\nReturned, for example, when you try to amend references more than 10 times, or when you try to add them to a card that does not support references, like a card with a `holder_id` present.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -8605,7 +8607,7 @@
                           {
                             "iban": "GB66REVO00996995908786",
                             "bic": "REVOGB21",
-                            "id": "b209281b-aakk-9911-8d83-ac72469cef8f",
+                            "id": "b209281b-aa11-9911-8d83-ac72469cef8f",
                             "name": "Jane Doe Co.",
                             "bank_country": "GB",
                             "currency": "EUR",
@@ -8692,7 +8694,7 @@
                           {
                             "iban": "FR1420041010050500013M02606",
                             "bic": "PSSTFRPPLIL",
-                            "id": "b209281b-aakk-9911-8d83-ac72469cef8f",
+                            "id": "b209281b-aa11-9911-8d83-ac72469cef8f",
                             "name": "Bleu Blanc Conseil SARL",
                             "bank_country": "FR",
                             "currency": "EUR",
@@ -8737,7 +8739,7 @@
                         "profile_type": "business",
                         "state": "created",
                         "created_at": "2023-08-10T12:43:20.273500Z",
-                        "updated_at": "2026-01-32T10:54:03.350240Z",
+                        "updated_at": "2026-01-30T10:54:03.350240Z",
                         "accounts": [
                           {
                             "iban": "CH5604835012345678009",
@@ -8766,7 +8768,7 @@
                           {
                             "id": "0130f363-eeaf-4aa8-b77f-a6a629c603f5",
                             "name": "Jane Doe",
-                            "last_digits": 1234,
+                            "last_digits": "1234",
                             "scheme": "visa",
                             "country": "GB",
                             "currency": "GBP"
@@ -8774,7 +8776,7 @@
                           {
                             "id": "fa05f2e5-d253-4661-85cc-bcff98b136ac",
                             "name": "Jane Doe",
-                            "last_digits": 5678,
+                            "last_digits": "5678",
                             "scheme": "mastercard",
                             "country": "GB",
                             "currency": "GBP"
@@ -8841,7 +8843,7 @@
             }
           },
           "401": {
-            "description": "Anauthorized",
+            "description": "Unauthorized",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -8854,6 +8856,7 @@
                 },
                 "example": {
                   "error_id": "6b0f16e8-d514-a738-ac2c-983e715629ee",
+                  "code": 1002,
                   "message": "The request should be authorized."
                 }
               }
@@ -9176,7 +9179,7 @@
                         {
                           "iban": "FR1420041010050500013M02606",
                           "bic": "PSSTFRPPLIL",
-                          "id": "b209281b-aakk-9911-8d83-ac72469cef8f",
+                          "id": "b209281b-aa11-9911-8d83-ac72469cef8f",
                           "name": "Bleu Blanc Conseil SARL",
                           "bank_country": "FR",
                           "currency": "EUR",
@@ -9274,40 +9277,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Content\n\nReturned, for example, when the Revolut counterparty that you're trying to add using Revtag already exists, or when the counterparty cannot be added.",
-            "headers": {
-              "Request-Id": {
-                "$ref": "#/components/headers/Request-Id"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CounterpartyError"
-                },
-                "examples": {
-                  "counterparty_exists": {
-                    "summary": "Counterparty already exists",
-                    "value": {
-                      "error_id": "6b0f1766-266e-a502-a015-e6a868949b8d",
-                      "code": 3012,
-                      "message": "This counterparty already exists",
-                      "params": {
-                        "counterparty_id": "878029d4-5972-4424-ae8c-80fe5f59407b"
-                      }
-                    }
-                  },
-                  "counterparty_cannot_be_added": {
-                    "summary": "Counterparty cannot be added",
-                    "value": {
-                      "error_id": "6b0f17bf-f098-a951-a10b-93823b4206c5",
-                      "code": 2101,
-                      "message": "Recipient can't be added"
-                    }
-                  }
-                }
-              }
-            }
+            "$ref": "#/components/responses/UnprocessableContentCounterparty"
           },
           "default": {
             "$ref": "#/components/responses/UnexpectedError"
@@ -9634,7 +9604,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nFor example:\n- currency not supported for the given country",
+            "description": "Unprocessable content\n\nFor example:\n- currency not supported for the given country",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -9793,7 +9763,7 @@
                         {
                           "iban": "FR1420041010050500013M02606",
                           "bic": "PSSTFRPPLIL",
-                          "id": "b209281b-aakk-9911-8d83-ac72469cef8f",
+                          "id": "b209281b-aa11-9911-8d83-ac72469cef8f",
                           "name": "Bleu Blanc Conseil SARL",
                           "bank_country": "FR",
                           "currency": "EUR",
@@ -9844,7 +9814,7 @@
                       "profile_type": "business",
                       "state": "created",
                       "created_at": "2023-08-10T12:43:20.273500Z",
-                      "updated_at": "2026-01-32T10:54:03.350240Z",
+                      "updated_at": "2026-01-30T10:54:03.350240Z",
                       "accounts": [
                         {
                           "iban": "CH5604835012345678009",
@@ -9876,7 +9846,7 @@
                         {
                           "id": "0130f363-eeaf-4aa8-b77f-a6a629c603f5",
                           "name": "Jane Doe",
-                          "last_digits": 1234,
+                          "last_digits": "1234",
                           "scheme": "visa",
                           "country": "GB",
                           "currency": "GBP"
@@ -9884,7 +9854,7 @@
                         {
                           "id": "fa05f2e5-d253-4661-85cc-bcff98b136ac",
                           "name": "Jane Doe",
-                          "last_digits": 5678,
+                          "last_digits": "5678",
                           "scheme": "mastercard",
                           "country": "GB",
                           "currency": "GBP"
@@ -10102,7 +10072,7 @@
             "schema": {
               "type": "number",
               "format": "double",
-              "default": "1.00"
+              "default": 1
             }
           },
           {
@@ -10267,7 +10237,7 @@
                   "$ref": "#/components/schemas/ExchangeResponse"
                 },
                 "example": {
-                  "id": "630f9c2e-2e74-a06d-ab61-deb7ggkkd6cb",
+                  "id": "630f9c2e-2e74-a06d-ab61-deb7a991d6cb",
                   "state": "completed",
                   "created_at": "2022-08-31T17:36:46.656876Z",
                   "completed_at": "2022-08-31T17:36:46.657239Z"
@@ -10349,80 +10319,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/ExchangeReasons"
                 },
-                "example": [
-                  {
-                    "code": "business_expense_and_claims",
-                    "name": "Business expense and claims"
-                  },
-                  {
-                    "code": "fees_and_charges",
-                    "name": "Fees and charges"
-                  },
-                  {
-                    "code": "fund_transfer_and_intracompany_payment",
-                    "name": "Fund transfer and intracompany payment"
-                  },
-                  {
-                    "code": "gifts_and_donations",
-                    "name": "Gifts and donations"
-                  },
-                  {
-                    "code": "government_services_and_tax",
-                    "name": "Government services and tax"
-                  },
-                  {
-                    "code": "insurance",
-                    "name": "Insurance"
-                  },
-                  {
-                    "code": "inventory",
-                    "name": "Inventory"
-                  },
-                  {
-                    "code": "investment_dividend_and_interest",
-                    "name": "Investment, dividend and interest"
-                  },
-                  {
-                    "code": "loan_and_loan_repayment",
-                    "name": "Loan and loan repayment"
-                  },
-                  {
-                    "code": "marketing",
-                    "name": "Marketing"
-                  },
-                  {
-                    "code": "payment_for_goods_and_services",
-                    "name": "Payment for goods and services"
-                  },
-                  {
-                    "code": "payroll",
-                    "name": "Payroll"
-                  },
-                  {
-                    "code": "refund",
-                    "name": "Refund"
-                  },
-                  {
-                    "code": "rental_and_property",
-                    "name": "Rental and property"
-                  },
-                  {
-                    "code": "sales",
-                    "name": "Sales"
-                  },
-                  {
-                    "code": "service_provider_and_software",
-                    "name": "Service provider and software"
-                  },
-                  {
-                    "code": "travel_and_transportation",
-                    "name": "Travel and transportation"
-                  },
-                  {
-                    "code": "utilities",
-                    "name": "Utilities"
+                "examples": {
+                  "exchangeReasons": {
+                    "$ref": "#/components/examples/exchangeReasons"
                   }
-                ]
+                }
               }
             }
           },
@@ -10651,7 +10552,7 @@
                         "labels": {},
                         "tax_rate": {
                           "id": "812f50e7-37b3-480b-a7c4-2ad08442f7cf",
-                          "name": "20% (VAT on Expenses)",
+                          "name": "20% VAT on Expenses",
                           "percentage": 20
                         }
                       }
@@ -10670,7 +10571,7 @@
                     "state": "missing_info",
                     "transaction_type": "mileage_reimbursement",
                     "payer": "John Smith",
-                    "expense_date": "2025-10-6T08:34:18.123Z",
+                    "expense_date": "2025-10-06T08:34:18.123Z",
                     "splits": [
                       {
                         "amount": {
@@ -11108,7 +11009,7 @@
                           "labels": {},
                           "tax_rate": {
                             "id": "812f50e7-37b3-480b-a7c4-2ad08442f7cf",
-                            "name": "20% (VAT on Expenses)",
+                            "name": "20% VAT on Expenses",
                             "percentage": 20
                           }
                         }
@@ -11137,6 +11038,16 @@
                           "amount": {
                             "amount": 100,
                             "currency": "EUR"
+                          },
+                          "category": {
+                            "id": "6ecb1a44-4f76-4a02-9ac5-91c1f04dd2a9",
+                            "name": "Travel",
+                            "code": "421"
+                          },
+                          "tax_rate": {
+                            "id": "e7b7f06f-9f22-4df1-bf51-9e6f7b9ae4c2",
+                            "name": "20% VAT",
+                            "percentage": 20
                           },
                           "labels": {}
                         }
@@ -11627,7 +11538,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label group cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label group cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -11751,7 +11662,7 @@
                           "updated_at": "2026-03-19T08:45:22.111444Z"
                         },
                         {
-                          "id": "f09ad1ad3-a1c0-4c09-b8f8-24b439e72690",
+                          "id": "f09ad1ad-a1c0-4c09-b8f8-24b439e72690",
                           "name": "Employee",
                           "created_at": "2026-03-11T10:33:51.121090Z",
                           "updated_at": "2026-03-11T10:33:51.121090Z"
@@ -11788,7 +11699,7 @@
                           "updated_at": "2026-03-19T08:45:22.111444Z"
                         },
                         {
-                          "id": "f09ad1ad3-a1c0-4c09-b8f8-24b439e72690",
+                          "id": "f09ad1ad-a1c0-4c09-b8f8-24b439e72690",
                           "name": "Employee",
                           "created_at": "2026-03-11T10:33:51.121090Z",
                           "updated_at": "2026-03-11T10:33:51.121090Z"
@@ -11940,7 +11851,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -12063,7 +11976,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -12193,7 +12108,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label group cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label group cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -12271,7 +12186,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -12336,7 +12253,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label group cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label group cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -12419,7 +12336,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -12525,7 +12444,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -12595,7 +12514,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           },
           {
@@ -12829,7 +12750,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           },
           {
@@ -12840,7 +12763,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "33279b4f-97ac-4a6f-8932-c6a3b0974060"
+              "examples": [
+                "33279b4f-97ac-4a6f-8932-c6a3b0974060"
+              ]
             }
           }
         ],
@@ -12970,7 +12895,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -13048,7 +12973,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           },
           {
@@ -13059,7 +12986,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "33279b4f-97ac-4a6f-8932-c6a3b0974060"
+              "examples": [
+                "33279b4f-97ac-4a6f-8932-c6a3b0974060"
+              ]
             }
           }
         ],
@@ -13124,7 +13053,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - label cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - label cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -13746,7 +13675,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nReturned when the payment draft cannot be modified.",
+            "description": "Unprocessable content\n\nReturned when the payment draft cannot be modified.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -13917,7 +13846,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nReturned when the payment draft cannot be modified.",
+            "description": "Unprocessable content\n\nReturned when the payment draft cannot be modified.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -14095,7 +14024,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nReturned when the payment draft cannot be modified.",
+            "description": "Unprocessable content\n\nReturned when the payment draft cannot be modified.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -14212,7 +14141,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity\n\nReturned when the payment draft cannot be modified.",
+            "description": "Unprocessable content\n\nReturned when the payment draft cannot be modified.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -14289,6 +14218,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreatePayoutLinkRequest"
+              },
+              "examples": {
+                "payoutLinkActive": {
+                  "$ref": "#/components/examples/payoutLinkCreate"
+                }
               }
             }
           }
@@ -14306,25 +14240,10 @@
                 "schema": {
                   "$ref": "#/components/schemas/PayoutLinkInitialProps"
                 },
-                "example": {
-                  "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
-                  "state": "active",
-                  "created_at": "2023-07-11T13:55:54.834963Z",
-                  "updated_at": "2023-07-11T13:55:55.082655Z",
-                  "counterparty_name": "John Smith",
-                  "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
-                  "expiry_date": "2023-07-18T13:55:55.082280Z",
-                  "payout_methods": [
-                    "revolut",
-                    "bank_account",
-                    "card"
-                  ],
-                  "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-                  "amount": 105.6,
-                  "currency": "GBP",
-                  "url": "https://business.revolut.com/p/uSJVAd5SnP1",
-                  "reference": "Rent",
-                  "transfer_reason_code": "property_rental"
+                "examples": {
+                  "payoutLinkActive": {
+                    "$ref": "#/components/examples/payoutLinkActive"
+                  }
                 }
               }
             }
@@ -14466,65 +14385,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/PayoutLinks"
                 },
-                "example": [
-                  {
-                    "id": "8e32b08a-e012-4530-bd15-c4e9ebde953d",
-                    "state": "processed",
-                    "created_at": "2024-01-11T14:02:53.472318Z",
-                    "updated_at": "2024-01-11T14:05:02.962886Z",
-                    "counterparty_name": "Jane Doe",
-                    "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM",
-                    "expiry_date": "2023-07-18T14:02:53.717626Z",
-                    "payout_methods": [
-                      "revolut",
-                      "bank_account",
-                      "card"
-                    ],
-                    "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-                    "amount": 5.6,
-                    "currency": "GBP",
-                    "counterparty_id": "2ef4618a-f258-4ac5-a846-ca6e089214f6",
-                    "transaction_id": "64ad618e-655a-a925-8425-2284c03f6c08",
-                    "reference": "Bus ticket",
-                    "transfer_reason_code": "travel"
-                  },
-                  {
-                    "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
-                    "state": "active",
-                    "created_at": "2023-07-11T13:55:54.834963Z",
-                    "updated_at": "2023-07-11T14:02:12.868346Z",
-                    "counterparty_name": "John Doe",
-                    "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
-                    "expiry_date": "2023-07-18T13:55:55.082280Z",
-                    "payout_methods": [
-                      "revolut",
-                      "bank_account"
-                    ],
-                    "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-                    "amount": 105.6,
-                    "currency": "GBP",
-                    "url": "https://business.revolut.com/p/uSJVAd5SnP1",
-                    "reference": "Rent",
-                    "transfer_reason_code": "property_rental"
-                  },
-                  {
-                    "id": "d3b02315-044c-471f-ad41-59d9a4e3c538",
-                    "state": "active",
-                    "created_at": "2023-07-11T13:53:45.986248Z",
-                    "updated_at": "2023-07-11T13:53:46.475470Z",
-                    "counterparty_name": "John Smith",
-                    "request_id": "rev-001",
-                    "expiry_date": "2023-07-18T13:53:46.474777Z",
-                    "payout_methods": [
-                      "revolut"
-                    ],
-                    "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-                    "amount": 15.6,
-                    "currency": "GBP",
-                    "url": "https://business.revolut.com/p/DPYtd2BUUwP",
-                    "reference": "meal delivery"
+                "examples": {
+                  "payoutLinks": {
+                    "$ref": "#/components/examples/payoutLinks"
                   }
-                ]
+                }
               }
             }
           },
@@ -14619,23 +14484,14 @@
                   "$ref": "#/components/schemas/PayoutLink"
                 },
                 "examples": {
-                  "active_payout_link": {
-                    "summary": "Active payout link",
-                    "value": {
-                      "$ref": "#/components/examples/payoutLinkActive"
-                    }
+                  "payoutLinkActive": {
+                    "$ref": "#/components/examples/payoutLinkActive"
                   },
-                  "processed_payout_link": {
-                    "summary": "Processed payout link",
-                    "value": {
-                      "$ref": "#/components/examples/payoutLinkProcessed"
-                    }
+                  "payoutLinkProcessed": {
+                    "$ref": "#/components/examples/payoutLinkProcessed"
                   },
-                  "cancelled_payout_link": {
-                    "summary": "Cancelled payout link",
-                    "value": {
-                      "$ref": "#/components/examples/payoutLinkCancelled"
-                    }
+                  "payoutLinkCancelled": {
+                    "$ref": "#/components/examples/payoutLinkCancelled"
                   }
                 }
               }
@@ -15461,8 +15317,7 @@
               }
             },
             "style": "form",
-            "explode": true,
-            "example": "currency=GBP&currency=USD"
+            "explode": true
           },
           {
             "name": "counterparty_id",
@@ -16926,7 +16781,7 @@
                 "$ref": "#/components/schemas/CreateTaxRateRequest"
               },
               "example": {
-                "name": "20% (VAT on Expenses)",
+                "name": "20% VAT on Expenses",
                 "percentage": 20
               }
             }
@@ -17037,7 +16892,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - tax rate cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - tax rate cannot be created due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -17109,7 +16964,9 @@
               "minimum": 1,
               "maximum": 500,
               "default": 100,
-              "example": 10
+              "examples": [
+                10
+              ]
             }
           },
           {
@@ -17151,35 +17008,35 @@
                       "tax_rates": [
                         {
                           "id": "f0e1d2c3-b4a5-4678-9012-3456789abcde",
-                          "name": "Import Duty Surcharge",
+                          "name": "Imp. Duty Surcharge",
                           "created_at": "2026-03-19T07:15:00.000000Z",
                           "updated_at": "2026-03-19T08:45:22.111444Z",
                           "percentage": 12.75
                         },
                         {
-                          "id": "f09ad1ad3-a1c0-4c09-b8f8-24b439e72690",
-                          "name": "20% (VAT on Expenses)",
+                          "id": "f09ad1ad-a1c0-4c09-b8f8-24b439e72690",
+                          "name": "20% VAT on Expenses",
                           "created_at": "2026-03-11T10:33:51.121090Z",
                           "updated_at": "2026-03-11T10:33:51.121090Z",
                           "percentage": 20
                         },
                         {
                           "id": "a1b2c3d4-e5f6-4a5b-bc6d-7e8f9a0b1c2d",
-                          "name": "Reduced Rate Food & Beverage",
+                          "name": "Reduced Rate F&B",
                           "created_at": "2026-02-01T08:00:00.000000Z",
                           "updated_at": "2026-02-01T08:00:00.000000Z",
                           "percentage": 5.5
                         },
                         {
                           "id": "5f4e3d2c-1b0a-4987-8765-43210fedcba9",
-                          "name": "Standard Output Tax (High)",
+                          "name": "Standard Output Tax",
                           "created_at": "2026-01-15T10:20:30.123456Z",
                           "updated_at": "2026-03-10T14:45:12.987654Z",
                           "percentage": 20
                         },
                         {
                           "id": "98765432-abcd-ef01-2345-67890abcdef0",
-                          "name": "Exempt Financial Services",
+                          "name": "Exempt Fin Serv",
                           "created_at": "2025-12-20T11:11:11.000Z",
                           "updated_at": "2026-03-15T09:30:00.555222Z",
                           "percentage": 0
@@ -17199,7 +17056,7 @@
                           "percentage": 25
                         },
                         {
-                          "id": "8a7b6c5d-4e3f-2g1h-0i9j-8k7l6m5n4o3p",
+                          "id": "8a7b6c5d-4e3f-4c1d-8a9b-8d7e6f5a4b3c",
                           "name": "Environmental Levy",
                           "created_at": "2026-03-22T09:15:22.000000Z",
                           "updated_at": "2026-03-22T10:00:00.000000Z",
@@ -17341,7 +17198,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -17360,7 +17219,7 @@
                 },
                 "example": {
                   "id": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690",
-                  "name": "20% (VAT on Expenses)",
+                  "name": "20% VAT on Expenses",
                   "created_at": "2026-03-11T10:33:51.121090Z",
                   "updated_at": "2026-03-11T10:33:51.121090Z",
                   "percentage": 20
@@ -17465,7 +17324,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -17595,7 +17456,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - tax rate cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - tax rate cannot be updated due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -17673,7 +17534,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              "examples": [
+                "09ad1ad3-a1c0-4c09-b8f8-24b439e72690"
+              ]
             }
           }
         ],
@@ -17738,7 +17601,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity - tax rate cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
+            "description": "Unprocessable content - tax rate cannot be deleted due to business rules \n\nReturned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.\n\nThe request is well-formed and the server understands it, but the operation cannot be performed because the resource state doesn't permit it.\nRetrying the same request won't succeed.",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -18147,7 +18010,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18259,7 +18124,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18367,7 +18234,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18485,7 +18354,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18573,7 +18444,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18691,7 +18564,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18779,7 +18654,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18930,7 +18807,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -18970,7 +18849,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nReturned when:\n- You're trying to suspend the business owner.\n- The team member has a pending invitation (they haven't accepted it yet).",
+            "description": "Unprocessable content\n\nReturned when:\n- You're trying to suspend the business owner.\n- The team member has a pending invitation (they haven't accepted it yet).",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -19051,7 +18930,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "76969b71-a123-42dc-b874-a34688d7bba4"
+              "examples": [
+                "76969b71-a123-42dc-b874-a34688d7bba4"
+              ]
             }
           }
         ],
@@ -19091,7 +18972,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable entity\n\nReturned when:\n- You're trying to unsuspend the business owner (the owner cannot be suspended).\n- The team member has a pending invitation (they haven't accepted it yet).",
+            "description": "Unprocessable content\n\nReturned when:\n- You're trying to unsuspend the business owner (the owner cannot be suspended).\n- The team member has a pending invitation (they haven't accepted it yet).",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -19598,7 +19479,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              "examples": [
+                "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              ]
             }
           }
         ],
@@ -19686,7 +19569,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              "examples": [
+                "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              ]
             }
           }
         ],
@@ -19837,7 +19722,9 @@
             "schema": {
               "type": "string",
               "format": "uuid",
-              "example": "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              "examples": [
+                "9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c"
+              ]
             }
           }
         ],
@@ -19918,20 +19805,47 @@
             "in": "query",
             "name": "from",
             "schema": {
-              "type": "string",
-              "format": "date-time or date"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-01-01T09:15:15.406Z"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2026-01-01"
+                  ]
+                }
+              ]
             },
-            "description": "The date and time you retrieve the historical transactions from, including this date-time.\nCorresponds to the `created_at` value of the transaction.\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nUsed also for pagination.\nTo get back to the previous page of results, make a new request and use the `created_at` date from the first item of the current page as the value for the `from` parameter."
+            "description": "The date and time you retrieve the historical transactions from, including this date-time.\nCorresponds to the `created_at` value of the transaction.\nAccepts a full date-time, for example `2026-01-01T09:15:15.406Z`, or a date, for example `2026-01-01`.\n\nUsed also for pagination.\nTo get back to the previous page of results, make a new request and use the `created_at` date from the first item of the current page as the value for the `from` parameter."
           },
           {
             "in": "query",
             "name": "to",
             "schema": {
-              "type": "string",
-              "format": "date-time or date"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-01-01T09:15:15.406Z"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2026-01-01"
+                  ]
+                }
+              ]
             },
-            "example": "2026-01-01T00:00:00Z",
-            "description": "The date and time you retrieve the historical transactions to, excluding this date-time. \nCorresponds to the `created_at` value of the transaction.\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\nThe default value is the date and time at which you're calling the endpoint.\n\nUsed also for pagination.\nTo get the next page of results, make a new request and use the `created_at` date from the last item of the previous (current) page as the value for the `to` parameter."
+            "description": "The date and time you retrieve the historical transactions to, excluding this date-time. \nCorresponds to the `created_at` value of the transaction.\nAccepts a full date-time, for example `2026-01-01T09:15:15.406Z`, or a date, for example `2026-01-01`.\nThe default value is the date and time at which you're calling the endpoint.\n\nUsed also for pagination.\nTo get the next page of results, make a new request and use the `created_at` date from the last item of the previous (current) page as the value for the `to` parameter."
           },
           {
             "in": "query",
@@ -19965,7 +19879,9 @@
             "name": "request_id",
             "schema": {
               "type": "string",
-              "example": "invoice00912345"
+              "examples": [
+                "invoice00912345"
+              ]
             },
             "description": "The request ID provided when the transaction was created.\nLets you filter transactions related to that ID.\n\nWhen provided, the `from` query parameter is also required, and the search interval must not exceed 14 days.\nFor older transactions, adjust the `to` parameter as well."
           },
@@ -21652,12 +21568,10 @@
               "schema": {
                 "$ref": "#/components/schemas/CreateWebhookRequest"
               },
-              "example": {
-                "url": "https://www.example.com",
-                "events": [
-                  "TransactionCreated",
-                  "PayoutLinkCreated"
-                ]
+              "examples": {
+                "webhookWithSelectedEvents": {
+                  "$ref": "#/components/examples/webhookV2BasicSelectedEventsRequest"
+                }
               }
             }
           }
@@ -21675,14 +21589,10 @@
                 "schema": {
                   "$ref": "#/components/schemas/Webhook-v2"
                 },
-                "example": {
-                  "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
-                  "url": "https://www.example.com",
-                  "events": [
-                    "TransactionCreated",
-                    "PayoutLinkCreated"
-                  ],
-                  "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
+                "examples": {
+                  "webhookWithSelectedEvents": {
+                    "$ref": "#/components/examples/webhookV2SelectedEvents"
+                  }
                 }
               }
             }
@@ -21708,7 +21618,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity",
+            "description": "Unprocessable content",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -21767,14 +21677,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Webhooks"
                 },
-                "example": [
-                  {
-                    "$ref": "#/components/examples/webhookV2BasicSelectedEvents"
-                  },
-                  {
-                    "$ref": "#/components/examples/webhookV2BasicAllEvents"
+                "examples": {
+                  "webhookEventsList": {
+                    "$ref": "#/components/examples/webhookV2EventsList"
                   }
-                ]
+                }
               }
             }
           },
@@ -21853,14 +21760,10 @@
                 "schema": {
                   "$ref": "#/components/schemas/Webhook-v2"
                 },
-                "example": {
-                  "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
-                  "url": "https://www.example.com",
-                  "events": [
-                    "TransactionCreated",
-                    "PayoutLinkCreated"
-                  ],
-                  "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
+                "examples": {
+                  "webhookWithSelectedEvents": {
+                    "$ref": "#/components/examples/webhookV2SelectedEvents"
+                  }
                 }
               }
             }
@@ -21995,13 +21898,10 @@
                 "schema": {
                   "$ref": "#/components/schemas/Webhook-v2-basic"
                 },
-                "example": {
-                  "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
-                  "url": "https://www.example.com",
-                  "events": [
-                    "TransactionCreated",
-                    "PayoutLinkCreated"
-                  ]
+                "examples": {
+                  "webhookWithSelectedEvents": {
+                    "$ref": "#/components/examples/webhookV2BasicSelectedEvents"
+                  }
                 }
               }
             }
@@ -22180,14 +22080,10 @@
                 "schema": {
                   "$ref": "#/components/schemas/Webhook-v2"
                 },
-                "example": {
-                  "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
-                  "url": "https://www.example.com",
-                  "events": [
-                    "TransactionCreated",
-                    "PayoutLinkCreated"
-                  ],
-                  "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
+                "examples": {
+                  "webhookWithSelectedEvents": {
+                    "$ref": "#/components/examples/webhookV2SelectedEvents"
+                  }
                 }
               }
             }
@@ -22233,7 +22129,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable Entity",
+            "description": "Unprocessable content",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -22329,11 +22225,23 @@
             "in": "query",
             "description": "Retrieves events with `created_at` < `created_before`. \nCannot be older than the current date minus 21 days. \nThe default value is the current date and time at which you are calling the endpoint.\n\nProvided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
             "schema": {
-              "type": "string",
-              "format": "date-time or date",
-              "minimum": "'created_at' - 21 days"
-            },
-            "example": "2026-01-01T00:00:00Z"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "examples": [
+                    "2026-01-01T09:15:15.406Z"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2026-01-01"
+                  ]
+                }
+              ]
+            }
           }
         ],
         "responses": {
@@ -22477,14 +22385,18 @@
         "description": "The unique ID of the original request.\nCan be used for reference when contacting support or debugging issues.",
         "schema": {
           "type": "string",
-          "example": "19NKYQ7EBT9ZX"
+          "examples": [
+            "19NKYQ7EBT9ZX"
+          ]
         }
       },
       "Retry-After": {
         "description": "Time in seconds before the client should retry.",
         "schema": {
           "type": "integer",
-          "example": 120
+          "examples": [
+            120
+          ]
         }
       }
     },
@@ -22514,35 +22426,47 @@
             "type": "string",
             "format": "uuid",
             "description": "The unique ID of the accounting category.",
-            "example": "8d831292-f950-4c5a-83f9-030df8cacd3f"
+            "examples": [
+              "8d831292-f950-4c5a-83f9-030df8cacd3f"
+            ]
           },
           "name": {
             "type": "string",
             "description": "The name of the accounting category.",
-            "example": "Transportation"
+            "examples": [
+              "Transportation"
+            ]
           },
           "code": {
             "type": "string",
             "description": "The code of the accounting category.",
-            "example": "305"
+            "examples": [
+              "305"
+            ]
           },
           "created_at": {
             "type": "string",
             "format": "date-time",
             "description": "The date and time the accounting category was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-            "example": "2025-10-20T15:09:24Z"
+            "examples": [
+              "2025-10-20T15:09:24Z"
+            ]
           },
           "updated_at": {
             "type": "string",
             "format": "date-time",
             "description": "The date and time the accounting category was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-            "example": "2025-10-20T15:09:24Z"
+            "examples": [
+              "2025-10-20T15:09:24Z"
+            ]
           },
           "default_tax_rate_id": {
             "type": "string",
             "format": "uuid",
             "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) applied to items in this accounting category unless overridden for a specific item.",
-            "example": "2a3520af-e6f7-416c-821e-0e83ffac1dfa"
+            "examples": [
+              "2a3520af-e6f7-416c-821e-0e83ffac1dfa"
+            ]
           }
         }
       },
@@ -22862,7 +22786,9 @@
         "type": "string",
         "pattern": "^[A-Z]{2}$",
         "description": "The country of the bank, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
-        "example": "GB"
+        "examples": [
+          "GB"
+        ]
       },
       "BeneficiaryAddress": {
         "type": "object",
@@ -22871,33 +22797,45 @@
           "street_line1": {
             "type": "string",
             "description": "Street line 1 information.",
-            "example": "Revolut LTD"
+            "examples": [
+              "Revolut LTD"
+            ]
           },
           "street_line2": {
             "type": "string",
             "description": "Street line 2 information.",
-            "example": "1 Canada Square"
+            "examples": [
+              "1 Canada Square"
+            ]
           },
           "region": {
             "type": "string",
             "description": "The name of the region (state or province), for example, Ontario for Canada.",
-            "example": "Ontario"
+            "examples": [
+              "Ontario"
+            ]
           },
           "city": {
             "type": "string",
             "description": "The name of the city.",
-            "example": "London"
+            "examples": [
+              "London"
+            ]
           },
           "country": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
-            "example": "GB"
+            "examples": [
+              "GB"
+            ]
           },
           "postcode": {
             "type": "string",
             "description": "The postcode of the counterparty address.",
-            "example": "E14 5AB"
+            "examples": [
+              "E14 5AB"
+            ]
           }
         },
         "required": [
@@ -22925,37 +22863,49 @@
             "type": "string",
             "maxLength": 100,
             "description": "Street line 1 information.",
-            "example": "7 Revolut Street"
+            "examples": [
+              "7 Revolut Street"
+            ]
           },
           "street_line2": {
             "type": "string",
             "maxLength": 100,
             "description": "Street line 2 information.",
-            "example": "Floor 3"
+            "examples": [
+              "Floor 3"
+            ]
           },
           "region": {
             "type": "string",
             "maxLength": 50,
             "description": "The name of the region (state or province), for example, Ontario for Canada.",
-            "example": "Greater London"
+            "examples": [
+              "Greater London"
+            ]
           },
           "city": {
             "type": "string",
             "maxLength": 50,
             "description": "The name of the city.",
-            "example": "London"
+            "examples": [
+              "London"
+            ]
           },
           "country": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
-            "example": "GB"
+            "examples": [
+              "GB"
+            ]
           },
           "postcode": {
             "type": "string",
             "maxLength": 15,
             "description": "The postcode of the counterparty address.",
-            "example": "EC2V 8PH"
+            "examples": [
+              "EC2V 8PH"
+            ]
           }
         },
         "required": [
@@ -23019,7 +22969,9 @@
         "type": "string",
         "format": "date-time",
         "description": "The date and time after which this card invitation expires if not claimed or cancelled before then.\nSpecified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n:::note\nOnly returned for invitations in state `created`.\n:::tip\nFor other states, to find out when a card invitation transitioned to its [final state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state), check the `updated_at` value. \n:::",
-        "example": "2025-10-20T15:09:24Z"
+        "examples": [
+          "2025-10-20T15:09:24Z"
+        ]
       },
       "CardInvitationCardId": {
         "type": "string",
@@ -23044,15 +22996,6 @@
         "type": "string",
         "description": "The label of the card."
       },
-      "CardInvitationSpendingPeriod": {
-        "description": "The controls for the card's spending period.\n\nThey specify the dates when the card will become available or unavailable for spending, and define what happens after the end date.",
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/SpendingPeriodSchema"
-          }
-        ]
-      },
       "CardInvitationCategories": {
         "type": "array",
         "description": "The list of merchant categories that will be available for card spending.             \nIf this parameter is not specified, categories are not restricted.",
@@ -23066,7 +23009,9 @@
         "items": {
           "type": "string",
           "pattern": "^[A-Z]{2}$",
-          "example": "GB"
+          "examples": [
+            "GB"
+          ]
         }
       },
       "CardInvitationAccounts": {
@@ -23108,7 +23053,7 @@
             "$ref": "#/components/schemas/SpendingLimitsSchema"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardInvitationCategories"
@@ -23169,7 +23114,7 @@
             "$ref": "#/components/schemas/SpendingLimitsSchema"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardInvitationCategories"
@@ -23233,7 +23178,7 @@
             "$ref": "#/components/schemas/SpendingLimitsSchema"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardInvitationCategories"
@@ -23314,13 +23259,13 @@
             "$ref": "#/components/schemas/SpendingLimitsSchema"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardBusinessMerchantCategories"
           },
           "merchant_controls": {
-            "$ref": "#/components/schemas/CardMerchantControls"
+            "$ref": "#/components/schemas/MerchantControlsSchema"
           },
           "mcc_controls": {
             "$ref": "#/components/schemas/MccControlsSchema"
@@ -23392,13 +23337,13 @@
             "$ref": "#/components/schemas/SpendingLimitsSchema"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardBusinessMerchantCategories"
           },
           "merchant_controls": {
-            "$ref": "#/components/schemas/CardMerchantControls"
+            "$ref": "#/components/schemas/MerchantControlsSchema"
           },
           "mcc_controls": {
             "$ref": "#/components/schemas/MccControlsSchema"
@@ -23480,13 +23425,13 @@
             "$ref": "#/components/schemas/SpendingLimitsWithUsage"
           },
           "spending_period": {
-            "$ref": "#/components/schemas/CardSpendingPeriod"
+            "$ref": "#/components/schemas/SpendingPeriodSchema"
           },
           "categories": {
             "$ref": "#/components/schemas/CardBusinessMerchantCategories"
           },
           "merchant_controls": {
-            "$ref": "#/components/schemas/CardMerchantControls"
+            "$ref": "#/components/schemas/MerchantControlsSchema"
           },
           "mcc_controls": {
             "$ref": "#/components/schemas/MccControlsSchema"
@@ -23549,7 +23494,9 @@
         "items": {
           "type": "string",
           "pattern": "^[A-Z]{2}$",
-          "example": "GB"
+          "examples": [
+            "GB"
+          ]
         }
       },
       "CardCreatedAt": {
@@ -23582,22 +23529,16 @@
         "description": "The last 4 digits of the card's PAN.",
         "pattern": "^[0-9]{4}$"
       },
-      "CardMerchantControls": {
-        "description": "The merchant-level controls for card spending.\n\nThey block or allow the card to only transact with specific merchants.",
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/MerchantControlsSchema"
-          }
-        ]
-      },
       "CardProduct": {
         "description": "The card product offered by the card provider for this card.\nIn other words, the program that the card was issued under.\n\n:::note\nThis property is only available to travel intermediaries using our travel solution.\nTo use it, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::",
         "type": "object",
         "properties": {
           "code": {
             "type": "string",
-            "description": "The code of the card product."
+            "description": "The code of the card product.",
+            "examples": [
+              "MBJ"
+            ]
           }
         },
         "required": [
@@ -23625,10 +23566,12 @@
             "maxLength": 50
           }
         },
-        "example": {
-          "name": "PNR",
-          "value": "RT12345"
-        }
+        "examples": [
+          {
+            "name": "PNR",
+            "value": "RT12345"
+          }
+        ]
       },
       "CardReferences": {
         "description": "References for the card.\nUp to 5 name-value pairs assigned to the card for tracking.\n\n:::info\nEach time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/api/business#get-transaction#response) (`card.references`), helping track transactions made with this card.\n:::\n\nThe names must be unique.\nThe references can be [amended](https://developer.revolut.com/docs/api/business#update-card-references) up to 10 times.\n\nReferences are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).\nThey are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present).\n\n:::note\nThe references recorded on a transaction are those assigned to the card at the time the transaction took place.\nIf the references are amended, they will only be applied to future transactions.\nExisting transaction are not affected.\n:::",
@@ -23639,24 +23582,17 @@
         "items": {
           "$ref": "#/components/schemas/CardReference"
         },
-        "example": [
-          {
-            "name": "PNR",
-            "value": "RT12345"
-          },
-          {
-            "name": "Traveller",
-            "value": "John Smith"
-          }
-        ]
-      },
-      "CardSpendingPeriod": {
-        "description": "The controls for the card's spending period.\n\nThey specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.",
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/SpendingPeriodSchema"
-          }
+        "examples": [
+          [
+            {
+              "name": "PNR",
+              "value": "RT12345"
+            },
+            {
+              "name": "Traveller",
+              "value": "John Smith"
+            }
+          ]
         ]
       },
       "CardState": {
@@ -23691,7 +23627,9 @@
         "type": "string",
         "description": "The date and time the card was terminated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Only returned for cards in the `terminated` state. This is distinct from `updated_at`, as a terminated card can still have updates after termination.",
         "format": "date-time",
-        "example": "2026-07-22T11:15:41.113202Z"
+        "examples": [
+          "2026-07-22T11:15:41.113202Z"
+        ]
       },
       "CardVirtual": {
         "type": "boolean",
@@ -23865,17 +23803,23 @@
               "swift"
             ],
             "description": "Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.",
-            "example": "ach"
+            "examples": [
+              "ach"
+            ]
           },
           "bank_number": {
             "type": "string",
             "description": "Brazilian bank identification code (COMPE). Returned for BR counterparties.",
-            "example": "033"
+            "examples": [
+              "033"
+            ]
           },
           "branch_code": {
             "type": "string",
             "description": "Brazilian branch (agência) code. Returned for BR counterparties.",
-            "example": "0001"
+            "examples": [
+              "0001"
+            ]
           },
           "account_type": {
             "type": "string",
@@ -23884,7 +23828,9 @@
               "savings"
             ],
             "description": "Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.",
-            "example": "checking"
+            "examples": [
+              "checking"
+            ]
           },
           "tax_id": {
             "type": "string",
@@ -23899,13 +23845,17 @@
             "type": "string",
             "maxLength": 20,
             "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |",
-            "example": "+573001234567"
+            "examples": [
+              "+573001234567"
+            ]
           },
           "business_registration_id": {
             "type": "string",
             "maxLength": 64,
             "description": "Company registration number. Used for business LK counterparties.",
-            "example": "PV12345"
+            "examples": [
+              "PV12345"
+            ]
           },
           "recipient_charges": {
             "enum": [
@@ -24005,31 +23955,6 @@
           }
         }
       },
-      "CounterpartyError": {
-        "type": "object",
-        "description": "The error response for counterparty creation.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Error"
-          }
-        ],
-        "properties": {
-          "params": {
-            "$ref": "#/components/schemas/CounterpartyErrorParams"
-          }
-        }
-      },
-      "CounterpartyErrorParams": {
-        "type": "object",
-        "description": "Additional parameters related to the error.",
-        "properties": {
-          "counterparty_id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The ID of the Revolut counterparty (i.e. internal counterparty) that already exists."
-          }
-        }
-      },
       "CountryCode": {
         "type": "string",
         "pattern": "^[A-Z]{2}$",
@@ -24058,20 +23983,26 @@
             "description": "The full name for the accounting category.",
             "minLength": 1,
             "maxLength": 60,
-            "example": "Work From Home equipment"
+            "examples": [
+              "Work From Home equipment"
+            ]
           },
           "code": {
             "type": "string",
             "description": "The code name for the accounting category.",
             "minLength": 1,
             "maxLength": 50,
-            "example": "WFH"
+            "examples": [
+              "WFH"
+            ]
           },
           "default_tax_rate_id": {
             "type": "string",
             "format": "uuid",
             "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
-            "example": "f93f6c3e-bf95-4b58-bfcd-e642c4fc098e"
+            "examples": [
+              "f93f6c3e-bf95-4b58-bfcd-e642c4fc098e"
+            ]
           }
         }
       },
@@ -24265,21 +24196,27 @@
               "swift"
             ],
             "description": "Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses. \n\nRequired when `bank_country` is `US` and the desired routing method differs from the default.",
-            "example": "ach"
+            "examples": [
+              "ach"
+            ]
           },
           "bank_number": {
             "type": "string",
             "minLength": 3,
             "maxLength": 3,
             "description": "Brazilian bank identification code (COMPE). Required for BR counterparties.",
-            "example": "033"
+            "examples": [
+              "033"
+            ]
           },
           "branch_code": {
             "type": "string",
             "minLength": 4,
             "maxLength": 4,
             "description": "Brazilian branch (agência) code. Required for BR counterparties.",
-            "example": "0001"
+            "examples": [
+              "0001"
+            ]
           },
           "account_type": {
             "type": "string",
@@ -24288,7 +24225,9 @@
               "savings"
             ],
             "description": "Bank account type. Defaults to `checking` for US ACH transfers when omitted. \n\nRequired for BR, CO, and CL counterparties.",
-            "example": "checking"
+            "examples": [
+              "checking"
+            ]
           },
           "tax_id": {
             "type": "string",
@@ -24303,13 +24242,17 @@
             "type": "string",
             "maxLength": 20,
             "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\n- For internal (Revolut) counterparties: the recipient's Revolut phone number used to look them up.\n- For external counterparties in CO, KR, and LK: the bank account phone number. Required when `bank_country` is `CO`, `KR`, or `LK`.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |",
-            "example": "+573001234567"
+            "examples": [
+              "+573001234567"
+            ]
           },
           "business_registration_id": {
             "type": "string",
             "maxLength": 64,
             "description": "Company registration number. Required for business LK counterparties (`profile_type`: `business`).",
-            "example": "PV12345"
+            "examples": [
+              "PV12345"
+            ]
           }
         }
       },
@@ -24425,7 +24368,9 @@
           "request_id": {
             "$ref": "#/components/schemas/PayoutLinkRequestId",
             "description": "The ID of the request, provided by the sender.\n\n:::warning\nTo ensure that a link payment is not processed multiple times if there are network or system errors, the same `request_id` should be used for requests related to the same link.\n:::",
-            "example": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1"
+            "examples": [
+              "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1"
+            ]
           },
           "account_id": {
             "$ref": "#/components/schemas/PayoutLinkAccountId"
@@ -24435,7 +24380,9 @@
           },
           "currency": {
             "$ref": "#/components/schemas/Currency",
-            "example": "GBP"
+            "examples": [
+              "GBP"
+            ]
           },
           "reference": {
             "type": "string",
@@ -24480,7 +24427,7 @@
             "maxItems": 100,
             "items": {
               "type": "object",
-              "description": "**Array item:** A recipient to map to the supplier.",
+              "description": "A recipient to map to the supplier.",
               "required": [
                 "counterparty_id",
                 "recipient_id",
@@ -24566,7 +24513,7 @@
       "CurrencyItem": {
         "type": "string",
         "pattern": "^[A-Z]{3}$",
-        "description": "**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.",
+        "description": "An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.",
         "example": "GBP"
       },
       "Department": {
@@ -24633,17 +24580,23 @@
               "days",
               "hours"
             ],
-            "example": "days"
+            "examples": [
+              "days"
+            ]
           },
           "min": {
             "type": "integer",
             "description": "The minimum time estimate.",
-            "example": 1
+            "examples": [
+              1
+            ]
           },
           "max": {
             "type": "integer",
             "description": "The maximum time estimate.",
-            "example": 3
+            "examples": [
+              3
+            ]
           }
         },
         "required": [
@@ -24772,86 +24725,14 @@
         "items": {
           "$ref": "#/components/schemas/ExchangeReason"
         },
-        "description": "The list of available exchange reasons.",
-        "example": [
-          {
-            "code": "business_expense_and_claims",
-            "name": "Business expense and claims"
-          },
-          {
-            "code": "fees_and_charges",
-            "name": "Fees and charges"
-          },
-          {
-            "code": "fund_transfer_and_intracompany_payment",
-            "name": "Fund transfer and intracompany payment"
-          },
-          {
-            "code": "gifts_and_donations",
-            "name": "Gifts and donations"
-          },
-          {
-            "code": "government_services_and_tax",
-            "name": "Government services and tax"
-          },
-          {
-            "code": "insurance",
-            "name": "Insurance"
-          },
-          {
-            "code": "inventory",
-            "name": "Inventory"
-          },
-          {
-            "code": "investment_dividend_and_interest",
-            "name": "Investment, dividend and interest"
-          },
-          {
-            "code": "loan_and_loan_repayment",
-            "name": "Loan and loan repayment"
-          },
-          {
-            "code": "marketing",
-            "name": "Marketing"
-          },
-          {
-            "code": "payment_for_goods_and_services",
-            "name": "Payment for goods and services"
-          },
-          {
-            "code": "payroll",
-            "name": "Payroll"
-          },
-          {
-            "code": "refund",
-            "name": "Refund"
-          },
-          {
-            "code": "rental_and_property",
-            "name": "Rental and property"
-          },
-          {
-            "code": "sales",
-            "name": "Sales"
-          },
-          {
-            "code": "service_provider_and_software",
-            "name": "Service provider and software"
-          },
-          {
-            "code": "travel_and_transportation",
-            "name": "Travel and transportation"
-          },
-          {
-            "code": "utilities",
-            "name": "Utilities"
-          }
-        ]
+        "description": "The list of available exchange reasons."
       },
       "ExchangeReasonCode": {
         "type": "string",
         "description": "The reason code for the exchange.\nDepending on the country and the amount of funds to be exchanged, you might be required to provide an exchange reason. \nYou can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/api/business#get-exchange-reasons).\n\nIf an exchange reason is not required, this field is ignored.",
-        "example": "fund_transfer_and_intracompany_payment"
+        "examples": [
+          "fund_transfer_and_intracompany_payment"
+        ]
       },
       "ExchangeRequest": {
         "type": "object",
@@ -24967,14 +24848,16 @@
               "$ref": "#/components/schemas/LabelGroup"
             },
             "deprecated": true,
-            "example": {
-              "Office supplies": [
-                "Photocopying"
-              ],
-              "Department": [
-                "HR"
-              ]
-            }
+            "examples": [
+              {
+                "Office supplies": [
+                  "Photocopying"
+                ],
+                "Department": [
+                  "HR"
+                ]
+              }
+            ]
           },
           "splits": {
             "type": "array",
@@ -25056,11 +24939,13 @@
             "additionalProperties": {
               "$ref": "#/components/schemas/LabelGroup"
             },
-            "example": {
-              "Office supplies": [
-                "Photocopying"
-              ]
-            }
+            "examples": [
+              {
+                "Office supplies": [
+                  "Photocopying"
+                ]
+              }
+            ]
           },
           "tax_rate": {
             "$ref": "#/components/schemas/TaxRate"
@@ -25266,13 +25151,17 @@
         "description": "A label group with the selected label from that group.\n\nFor example, you might have a label group called **Department**, and the label you select from that group might be **HR**: `\"Department\": [ \"HR\" ]`.",
         "minItems": 1,
         "maxItems": 1,
-        "example": [
-          "HR"
+        "examples": [
+          [
+            "HR"
+          ]
         ],
         "items": {
           "type": "string",
           "description": "The name of the selected label.",
-          "example": "HR"
+          "examples": [
+            "HR"
+          ]
         }
       },
       "LabelGroupResponse": {
@@ -25389,6 +25278,25 @@
           }
         }
       },
+      "NullableMccControlsSchema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "The MCC controls for card spending.\nSet to `null` to remove MCC controls.\nThey restrict card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
+        "required": [
+          "control_type",
+          "mccs"
+        ],
+        "properties": {
+          "control_type": {
+            "$ref": "#/components/schemas/MccControlType"
+          },
+          "mccs": {
+            "$ref": "#/components/schemas/Mccs"
+          }
+        }
+      },
       "MccControlType": {
         "type": "string",
         "enum": [
@@ -25407,7 +25315,9 @@
           "type": "string",
           "description": "A 4-digit [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category code.",
           "pattern": "^[0-9]{4}$",
-          "example": "7033"
+          "examples": [
+            "7033"
+          ]
         }
       },
       "Money": {
@@ -25466,13 +25376,17 @@
         "type": "string",
         "maxLength": 4096,
         "description": "An opaque cursor of up to 4096 characters, taken from `next_page_token` in a previous response.\nUsed for pagination when the total number of results exceeds the maximum number per page.\n\nTo get the next page of results, make a new request and set `page_token` to the `next_page_token` value returned in the previous response.\nOmit this parameter to fetch the first page.\nKeep paginating as long as the response contains `next_page_token`, even when a page is empty.\n:::note\nIf there are no more results to fetch, `next_page_token` is not returned in the response.\n:::",
-        "example": "MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA"
+        "examples": [
+          "MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA"
+        ]
       },
       "NextPageToken": {
         "type": "string",
         "maxLength": 4096,
         "description": "An opaque cursor for the next page.\nOmitted when no further pages exist.\nKeep paginating as long as the response contains `next_page_token`, even when a page is empty.",
-        "example": "MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA"
+        "examples": [
+          "MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA"
+        ]
       },
       "PaymentDraftsResponse": {
         "type": "object",
@@ -25638,8 +25552,7 @@
           "amount": {
             "type": "number",
             "format": "double",
-            "exclusiveMinimum": true,
-            "minimum": 0,
+            "exclusiveMinimum": 0,
             "description": "The amount of the payment."
           },
           "currency": {
@@ -25812,7 +25725,9 @@
           "rix",
           "sumclearing"
         ],
-        "example": "swift",
+        "examples": [
+          "swift"
+        ],
         "type": "string",
         "description": "Indicates the payment scheme used to execute transactions."
       },
@@ -25934,36 +25849,42 @@
         "type": "string",
         "format": "uuid",
         "description": "The ID of the sender's account.",
-        "example": "85f515e4-588f-4496-a6a5-a7615a193e6b"
+        "examples": [
+          "85f515e4-588f-4496-a6a5-a7615a193e6b"
+        ]
       },
       "PayoutLinkAmount": {
         "type": "number",
         "format": "double",
         "description": "The amount of money to be transferred.\n\n:::note\nThe amount must be between £1 and £2,500, or equivalent in the selected currency.\n:::",
-        "example": 105.6
+        "examples": [
+          105.6
+        ]
       },
       "PayoutLinkCounterpartyName": {
         "type": "string",
         "description": "The name of the counterparty provided by the sender.",
-        "example": "John Smith"
+        "examples": [
+          "John Smith"
+        ]
       },
       "PayoutLinkExpiryDate": {
         "type": "string",
         "format": "date-time",
-        "description": "The date and time after which the payout link expires in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).\nIf the recipient doesn't claim the money before then, the payout link expires and is no longer available.\n\nThe default and maximum value is the date and time of creating the link + 7 days.",
-        "default": "now + 7 days",
-        "maximum": "now + 7 days",
-        "minimum": "now + 1 day",
-        "example": "2023‐07‐20T15:09:24Z"
+        "description": "The date and time after which the payout link expires in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).\nIf the recipient doesn't claim the money before then, the payout link expires and is no longer available.\n\nThe default and maximum value is the date and time of creating the link + 7 days.\nMinimum: the link creation date + 1 day\nMaximum: the link creation date + 7 days",
+        "examples": [
+          "2023‐07‐20T15:09:24Z"
+        ]
       },
       "PayoutLinkExpiryPeriod": {
         "type": "string",
         "format": "duration",
-        "description": "The period after which the payout link expires if not claimed before, provided in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).\n\nThe default and maximum value is 7 days from the link creation.",
+        "description": "The period after which the payout link expires if not claimed before, provided in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).\n\nThe default and maximum value is 7 days from the link creation.\nMinimum: `P1D`\nMaximum: `P7D`",
         "default": "P7D",
-        "maximum": "P7D",
-        "minimum": "P1D",
-        "example": "P3D"
+        "pattern": "^P([1-7]D)(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+        "examples": [
+          "P3D"
+        ]
       },
       "PayoutLinkPayoutMethods": {
         "type": "array",
@@ -25972,21 +25893,27 @@
         },
         "explode": true,
         "description": "The list of payout methods that the recipient can use to claim the payout.",
-        "example": [
-          "revolut",
-          "bank_account",
-          "card"
+        "examples": [
+          [
+            "revolut",
+            "bank_account",
+            "card"
+          ]
         ]
       },
       "PayoutLinkReference": {
         "type": "string",
         "description": "The reference for the payout transaction, provided by the sender.",
-        "example": "Rent"
+        "examples": [
+          "Rent"
+        ]
       },
       "PayoutLinkRequestId": {
         "type": "string",
         "description": "The ID of the request, provided by the sender.",
-        "example": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1"
+        "examples": [
+          "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1"
+        ]
       },
       "PayoutLinkState": {
         "enum": [
@@ -26226,16 +26153,18 @@
             "$ref": "#/components/schemas/SpendingLimitPeriodic"
           }
         },
-        "example": {
-          "single": {
-            "amount": 200.22,
-            "currency": "GBP"
-          },
-          "week": {
-            "amount": 200.44,
-            "currency": "GBP"
+        "examples": [
+          {
+            "single": {
+              "amount": 200.22,
+              "currency": "GBP"
+            },
+            "week": {
+              "amount": 200.44,
+              "currency": "GBP"
+            }
           }
-        }
+        ]
       },
       "SpendingLimitPeriodicWithUsage": {
         "type": "object",
@@ -26298,13 +26227,17 @@
             "type": "string",
             "format": "date",
             "description": "The start date (inclusive) of the spending period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DD`).\nUses the [timezone set by the business](https://business.revolut.com/settings/appearance), or defaults to `Europe/London`.",
-            "example": "2025-09-26"
+            "examples": [
+              "2025-09-26"
+            ]
           },
           "end_date": {
             "type": "string",
             "format": "date",
             "description": "The end date (inclusive) of the spending period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DD`).\nUses the [timezone set by the business](https://business.revolut.com/settings/appearance), or defaults to `Europe/London`.",
-            "example": "2030-12-31"
+            "examples": [
+              "2030-12-31"
+            ]
           },
           "end_date_action": {
             "type": "string",
@@ -26372,7 +26305,7 @@
       },
       "SupplierListItem": {
         "type": "object",
-        "description": "**Array item:** A simplified representation of the supplier.\nFor more details, [retrieve the specific supplier](https://developer.revolut.com/docs/api/business#get-supplier) by ID.",
+        "description": "A simplified representation of the supplier.\nFor more details, [retrieve the specific supplier](https://developer.revolut.com/docs/api/business#get-supplier) by ID.",
         "required": [
           "id",
           "name",
@@ -26486,7 +26419,7 @@
       },
       "SupplierRecipient": {
         "type": "object",
-        "description": "**Array item:** A recipient mapped to a supplier.",
+        "description": "A recipient mapped to a supplier.",
         "required": [
           "counterparty_id",
           "recipient_id",
@@ -26515,7 +26448,7 @@
       },
       "SupplierRecipientReference": {
         "type": "object",
-        "description": "**Array item:** A reference to a recipient to map to a supplier.",
+        "description": "A reference to a recipient to map to a supplier.",
         "required": [
           "counterparty_id",
           "recipient_id",
@@ -27022,12 +26955,16 @@
           "name": {
             "type": "string",
             "description": "The name of the merchant. If `full_name` is available and merchant mapping applies, this is the cleaned, mapped name.",
-            "example": "Acme Corp."
+            "examples": [
+              "Acme Corp."
+            ]
           },
           "full_name": {
             "type": "string",
             "description": "The original merchant name supplied by the card network.",
-            "example": "ACME*1234MN1HA2"
+            "examples": [
+              "ACME*1234MN1HA2"
+            ]
           },
           "city": {
             "type": "string",
@@ -27085,13 +27022,17 @@
             "maxLength": 50,
             "pattern": "^[a-zA-Z0-9]+$",
             "description": "Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).\n\nThe business's own tax identification number (TIN) is attached automatically from the business profile.",
-            "example": "RO12345678"
+            "examples": [
+              "RO12345678"
+            ]
           },
           "name_validation_id": {
             "type": "string",
             "format": "uuid",
             "description": "The identifier returned by a preceding [account name validation (CoP)](https://developer.revolut.com/docs/api/business#validate-account-name) check.\n\nPass this to link the CoP check to the payment, preventing rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.",
-            "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            "examples": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
           }
         },
         "required": [
@@ -27202,7 +27143,9 @@
       "TransferReasonCode": {
         "type": "string",
         "description": "The reason code for the transaction. Transactions to certain countries and currencies might require you to provide a transfer reason. \nYou can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/api/business#get-transfer-reasons).\n\nIf a transfer reason is not required for the given currency and country, this field is ignored.",
-        "example": "property_rental"
+        "examples": [
+          "property_rental"
+        ]
       },
       "TransferRequest": {
         "type": "object",
@@ -27281,20 +27224,26 @@
             "description": "The new full name for the accounting category.",
             "minLength": 1,
             "maxLength": 60,
-            "example": "Work From Home equipment"
+            "examples": [
+              "Work From Home equipment"
+            ]
           },
           "code": {
             "type": "string",
             "description": "The new code name for the accounting category.",
             "minLength": 1,
             "maxLength": 50,
-            "example": "WFH"
+            "examples": [
+              "WFH"
+            ]
           },
           "default_tax_rate_id": {
             "type": "string",
             "format": "uuid",
             "description": "The ID of the new default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
-            "example": "f93f6c3e-bf95-4b58-bfcd-e642c4fc098e"
+            "examples": [
+              "f93f6c3e-bf95-4b58-bfcd-e642c4fc098e"
+            ]
           }
         }
       },
@@ -27309,8 +27258,7 @@
           "amount": {
             "type": "number",
             "format": "double",
-            "exclusiveMinimum": true,
-            "minimum": 0,
+            "exclusiveMinimum": 0,
             "description": "The amount of the payment."
           },
           "currency": {
@@ -27323,12 +27271,15 @@
             "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes."
           },
           "charge_bearer": {
-            "type": "string",
-            "nullable": true,
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |",
             "enum": [
               "shared",
-              "debtor"
+              "debtor",
+              null
             ]
           },
           "transfer_reason_code": {
@@ -27372,16 +27323,20 @@
         "minProperties": 1,
         "properties": {
           "title": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "minLength": 1,
             "maxLength": 255,
-            "nullable": true,
             "description": "The title of the payment draft. To clear the title, provide `null`."
           },
           "schedule_for": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date",
-            "nullable": true,
             "description": "The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\n:::note\nThe date must be in the future.\n:::\n\nTo clear the scheduled date, provide `null`."
           }
         }
@@ -27445,7 +27400,9 @@
         "type": "string",
         "format": "uuid",
         "description": "The unique identifier of a CoP (Confirmation of Payee) check.\n\nPass this as `name_validation_id` on a subsequent [`POST /pay`](https://developer.revolut.com/docs/api/business#create-payment) request to link the check to the payment.\nThis prevents rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.",
-        "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        "examples": [
+          "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        ]
       },
       "ValidateAccountNameRequest": {
         "discriminator": {
@@ -27553,13 +27510,17 @@
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "The counterparty's bank country, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.\n\nFor RO CoP, the **possible value** is `RO`.",
-            "example": "RO"
+            "examples": [
+              "RO"
+            ]
           },
           "recipient_currency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$",
             "description": "The counterparty account’s currency, provided as a 3-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.\n\nFor RO CoP, the **possible value** is `RON`.\n",
-            "example": "RON"
+            "examples": [
+              "RON"
+            ]
           },
           "company_name": {
             "type": "string",
@@ -27606,13 +27567,17 @@
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "The counterparty's bank country, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
-            "example": "FR"
+            "examples": [
+              "FR"
+            ]
           },
           "recipient_currency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$",
             "description": "The counterparty account’s currency, provided as a 3-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.\n\nFor VoP, the **possible value** is `EUR`.\n",
-            "example": "EUR"
+            "examples": [
+              "EUR"
+            ]
           },
           "company_name": {
             "type": "string",
@@ -27770,7 +27735,9 @@
           "company_name": {
             "type": "string",
             "description": "The **partially masked** name of the recipient when the account type is business.\nProvided only if `individual_name` is not specified.\n\n:::warning[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
-            "example": "Rodri**** SA"
+            "examples": [
+              "Rodri**** SA"
+            ]
           },
           "individual_name": {
             "type": "object",
@@ -27783,12 +27750,16 @@
               "first_name": {
                 "type": "string",
                 "description": "The first name of the recipient.",
-                "example": "Alexandru"
+                "examples": [
+                  "Alexandru"
+                ]
               },
               "last_name": {
                 "type": "string",
                 "description": "The initial of the last name of the recipient.",
-                "example": "I."
+                "examples": [
+                  "I."
+                ]
               }
             }
           },
@@ -27887,13 +27858,15 @@
             "description": "The list of event types that you are subscribed to."
           }
         },
-        "example": {
-          "id": "6fc346be-5cb5-4c14-aadc-e8aba6a655d7",
-          "url": "https://www.example.com/",
-          "events": [
-            "TransactionCreated"
-          ]
-        }
+        "examples": [
+          {
+            "id": "6fc346be-5cb5-4c14-aadc-e8aba6a655d7",
+            "url": "https://www.example.com/",
+            "events": [
+              "TransactionCreated"
+            ]
+          }
+        ]
       },
       "Webhook-v2": {
         "type": "object",
@@ -27926,14 +27899,16 @@
             "description": "The signing secret for the webhook."
           }
         },
-        "example": {
-          "id": "6fc346be-5cb5-4c14-aadc-e8aba6a655d7",
-          "url": "https://www.example.com/",
-          "events": [
-            "TransactionCreated"
-          ],
-          "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
-        }
+        "examples": [
+          {
+            "id": "6fc346be-5cb5-4c14-aadc-e8aba6a655d7",
+            "url": "https://www.example.com/",
+            "events": [
+              "TransactionCreated"
+            ],
+            "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
+          }
+        ]
       },
       "Webhooks": {
         "type": "array",
@@ -28010,9 +27985,11 @@
           "expiration_period": {
             "type": "string",
             "format": "duration",
-            "description": "The expiration period for the signing secret in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601#Durations). If set, when you rotate the secret, it continues to be valid until the expiration period has passed. Otherwise, on rotation, the secret is invalidated immediately. The maximum value is 7 days.",
-            "maximum": "P7D",
-            "example": "PT5H30M",
+            "description": "The expiration period for the signing secret in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601#Durations).\nIf set, when you rotate the secret, it continues to be valid until the expiration period has passed.\nOtherwise, on rotation, the secret is invalidated immediately.\nThe maximum value is 7 days from rotation.\n\nMaximum: `P7D`",
+            "pattern": "^P(?=\\d|T\\d)(\\d+Y)?(\\d+M)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+            "examples": [
+              "PT5H30M"
+            ],
             "default": "P0D"
           }
         }
@@ -28026,7 +28003,9 @@
           "quarter",
           "year"
         ],
-        "example": "month",
+        "examples": [
+          "month"
+        ],
         "description": "The length of the interval that each returned data point covers, for example `month` returns one data point per month in the requested period."
       },
       "AnalyticsAssetType": {
@@ -28038,7 +28017,9 @@
           "merchant",
           "crypto"
         ],
-        "example": "cash",
+        "examples": [
+          "cash"
+        ],
         "description": "The type of the asset contributing to the total wealth:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |"
       },
       "AnalyticsAssetGroup": {
@@ -28048,7 +28029,9 @@
           "treasury",
           "merchant"
         ],
-        "example": "treasury",
+        "examples": [
+          "treasury"
+        ],
         "description": "A group of asset types:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Cash accounts. |\n| **`treasury`** | Combines `savings_deposits`, `savings_mmf`, and `crypto`. |\n| **`merchant`** | Merchant balances. |"
       },
       "AnalyticsMoney": {
@@ -28058,7 +28041,9 @@
           "amount": {
             "type": "string",
             "pattern": "^-?\\d+(\\.\\d+)?$",
-            "example": "1099.72",
+            "examples": [
+              "1099.72"
+            ],
             "description": "The monetary amount as a decimal string."
           },
           "currency": {
@@ -28073,31 +28058,39 @@
       "AnalyticsCurrency": {
         "type": "string",
         "pattern": "^[A-Z]{3}$",
-        "example": "GBP",
+        "examples": [
+          "GBP"
+        ],
         "description": "The currency of the amount, provided as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code or a standard cryptocurrency code such as `BTC` or `ETH`."
       },
       "AnalyticsTransactionType": {
         "type": "string",
-        "example": "topup",
+        "examples": [
+          "topup"
+        ],
         "description": "The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added."
       },
       "AnalyticsTransactionTypes": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "topup",
-          "transfer"
+        "examples": [
+          [
+            "topup",
+            "transfer"
+          ]
         ],
         "description": "Restricts the analytics to transactions of the given types.",
         "items": {
           "$ref": "#/components/schemas/AnalyticsTransactionType",
-          "description": "**Array item:** The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added."
+          "description": "The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added."
         }
       },
       "AnalyticsPageToken": {
         "type": "string",
         "maxLength": 4096,
-        "example": "eyJvZmZzZXQiOjJ9",
+        "examples": [
+          "eyJvZmZzZXQiOjJ9"
+        ],
         "description": "An opaque cursor taken from `next_page_token` in a previous response.\nOmit it to retrieve the first page."
       },
       "Limit": {
@@ -28105,128 +28098,154 @@
         "minimum": 1,
         "maximum": 500,
         "default": 100,
-        "example": 20,
+        "examples": [
+          20
+        ],
         "description": "The page size, that is, the maximum number of items to return per page."
       },
       "AnalyticsReportingPeriodStart": {
         "type": "string",
         "format": "date",
-        "example": "2025-01-01",
+        "examples": [
+          "2025-01-01"
+        ],
         "description": "The start date of the reporting period (inclusive).\nInterpreted in the business's timezone.\nCannot be in the future."
       },
       "AnalyticsReportingPeriodEnd": {
         "type": "string",
         "format": "date",
-        "example": "2025-02-01",
+        "examples": [
+          "2025-02-01"
+        ],
         "description": "The end date of the reporting period (exclusive).\nInterpreted in the business's timezone.\nMust be 1-365 days after `from`.\nCannot be in the future.\nFor example, to cover all of January 2025, set the dates as follows: `from` -> `2025-01-01`, `to` -> `2025-02-01`."
       },
       "AnalyticsAccountIds": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
-          "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+        "examples": [
+          [
+            "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d",
+            "b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f"
+          ]
         ],
         "description": "Restricts the analytics to transactions on the given accounts. If not provided, the analytics cover all accounts of the business.",
         "items": {
           "type": "string",
           "format": "uuid",
-          "description": "**Array item:** The ID of an account to include in the analytics."
+          "description": "The ID of an account to include in the analytics."
         }
       },
       "AnalyticsCurrencies": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "GBP",
-          "EUR"
+        "examples": [
+          [
+            "GBP",
+            "EUR"
+          ]
         ],
         "description": "Restricts the analytics to transactions in the given currencies.",
         "items": {
           "$ref": "#/components/schemas/AnalyticsCurrency",
-          "description": "**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code or a standard cryptocurrency code such as `BTC` or `ETH`."
+          "description": "An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code or a standard cryptocurrency code such as `BTC` or `ETH`."
         }
       },
       "AnalyticsMerchantIds": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b"
+        "examples": [
+          [
+            "5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b"
+          ]
         ],
         "description": "Restricts the analytics to transactions made with the given merchants.",
         "items": {
           "type": "string",
           "format": "uuid",
-          "description": "**Array item:** The ID of a merchant to include in the analytics."
+          "description": "The ID of a merchant to include in the analytics."
         }
       },
       "AnalyticsBrandIds": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f"
+        "examples": [
+          [
+            "1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f"
+          ]
         ],
         "description": "Restricts the analytics to transactions made with the given brands.\nA brand groups multiple merchants.\nFor example, `Amazon UK` and `Amazon PL` are merchants, and `Amazon` is their brand.",
         "items": {
           "type": "string",
           "format": "uuid",
-          "description": "**Array item:** The ID of a brand to include in the analytics."
+          "description": "The ID of a brand to include in the analytics."
         }
       },
       "AnalyticsSpendProgramIds": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "a1b2c3d4-e5f6-4789-aabb-001122334455",
-          "b2c3d4e5-f6a7-4898-9abb-112233445566"
+        "examples": [
+          [
+            "a1b2c3d4-e5f6-4789-aabb-001122334455",
+            "b2c3d4e5-f6a7-4898-9abb-112233445566"
+          ]
         ],
         "description": "Restricts the analytics to transactions made under the given spend programs.",
         "items": {
           "type": "string",
           "format": "uuid",
-          "description": "**Array item:** The ID of a spend program to include in the analytics."
+          "description": "The ID of a spend program to include in the analytics."
         }
       },
       "AnalyticsTeamMemberIds": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c",
-          "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+        "examples": [
+          [
+            "77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c",
+            "88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4"
+          ]
         ],
         "description": "Restricts the analytics to transactions made by the given team members.",
         "items": {
           "type": "string",
           "format": "uuid",
-          "description": "**Array item:** The ID of a team member to include in the analytics."
+          "description": "The ID of a team member to include in the analytics."
         }
       },
       "AnalyticsMerchantCategories": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "food",
-          "software"
+        "examples": [
+          [
+            "food",
+            "software"
+          ]
         ],
         "description": "Restricts the analytics to transactions with merchants in the given categories.",
         "items": {
           "type": "string",
-          "example": "food",
+          "examples": [
+            "food"
+          ],
           "description": "**Array item:** A merchant category to include in the analytics."
         }
       },
       "AnalyticsMerchantCountries": {
         "type": "array",
         "maxItems": 100,
-        "example": [
-          "GB",
-          "US"
+        "examples": [
+          [
+            "GB",
+            "US"
+          ]
         ],
         "description": "Restricts the analytics to transactions with merchants in the given countries.",
         "items": {
           "type": "string",
           "pattern": "^[A-Z]{2}$",
-          "example": "GB",
+          "examples": [
+            "GB"
+          ],
           "description": "**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code."
         }
       },
@@ -28272,7 +28291,9 @@
               "currency",
               "spend_program"
             ],
-            "example": "merchant_category",
+            "examples": [
+              "merchant_category"
+            ],
             "description": "The dimension to group spending by."
           },
           "filter": {
@@ -28328,7 +28349,9 @@
               "transaction_type",
               "currency"
             ],
-            "example": "transaction_type",
+            "examples": [
+              "transaction_type"
+            ],
             "description": "The dimension to group income by."
           },
           "filter": {
@@ -28458,7 +28481,9 @@
               "merchant",
               "crypto"
             ],
-            "example": "crypto"
+            "examples": [
+              "crypto"
+            ]
           }
         }
       },
@@ -28477,7 +28502,9 @@
               "asset_type",
               "asset_group"
             ],
-            "example": "asset_type",
+            "examples": [
+              "asset_type"
+            ],
             "description": "The dimension to group wealth by:\n\n| Dimension value | Example groupings |\n| --- | --- |\n| **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |\n| **`asset_group`** | `cash`, `treasury`, `merchant` |"
           }
         },
@@ -28494,22 +28521,22 @@
           "from": {
             "type": "string",
             "format": "date",
-            "example": "2025-08-01",
+            "examples": [
+              "2025-08-01"
+            ],
             "description": "The start date of this data point (inclusive). Interpreted in the business's timezone."
           },
           "to": {
             "type": "string",
             "format": "date",
-            "example": "2025-08-02",
+            "examples": [
+              "2025-08-02"
+            ],
             "description": "The end date of this data point (exclusive). Interpreted in the business's timezone."
           },
           "total": {
             "description": "The total for this data point's interval, i.e. the sum of the transactions in this interval.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           }
         },
         "required": [
@@ -28524,18 +28551,14 @@
         "properties": {
           "total": {
             "description": "The total spending for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "data_points": {
             "type": "array",
             "description": "Data points for the requested aggregation cycle.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
-              "description": "**Array item:** A single data point of the spending time series."
+              "description": "A single data point of the spending time series."
             }
           }
         },
@@ -28550,18 +28573,14 @@
         "properties": {
           "total": {
             "description": "The total income for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "data_points": {
             "type": "array",
             "description": "Data points for the requested aggregation cycle.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
-              "description": "**Array item:** A single data point of the income time series."
+              "description": "A single data point of the income time series."
             }
           }
         },
@@ -28576,18 +28595,14 @@
         "properties": {
           "total": {
             "description": "The total wealth of the business.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "data_points": {
             "type": "array",
             "description": "Daily data points over the requested period.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsTotalWealthDataPoint",
-              "description": "**Array item:** A single data point of the total wealth time series."
+              "description": "A single data point of the total wealth time series."
             }
           }
         },
@@ -28603,22 +28618,22 @@
           "from": {
             "type": "string",
             "format": "date",
-            "example": "2026-08-01",
+            "examples": [
+              "2026-08-01"
+            ],
             "description": "The start date of this data point (inclusive). Interpreted in the business's timezone."
           },
           "to": {
             "type": "string",
             "format": "date",
-            "example": "2026-08-02",
+            "examples": [
+              "2026-08-02"
+            ],
             "description": "The end date of this data point (exclusive). Interpreted in the business's timezone."
           },
           "total": {
             "description": "The total value of the business's assets.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           }
         },
         "required": [
@@ -28636,7 +28651,7 @@
             "description": "Data points for the requested aggregation cycle.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint",
-              "description": "**Array item:** A single data point of the cashflow time series."
+              "description": "A single data point of the cashflow time series."
             }
           }
         },
@@ -28650,27 +28665,15 @@
         "properties": {
           "total": {
             "description": "The net cashflow, calculated as income minus spending.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "total_income": {
             "description": "The total income for the requested period.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "total_spent": {
             "description": "The total spending for the requested period.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           }
         },
         "required": [
@@ -28688,19 +28691,11 @@
           },
           "income": {
             "description": "The income time series.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsTimeSeries"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsTimeSeries"
           },
           "spent": {
             "description": "The spending time series.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsTimeSeries"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsTimeSeries"
           }
         },
         "required": [
@@ -28715,16 +28710,14 @@
         "properties": {
           "total": {
             "description": "The total amount of the excluded transactions.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "transaction_count": {
             "type": "integer",
             "minimum": 0,
-            "example": 2,
+            "examples": [
+              2
+            ],
             "description": "The number of excluded transactions."
           }
         },
@@ -28800,7 +28793,9 @@
           },
           "name": {
             "type": "string",
-            "example": "software",
+            "examples": [
+              "software"
+            ],
             "description": "Merchant category display name."
           }
         },
@@ -28821,7 +28816,9 @@
           "country": {
             "type": "string",
             "pattern": "^[A-Z]{2}$",
-            "example": "GB",
+            "examples": [
+              "GB"
+            ],
             "description": "Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code."
           }
         },
@@ -28854,7 +28851,9 @@
           },
           "name": {
             "type": "string",
-            "example": "Software Ltd",
+            "examples": [
+              "Software Ltd"
+            ],
             "description": "Display name of the merchant or brand."
           }
         },
@@ -28936,7 +28935,9 @@
           },
           "name": {
             "type": "string",
-            "example": "Team budget",
+            "examples": [
+              "Team budget"
+            ],
             "description": "Display name of the spend program."
           }
         },
@@ -28992,36 +28993,34 @@
               "other",
               "excluded"
             ],
-            "example": "default",
+            "examples": [
+              "default"
+            ],
             "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |"
           },
           "record_info": {
             "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsSpendingRecordInfo"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsSpendingRecordInfo"
           },
           "total": {
             "description": "The total of the transactions in this group, in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "percentage": {
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "example": 27.4,
+            "examples": [
+              27.4
+            ],
             "description": "The share of the overall total that this group represents, on a 0-100 scale."
           },
           "transaction_count": {
             "type": "integer",
             "minimum": 0,
-            "example": 42,
+            "examples": [
+              42
+            ],
             "description": "The number of transactions in this group."
           }
         },
@@ -29043,36 +29042,34 @@
               "other",
               "excluded"
             ],
-            "example": "default",
+            "examples": [
+              "default"
+            ],
             "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |"
           },
           "record_info": {
             "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsIncomeRecordInfo"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsIncomeRecordInfo"
           },
           "total": {
             "description": "The total of the transactions in this group, in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "percentage": {
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "example": 27.4,
+            "examples": [
+              27.4
+            ],
             "description": "The share of the overall total that this group represents, on a 0-100 scale."
           },
           "transaction_count": {
             "type": "integer",
             "minimum": 0,
-            "example": 42,
+            "examples": [
+              42
+            ],
             "description": "The number of transactions in this group."
           }
         },
@@ -29089,18 +29086,14 @@
         "properties": {
           "total": {
             "description": "The total spending for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "aggregations": {
             "type": "array",
             "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsSpendingAggregationRecord",
-              "description": "**Array item:** A single row of the breakdown."
+              "description": "A single row of the breakdown."
             }
           },
           "next_page_token": {
@@ -29109,11 +29102,7 @@
           },
           "excluded": {
             "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsExcludedSummary"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsExcludedSummary"
           }
         },
         "required": [
@@ -29127,18 +29116,14 @@
         "properties": {
           "total": {
             "description": "The total income for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "aggregations": {
             "type": "array",
             "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsIncomeAggregationRecord",
-              "description": "**Array item:** A single row of the breakdown."
+              "description": "A single row of the breakdown."
             }
           },
           "next_page_token": {
@@ -29147,11 +29132,7 @@
           },
           "excluded": {
             "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsExcludedSummary"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsExcludedSummary"
           }
         },
         "required": [
@@ -29168,7 +29149,9 @@
             "enum": [
               "default"
             ],
-            "example": "default",
+            "examples": [
+              "default"
+            ],
             "description": "The type of this record.\nTotal wealth breakdowns contain only `default` records.\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of assets sharing the requested dimension value. |"
           },
           "record_info": {
@@ -29191,23 +29174,23 @@
           },
           "total": {
             "description": "The total value of the assets in this group, in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "percentage": {
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "example": 60,
+            "examples": [
+              60
+            ],
             "description": "The share of the overall total that this group represents, on a 0-100 scale."
           },
           "account_count": {
             "type": "integer",
             "minimum": 0,
-            "example": 3,
+            "examples": [
+              3
+            ],
             "description": "The number of accounts included in this group."
           }
         },
@@ -29225,18 +29208,14 @@
         "properties": {
           "total": {
             "description": "The total wealth of the business.\nExpressed in the business's base currency.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AnalyticsMoney"
-              }
-            ]
+            "$ref": "#/components/schemas/AnalyticsMoney"
           },
           "aggregations": {
             "type": "array",
             "description": "Rows for the requested dimension, ordered by total in the business's base currency in descending order.\nRows with the same total keep the order in which the values are listed in the enum - see `record_info.asset_type` and `record_info.asset_group`.\nGroup totals and account counts are combined before percentages are calculated.",
             "items": {
               "$ref": "#/components/schemas/AnalyticsTotalWealthAggregationRecord",
-              "description": "**Array item:** A single row of the total wealth breakdown."
+              "description": "A single row of the total wealth breakdown."
             }
           }
         },
@@ -29285,7 +29264,9 @@
         "required": true,
         "schema": {
           "type": "string",
-          "example": "Bearer sk_rev_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ"
+          "examples": [
+            "Bearer sk_rev_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ"
+          ]
         },
         "description": "This parameter authorises requests with your API key, passed as a `Bearer` token in the request header.\nIf you haven't migrated to the API key yet, it accepts your access token instead (deprecated).\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication)."
       },
@@ -29295,7 +29276,9 @@
         "required": false,
         "schema": {
           "type": "string",
-          "example": "1783616701644"
+          "examples": [
+            "1783616701644"
+          ]
         },
         "description": "The current Unix timestamp in **milliseconds**, for example `1783616701644`.\nRequired when your API key has signing enabled. Used to prevent replay attacks.\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication)."
       },
@@ -29305,7 +29288,9 @@
         "required": false,
         "schema": {
           "type": "string",
-          "example": "XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg=="
+          "examples": [
+            "XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg=="
+          ]
         },
         "description": "A Base64-encoded Ed25519 [signature](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) of the request data.\nRequired when your API key has signing enabled.\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication)."
       }
@@ -29506,8 +29491,8 @@
           }
         }
       },
-      "UnprocessableEntityAnalyticsNotEnabled": {
-        "description": "Unprocessable entity\n\nReturned when the Analytics capability is not enabled for your business.\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).",
+      "UnprocessableContentAnalyticsNotEnabled": {
+        "description": "Unprocessable content\n\nReturned when the Analytics capability is not enabled for your business.\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).",
         "headers": {
           "Request-Id": {
             "$ref": "#/components/headers/Request-Id"
@@ -29522,6 +29507,73 @@
               "error_id": "6b0f3e4d-d5f5-a5a0-a129-5f647ed17aab",
               "code": "analytics_not_enabled",
               "message": "Analytics is not enabled for this business"
+            }
+          }
+        }
+      },
+      "UnprocessableContentCounterparty": {
+        "description": "Unprocessable content\n\nReturned, for example, when the Revolut counterparty that you're trying to add using Revtag already exists, or when the counterparty cannot be added.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "required": [
+                "error_id",
+                "code",
+                "message"
+              ],
+              "type": "object",
+              "description": "The error response for counterparty creation.",
+              "properties": {
+                "error_id": {
+                  "type": "string",
+                  "description": "The ID of the specific error instance. Used for traceability."
+                },
+                "code": {
+                  "type": "integer",
+                  "description": "The error code."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The description of the error."
+                },
+                "params": {
+                  "type": "object",
+                  "description": "Additional parameters related to the error.",
+                  "properties": {
+                    "counterparty_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "The ID of the Revolut counterparty (i.e. internal counterparty) that already exists."
+                    }
+                  }
+                }
+              }
+            },
+            "examples": {
+              "counterparty_exists": {
+                "summary": "Counterparty already exists",
+                "value": {
+                  "error_id": "6b0f1766-266e-a502-a015-e6a868949b8d",
+                  "code": 3012,
+                  "message": "This counterparty already exists",
+                  "params": {
+                    "counterparty_id": "878029d4-5972-4424-ae8c-80fe5f59407b"
+                  }
+                }
+              },
+              "counterparty_cannot_be_added": {
+                "summary": "Counterparty cannot be added",
+                "value": {
+                  "error_id": "6b0f17bf-f098-a951-a10b-93823b4206c5",
+                  "code": 2101,
+                  "message": "Recipient can't be added"
+                }
+              }
             }
           }
         }
@@ -29675,6 +29727,7 @@
       "cardErrorBadId": {
         "summary": "Invalid ID - the path parameter must be UUID",
         "value": {
+          "error_id": "0cf4b3aa-1c1d-4f72-9b7c-5c58f5a3a1e2",
           "message": "Invalid path parameter 'id': expected UUID",
           "code": 2101
         }
@@ -29682,6 +29735,7 @@
       "cardErrorBadCountryCode": {
         "summary": "Invalid country code (when countries=[\"GB\", \"USA\"])",
         "value": {
+          "error_id": "7e2c9f8b-3a41-4e8d-b6d5-92f1a4c7e0b3",
           "code": 3000,
           "message": "Invalid value for 'countries[1]': expected a 2-letter ISO country code (e.g. 'US')."
         }
@@ -30380,6 +30434,9 @@
           },
           {
             "id": "b8b56da4-1fde-4320-a8d7-cb7560252f7e",
+            "accounts": [
+              "f52c6c84-26b9-4e95-bbcf-99ed6523fb51"
+            ],
             "created_at": "2025-09-15T11:04:11.047305Z",
             "updated_at": "2025-09-15T11:04:11.047305Z",
             "virtual": false,
@@ -30924,6 +30981,9 @@
         "summary": "Physical card details",
         "value": {
           "id": "b8b56da4-1fde-4320-a8d7-cb7560252f7e",
+          "accounts": [
+            "f52c6c84-26b9-4e95-bbcf-99ed6523fb51"
+          ],
           "created_at": "2025-09-15T11:04:11.047305Z",
           "updated_at": "2025-09-15T11:04:11.047305Z",
           "virtual": false,
@@ -31262,79 +31322,306 @@
           "message": "The request should be authorized."
         }
       },
-      "payoutLinkActive": {
-        "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
-        "state": "active",
-        "created_at": "2023-07-11T13:55:54.834963Z",
-        "updated_at": "2023-07-11T13:55:55.082655Z",
-        "counterparty_name": "John Smith",
-        "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
-        "expiry_date": "2023-07-18T13:55:55.082280Z",
-        "payout_methods": [
-          "revolut",
-          "bank_account",
-          "card"
-        ],
-        "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-        "amount": 105.6,
-        "currency": "GBP",
-        "url": "https://business.revolut.com/p/uSJVAd5SnP1",
-        "reference": "Rent",
-        "transfer_reason_code": "property_rental"
-      },
-      "payoutLinkProcessed": {
-        "id": "8e32b08a-e012-4530-bd15-c4e9ebde953d",
-        "state": "processed",
-        "created_at": "2024-01-11T14:02:53.472318Z",
-        "updated_at": "2024-01-11T14:05:02.962886Z",
-        "counterparty_name": "Jane Doe",
-        "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM",
-        "expiry_date": "2023-07-18T14:02:53.717626Z",
-        "payout_methods": [
-          "revolut"
-        ],
-        "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-        "amount": 5.6,
-        "currency": "GBP",
-        "counterparty_id": "2ef4618a-f258-4ac5-a846-ca6e089214f6",
-        "transaction_id": "64ad618e-655a-a925-8425-2284c03f6c08",
-        "reference": "Bus ticket",
-        "transfer_reason_code": "travel"
-      },
-      "payoutLinkCancelled": {
-        "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
-        "state": "cancelled",
-        "created_at": "2023-07-11T13:55:54.834963Z",
-        "updated_at": "2023-07-11T15:01:20.236508Z",
-        "counterparty_name": "John Doe",
-        "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
-        "expiry_date": "2023-07-18T13:55:55.082280Z",
-        "payout_methods": [
-          "revolut",
-          "bank_account"
-        ],
-        "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
-        "amount": 105.6,
-        "currency": "GBP",
-        "reference": "Rent",
-        "transfer_reason_code": "property_rental"
-      },
-      "webhookV2BasicSelectedEvents": {
-        "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
-        "url": "https://www.example.com",
-        "events": [
-          "TransactionCreated",
-          "PayoutLinkCreated"
+      "exchangeReasons": {
+        "summary": "Exchange reasons list",
+        "value": [
+          {
+            "code": "business_expense_and_claims",
+            "name": "Business expense and claims"
+          },
+          {
+            "code": "fees_and_charges",
+            "name": "Fees and charges"
+          },
+          {
+            "code": "fund_transfer_and_intracompany_payment",
+            "name": "Fund transfer and intracompany payment"
+          },
+          {
+            "code": "gifts_and_donations",
+            "name": "Gifts and donations"
+          },
+          {
+            "code": "government_services_and_tax",
+            "name": "Government services and tax"
+          },
+          {
+            "code": "insurance",
+            "name": "Insurance"
+          },
+          {
+            "code": "inventory",
+            "name": "Inventory"
+          },
+          {
+            "code": "investment_dividend_and_interest",
+            "name": "Investment, dividend and interest"
+          },
+          {
+            "code": "loan_and_loan_repayment",
+            "name": "Loan and loan repayment"
+          },
+          {
+            "code": "marketing",
+            "name": "Marketing"
+          },
+          {
+            "code": "payment_for_goods_and_services",
+            "name": "Payment for goods and services"
+          },
+          {
+            "code": "payroll",
+            "name": "Payroll"
+          },
+          {
+            "code": "refund",
+            "name": "Refund"
+          },
+          {
+            "code": "rental_and_property",
+            "name": "Rental and property"
+          },
+          {
+            "code": "sales",
+            "name": "Sales"
+          },
+          {
+            "code": "service_provider_and_software",
+            "name": "Service provider and software"
+          },
+          {
+            "code": "travel_and_transportation",
+            "name": "Travel and transportation"
+          },
+          {
+            "code": "utilities",
+            "name": "Utilities"
+          }
         ]
       },
-      "webhookV2BasicAllEvents": {
-        "id": "9f9919a2-932d-498f-a088-3a01b9080c4a",
-        "url": "https://www.revolut.com",
-        "events": [
-          "TransactionCreated",
-          "TransactionStateChanged",
-          "PayoutLinkCreated",
-          "PayoutLinkStateChanged"
+      "payoutLinks": {
+        "summary": "A list of payout links",
+        "value": [
+          {
+            "id": "d3b02315-044c-471f-ad41-59d9a4e3c538",
+            "state": "active",
+            "created_at": "2023-07-11T13:53:45.986248Z",
+            "updated_at": "2023-07-11T13:53:46.475470Z",
+            "counterparty_name": "John Brown",
+            "save_counterparty": false,
+            "request_id": "rev-001",
+            "expiry_date": "2023-07-16T13:53:46.474777Z",
+            "payout_methods": [
+              "revolut"
+            ],
+            "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+            "amount": 15.6,
+            "currency": "GBP",
+            "url": "https://business.revolut.com/p/DPYtd2BUUwP",
+            "reference": "meal delivery"
+          },
+          {
+            "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
+            "state": "active",
+            "created_at": "2023-07-11T13:55:54.834963Z",
+            "updated_at": "2023-07-11T13:55:55.082655Z",
+            "counterparty_name": "John Smith",
+            "save_counterparty": true,
+            "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
+            "expiry_date": "2023-07-16T13:55:55.082280Z",
+            "payout_methods": [
+              "revolut",
+              "bank_account",
+              "card"
+            ],
+            "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+            "amount": 105.6,
+            "currency": "GBP",
+            "url": "https://business.revolut.com/p/uSJVAd5SnP1",
+            "reference": "Rent",
+            "transfer_reason_code": "property_rental"
+          },
+          {
+            "id": "b7e3f2a1-4c5d-4e6f-8a9b-0c1d2e3f4a5b",
+            "state": "cancelled",
+            "created_at": "2023-07-11T13:55:54.834963Z",
+            "updated_at": "2023-07-11T15:01:20.236508Z",
+            "counterparty_name": "John Doe",
+            "save_counterparty": false,
+            "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd2",
+            "expiry_date": "2023-07-16T13:55:55.082280Z",
+            "payout_methods": [
+              "revolut",
+              "bank_account"
+            ],
+            "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+            "amount": 105.6,
+            "currency": "GBP",
+            "reference": "Rent"
+          },
+          {
+            "id": "8e32b08a-e012-4530-bd15-c4e9ebde953d",
+            "state": "processed",
+            "created_at": "2024-01-11T14:02:53.472318Z",
+            "updated_at": "2024-01-11T14:05:02.962886Z",
+            "counterparty_name": "Jane Doe",
+            "save_counterparty": true,
+            "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM",
+            "expiry_date": "2024-01-16T14:02:53.717626Z",
+            "payout_methods": [
+              "revolut"
+            ],
+            "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+            "amount": 5.6,
+            "currency": "GBP",
+            "counterparty_id": "2ef4618a-f258-4ac5-a846-ca6e089214f6",
+            "transaction_id": "64ad618e-655a-a925-8425-2284c03f6c08",
+            "reference": "Bus ticket",
+            "transfer_reason_code": "travel"
+          }
+        ]
+      },
+      "payoutLinkActive": {
+        "summary": "Active payout link",
+        "value": {
+          "id": "12dcd8c2-6408-458f-98a9-3f4abc180898",
+          "state": "active",
+          "created_at": "2023-07-11T13:55:54.834963Z",
+          "updated_at": "2023-07-11T13:55:55.082655Z",
+          "counterparty_name": "John Smith",
+          "save_counterparty": true,
+          "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
+          "expiry_date": "2023-07-16T13:55:55.082280Z",
+          "payout_methods": [
+            "revolut",
+            "bank_account",
+            "card"
+          ],
+          "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+          "amount": 105.6,
+          "currency": "GBP",
+          "url": "https://business.revolut.com/p/uSJVAd5SnP1",
+          "reference": "Rent",
+          "transfer_reason_code": "property_rental"
+        }
+      },
+      "payoutLinkCancelled": {
+        "summary": "Cancelled payout link",
+        "value": {
+          "id": "b7e3f2a1-4c5d-4e6f-8a9b-0c1d2e3f4a5b",
+          "state": "cancelled",
+          "created_at": "2023-07-11T13:55:54.834963Z",
+          "updated_at": "2023-07-11T15:01:20.236508Z",
+          "counterparty_name": "John Doe",
+          "save_counterparty": false,
+          "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd2",
+          "expiry_date": "2023-07-16T13:55:55.082280Z",
+          "payout_methods": [
+            "revolut",
+            "bank_account"
+          ],
+          "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+          "amount": 105.6,
+          "currency": "GBP",
+          "reference": "Rent",
+          "transfer_reason_code": "property_rental"
+        }
+      },
+      "payoutLinkCreate": {
+        "summary": "Payout link to create",
+        "value": {
+          "counterparty_name": "John Smith",
+          "save_counterparty": true,
+          "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1",
+          "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+          "amount": 105.6,
+          "currency": "GBP",
+          "reference": "Rent",
+          "payout_methods": [
+            "revolut",
+            "bank_account",
+            "card"
+          ],
+          "expiry_period": "P5D",
+          "transfer_reason_code": "property_rental"
+        }
+      },
+      "payoutLinkProcessed": {
+        "summary": "Processed payout link",
+        "value": {
+          "id": "8e32b08a-e012-4530-bd15-c4e9ebde953d",
+          "state": "processed",
+          "created_at": "2024-01-11T14:02:53.472318Z",
+          "updated_at": "2024-01-11T14:05:02.962886Z",
+          "counterparty_name": "Jane Doe",
+          "save_counterparty": true,
+          "request_id": "5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM",
+          "expiry_date": "2024-01-16T14:02:53.717626Z",
+          "payout_methods": [
+            "revolut"
+          ],
+          "account_id": "85f515e4-588f-4496-a6a5-a7615a193e6b",
+          "amount": 5.6,
+          "currency": "GBP",
+          "counterparty_id": "2ef4618a-f258-4ac5-a846-ca6e089214f6",
+          "transaction_id": "64ad618e-655a-a925-8425-2284c03f6c08",
+          "reference": "Bus ticket",
+          "transfer_reason_code": "travel"
+        }
+      },
+      "webhookV2BasicSelectedEventsRequest": {
+        "summary": "Subscription to selected webhook events",
+        "value": {
+          "url": "https://www.example.com",
+          "events": [
+            "TransactionCreated",
+            "PayoutLinkCreated"
+          ]
+        }
+      },
+      "webhookV2BasicSelectedEvents": {
+        "summary": "Subscription to selected webhook events",
+        "value": {
+          "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
+          "url": "https://www.example.com",
+          "events": [
+            "TransactionCreated",
+            "PayoutLinkCreated"
+          ]
+        }
+      },
+      "webhookV2SelectedEvents": {
+        "summary": "Subscription to selected webhook events",
+        "value": {
+          "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
+          "url": "https://www.example.com",
+          "events": [
+            "TransactionCreated",
+            "PayoutLinkCreated"
+          ],
+          "signing_secret": "wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK"
+        }
+      },
+      "webhookV2EventsList": {
+        "value": [
+          {
+            "id": "c6db947e-e9ce-41c2-b445-02e6eb741d21",
+            "url": "https://www.example.com",
+            "events": [
+              "TransactionCreated",
+              "PayoutLinkCreated"
+            ]
+          },
+          {
+            "id": "9f9919a2-932d-498f-a088-3a01b9080c4a",
+            "url": "https://www.revolut.com",
+            "events": [
+              "TransactionCreated",
+              "TransactionStateChanged",
+              "PayoutLinkCreated",
+              "PayoutLinkStateChanged"
+            ]
+          }
         ]
       }
     }

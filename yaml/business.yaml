@@ -1,4 +1,4 @@
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   version: '1.0'
   title: Business API
@@ -175,7 +175,7 @@ paths:
                     message: Category with code MUAC already exists
         '422':
           description: |-
-            Unprocessable entity - accounting category cannot be created due to business rules 
+            Unprocessable content - accounting category cannot be created due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.
 
@@ -351,7 +351,7 @@ paths:
                         name: Meals & Entertainment
                         code: '500'
                         created_at: '2026-03-11T17:03:25.570919Z'
-                        updated_at: 2026-03-11T17:03:25.570919Zs
+                        updated_at: '2026-03-11T17:03:25.570919Z'
         '400':
           description: |-
             Bad Request
@@ -454,7 +454,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 64a2d310-e2a0-43c2-872f-969098141ebb
+            examples:
+              - 64a2d310-e2a0-43c2-872f-969098141ebb
       responses:
         '200':
           description: Accounting category details
@@ -566,7 +567,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 64a2d310-e2a0-43c2-872f-969098141ebb
+            examples:
+              - 64a2d310-e2a0-43c2-872f-969098141ebb
       requestBody:
         required: true
         content:
@@ -702,7 +704,7 @@ paths:
                     message: Category with code MUAC already exists
         '422':
           description: |-
-            Unprocessable entity - accounting category cannot be updated due to business rules 
+            Unprocessable content - accounting category cannot be updated due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting categories are managed by that integration.
             May also be returned if you try to modify a category that has already been deleted, or when you try to clear `name` and/or `code` values using `null`. 
@@ -800,7 +802,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 64a2d310-e2a0-43c2-872f-969098141ebb
+            examples:
+              - 64a2d310-e2a0-43c2-872f-969098141ebb
       responses:
         '204':
           description: Accounting category deleted
@@ -849,7 +852,7 @@ paths:
                 message: Accounting category with id d6c034a8-b302-4741-b66f-cc0f0a19642e not found
         '422':
           description: |-
-            Unprocessable entity - accounting category cannot be deleted due to business rules 
+            Unprocessable content - accounting category cannot be deleted due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and accounting category are managed by that integration.
 
@@ -1392,7 +1395,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Accounts'
               example:
-                - id: b7ec67d3-5af1-42c8-bece-3d28nlmo894d
+                - id: b7ec67d3-5af1-42c8-aace-3d2811ab894d
                   name: International account
                   balance: 3171.89
                   currency: GBP
@@ -1401,7 +1404,7 @@ paths:
                   created_at: '2022-08-05T14:29:22.215785Z'
                   updated_at: '2022-08-05T14:29:22.215785Z'
                   account_type: current
-                - id: bssc67d3-5afd-42c2-bece-3d28nlmo894d
+                - id: b9cc67d3-5afd-42c2-aace-3d2811ab894d
                   name: International account 2
                   balance: 411561.89
                   currency: EUR
@@ -1464,7 +1467,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Account'
               example:
-                id: b7ec67d3-5af1-42c8-bece-3d28nlmo894d
+                id: b7ec67d3-5af1-42c8-aace-3d2811ab894d
                 name: International account
                 balance: 3171.89
                 currency: GBP
@@ -1914,7 +1917,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -2261,7 +2264,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -2618,7 +2621,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -2799,7 +2802,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -3405,7 +3408,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -3645,7 +3648,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -3797,7 +3800,7 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenAnalytics'
         '422':
-          $ref: '#/components/responses/UnprocessableEntityAnalyticsNotEnabled'
+          $ref: '#/components/responses/UnprocessableContentAnalyticsNotEnabled'
         '429':
           $ref: '#/components/responses/TooManyRequestsV2'
         default:
@@ -3869,7 +3872,8 @@ paths:
                     - **Default duration:** 90 days (`P90D`)
                   pattern: ^P\d+D$
                   default: P90D
-                  example: P3D
+                  examples:
+                    - P3D
                 holder_id:
                   type: string
                   format: uuid
@@ -3919,8 +3923,7 @@ paths:
 
                     The dates provided must be in the future.
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/SpendingPeriodSchema'
+                  $ref: '#/components/schemas/SpendingPeriodSchema'
                 categories:
                   type: array
                   description: |-
@@ -3941,15 +3944,15 @@ paths:
                     MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
                     :::
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/MccControlsSchema'
+                  $ref: '#/components/schemas/MccControlsSchema'
                 countries:
                   description: Restricts card use to specified countries, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
                   type: array
                   items:
                     type: string
                     pattern: ^[A-Z]{2}$
-                    example: GB
+                    examples:
+                      - GB
                 accounts:
                   type: array
                   description: |-
@@ -4067,7 +4070,7 @@ paths:
                 message: Team member not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             For example, you try to set more than one periodic limit at a time, create an invitation for a deleted team member, or an unexpected error occurred when the initial request with the same `request_id` was sent.
           headers:
@@ -4194,9 +4197,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/CardInvitationsResponse'
+                $ref: '#/components/schemas/CardInvitationsResponse'
               examples:
                 list_of_card_invitations:
                   $ref: '#/components/examples/cardInvitationsList'
@@ -4420,7 +4421,6 @@ paths:
                     :::
                   minLength: 1
                   maxLength: 30
-                  default: Default label according to card's type
                 spending_limits:
                   description: |-
                     All spending limits to be set for the card.
@@ -4458,8 +4458,7 @@ paths:
                     If you wish to erase a spending period end date, you can do this in a similar way, applying the steps to `spending_period.end_date` and `spending_period.end_date_action`.
                     :::
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/SpendingPeriodSchema'
+                  $ref: '#/components/schemas/SpendingPeriodSchema'
                 categories:
                   type: array
                   description: |-
@@ -4475,23 +4474,15 @@ paths:
                   type: object
                   $ref: '#/components/schemas/MerchantControlsSchema'
                 mcc_controls:
-                  nullable: true
-                  type: object
-                  description: |-
-                    The MCC controls for card spending.
-                    Set to `null` to remove MCC controls.
-                    :::tip
-                    MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
-                    :::
-                  allOf:
-                    - $ref: '#/components/schemas/MccControlsSchema'
+                  $ref: '#/components/schemas/NullableMccControlsSchema'
                 countries:
                   description: The list of countries where the card can be used, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
                   type: array
                   items:
                     type: string
                     pattern: ^[A-Z]{2}$
-                    example: GB
+                    examples:
+                      - GB
                 accounts:
                   type: array
                   description: |-
@@ -4678,7 +4669,7 @@ paths:
                 message: Card invitation '3c059a42-24e1-4fd6-bfbe-f3c09234315f not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             Returned, for example, when you try to update a card invitation that's not in state `created`.
             Such an invitation is no longer active and therefore cannot be modified.
@@ -4802,7 +4793,7 @@ paths:
                 message: Card invitation '10a2069f-fc11-4d5f-82b4-29c4ecc3a62e' not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             Returned, for example, when you try to cancel a card invitation that's not in state `created`.
             Such an invitation is no longer active and therefore cannot be cancelled.
@@ -4871,20 +4862,33 @@ paths:
             Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
             The time component is optional — if you omit it, it defaults to `T00:00:00.000000Z`.
           schema:
-            type: string
-            format: date-time
-          example: '2025-10-15T14:30:00Z'
+            anyOf:
+              - type: string
+                format: date-time
+                examples:
+                  - '2025-10-15T14:30:00Z'
+              - type: string
+                format: date
+                examples:
+                  - '2025-10-15'
         - in: query
           name: created_before
           schema:
-            type: string
-            format: date-time
-          example: '2026-01-01T00:00:00Z'
+            anyOf:
+              - type: string
+                format: date-time
+                examples:
+                  - '2026-01-01T00:00:00Z'
+              - type: string
+                format: date
+                examples:
+                  - '2026-01-01'
           description: |-
             Retrieves cards with `created_at` < `created_before`.
             The default value is the current date and time at which you are calling the endpoint.
 
             Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+            The time component is optional — if you omit it, it defaults to `T00:00:00.000000Z`.
         - name: limit
           in: query
           required: false
@@ -5040,7 +5044,8 @@ paths:
                     code:
                       type: string
                       description: The code of the card product.
-                      example: MBJ
+                      examples:
+                        - MBJ
                 virtual:
                   type: boolean
                   enum:
@@ -5099,8 +5104,7 @@ paths:
 
                     The dates provided must be in the future.
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/SpendingPeriodSchema'
+                  $ref: '#/components/schemas/SpendingPeriodSchema'
                 categories:
                   type: array
                   description: |-
@@ -5122,15 +5126,15 @@ paths:
                     MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
                     :::
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/MccControlsSchema'
+                  $ref: '#/components/schemas/MccControlsSchema'
                 countries:
                   description: Restricts card use to specified countries, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
                   type: array
                   items:
                     type: string
                     pattern: ^[A-Z]{2}$
-                    example: GB
+                    examples:
+                      - GB
                 accounts:
                   type: array
                   description: |-
@@ -5271,7 +5275,7 @@ paths:
                 message: Team member not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             For example, the team member exceeds the limit for virtual cards per account, or an unexpected error occurred when the initial request with the same `request_id` was sent.
           headers:
@@ -5499,8 +5503,7 @@ paths:
                     If you wish to erase a spending period end date, you can do this in a similar way, applying the steps to `spending_period.end_date` and `spending_period.end_date_action`.
                     :::
                   type: object
-                  allOf:
-                    - $ref: '#/components/schemas/SpendingPeriodSchema'
+                  $ref: '#/components/schemas/SpendingPeriodSchema'
                 categories:
                   type: array
                   description: |-
@@ -5516,23 +5519,15 @@ paths:
                   type: object
                   $ref: '#/components/schemas/MerchantControlsSchema'
                 mcc_controls:
-                  nullable: true
-                  type: object
-                  description: |-
-                    The MCC controls for card spending.
-                    Set to `null` to remove MCC controls.
-                    :::tip
-                    MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
-                    :::
-                  allOf:
-                    - $ref: '#/components/schemas/MccControlsSchema'
+                  $ref: '#/components/schemas/NullableMccControlsSchema'
                 countries:
                   description: The list of countries where the card can be used, provided as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
                   type: array
                   items:
                     type: string
                     pattern: ^[A-Z]{2}$
-                    example: GB
+                    examples:
+                      - GB
                 accounts:
                   type: array
                   description: |-
@@ -5685,7 +5680,7 @@ paths:
                 message: Card not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             For example, you try to provide a spending period end date that's in the past.
           headers:
@@ -5914,7 +5909,7 @@ paths:
                 message: Card not found
         '422':
           description: |-
-            Unprocessable Content
+            Unprocessable content
 
             Returned, for example, when you try to update contacts for a card other than a [company card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards).
           headers:
@@ -6092,7 +6087,7 @@ paths:
                 message: Card not found
         '422':
           description: |-
-            Unprocessable Content
+            Unprocessable content
 
             Returned, for example, when you try to amend references more than 10 times, or when you try to add them to a card that does not support references, like a card with a `holder_id` present.
           headers:
@@ -6741,7 +6736,7 @@ paths:
                       accounts:
                         - iban: GB66REVO00996995908786
                           bic: REVOGB21
-                          id: b209281b-aakk-9911-8d83-ac72469cef8f
+                          id: b209281b-aa11-9911-8d83-ac72469cef8f
                           name: Jane Doe Co.
                           bank_country: GB
                           currency: EUR
@@ -6807,7 +6802,7 @@ paths:
                       accounts:
                         - iban: FR1420041010050500013M02606
                           bic: PSSTFRPPLIL
-                          id: b209281b-aakk-9911-8d83-ac72469cef8f
+                          id: b209281b-aa11-9911-8d83-ac72469cef8f
                           name: Bleu Blanc Conseil SARL
                           bank_country: FR
                           currency: EUR
@@ -6841,7 +6836,7 @@ paths:
                       profile_type: business
                       state: created
                       created_at: '2023-08-10T12:43:20.273500Z'
-                      updated_at: '2026-01-32T10:54:03.350240Z'
+                      updated_at: '2026-01-30T10:54:03.350240Z'
                       accounts:
                         - iban: CH5604835012345678009
                           bic: UBSWCHZH80A
@@ -6863,13 +6858,13 @@ paths:
                       cards:
                         - id: 0130f363-eeaf-4aa8-b77f-a6a629c603f5
                           name: Jane Doe
-                          last_digits: 1234
+                          last_digits: '1234'
                           scheme: visa
                           country: GB
                           currency: GBP
                         - id: fa05f2e5-d253-4661-85cc-bcff98b136ac
                           name: Jane Doe
-                          last_digits: 5678
+                          last_digits: '5678'
                           scheme: mastercard
                           country: GB
                           currency: GBP
@@ -6911,7 +6906,7 @@ paths:
                     code: 2101
                     message: Parameter created_before must be a valid timestamp
         '401':
-          description: Anauthorized
+          description: Unauthorized
           headers:
             Request-Id:
               $ref: '#/components/headers/Request-Id'
@@ -6921,6 +6916,7 @@ paths:
                 $ref: '#/components/schemas/Error'
               example:
                 error_id: 6b0f16e8-d514-a738-ac2c-983e715629ee
+                code: 1002
                 message: The request should be authorized.
         default:
           $ref: '#/components/responses/UnexpectedError'
@@ -7237,7 +7233,7 @@ paths:
                     accounts:
                       - iban: FR1420041010050500013M02606
                         bic: PSSTFRPPLIL
-                        id: b209281b-aakk-9911-8d83-ac72469cef8f
+                        id: b209281b-aa11-9911-8d83-ac72469cef8f
                         name: Bleu Blanc Conseil SARL
                         bank_country: FR
                         currency: EUR
@@ -7309,32 +7305,7 @@ paths:
                 code: 3006
                 message: Resource not found
         '422':
-          description: |-
-            Unprocessable Content
-
-            Returned, for example, when the Revolut counterparty that you're trying to add using Revtag already exists, or when the counterparty cannot be added.
-          headers:
-            Request-Id:
-              $ref: '#/components/headers/Request-Id'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CounterpartyError'
-              examples:
-                counterparty_exists:
-                  summary: Counterparty already exists
-                  value:
-                    error_id: 6b0f1766-266e-a502-a015-e6a868949b8d
-                    code: 3012
-                    message: This counterparty already exists
-                    params:
-                      counterparty_id: 878029d4-5972-4424-ae8c-80fe5f59407b
-                counterparty_cannot_be_added:
-                  summary: Counterparty cannot be added
-                  value:
-                    error_id: 6b0f17bf-f098-a951-a10b-93823b4206c5
-                    code: 2101
-                    message: Recipient can't be added
+          $ref: '#/components/responses/UnprocessableContentCounterparty'
         default:
           $ref: '#/components/responses/UnexpectedError'
   /counterparties/countries:
@@ -7576,7 +7547,7 @@ paths:
                     message: Resource not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             For example:
             - currency not supported for the given country
@@ -7701,7 +7672,7 @@ paths:
                     accounts:
                       - iban: FR1420041010050500013M02606
                         bic: PSSTFRPPLIL
-                        id: b209281b-aakk-9911-8d83-ac72469cef8f
+                        id: b209281b-aa11-9911-8d83-ac72469cef8f
                         name: Bleu Blanc Conseil SARL
                         bank_country: FR
                         currency: EUR
@@ -7741,7 +7712,7 @@ paths:
                     profile_type: business
                     state: created
                     created_at: '2023-08-10T12:43:20.273500Z'
-                    updated_at: '2026-01-32T10:54:03.350240Z'
+                    updated_at: '2026-01-30T10:54:03.350240Z'
                     accounts:
                       - iban: CH5604835012345678009
                         bic: UBSWCHZH80A
@@ -7766,13 +7737,13 @@ paths:
                     cards:
                       - id: 0130f363-eeaf-4aa8-b77f-a6a629c603f5
                         name: Jane Doe
-                        last_digits: 1234
+                        last_digits: '1234'
                         scheme: visa
                         country: GB
                         currency: GBP
                       - id: fa05f2e5-d253-4661-85cc-bcff98b136ac
                         name: Jane Doe
-                        last_digits: 5678
+                        last_digits: '5678'
                         scheme: mastercard
                         country: GB
                         currency: GBP
@@ -7948,7 +7919,7 @@ paths:
           schema:
             type: number
             format: double
-            default: '1.00'
+            default: 1
         - name: to
           in: query
           required: true
@@ -8085,7 +8056,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExchangeResponse'
               example:
-                id: 630f9c2e-2e74-a06d-ab61-deb7ggkkd6cb
+                id: 630f9c2e-2e74-a06d-ab61-deb7a991d6cb
                 state: completed
                 created_at: '2022-08-31T17:36:46.656876Z'
                 completed_at: '2022-08-31T17:36:46.657239Z'
@@ -8149,43 +8120,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExchangeReasons'
-              example:
-                - code: business_expense_and_claims
-                  name: Business expense and claims
-                - code: fees_and_charges
-                  name: Fees and charges
-                - code: fund_transfer_and_intracompany_payment
-                  name: Fund transfer and intracompany payment
-                - code: gifts_and_donations
-                  name: Gifts and donations
-                - code: government_services_and_tax
-                  name: Government services and tax
-                - code: insurance
-                  name: Insurance
-                - code: inventory
-                  name: Inventory
-                - code: investment_dividend_and_interest
-                  name: Investment, dividend and interest
-                - code: loan_and_loan_repayment
-                  name: Loan and loan repayment
-                - code: marketing
-                  name: Marketing
-                - code: payment_for_goods_and_services
-                  name: Payment for goods and services
-                - code: payroll
-                  name: Payroll
-                - code: refund
-                  name: Refund
-                - code: rental_and_property
-                  name: Rental and property
-                - code: sales
-                  name: Sales
-                - code: service_provider_and_software
-                  name: Service provider and software
-                - code: travel_and_transportation
-                  name: Travel and transportation
-                - code: utilities
-                  name: Utilities
+              examples:
+                exchangeReasons:
+                  $ref: '#/components/examples/exchangeReasons'
         default:
           $ref: '#/components/responses/UnexpectedError'
   /expenses:
@@ -8379,7 +8316,7 @@ paths:
                       labels: {}
                       tax_rate:
                         id: 812f50e7-37b3-480b-a7c4-2ad08442f7cf
-                        name: 20% (VAT on Expenses)
+                        name: 20% VAT on Expenses
                         percentage: 20
                   labels: {}
                   receipt_ids:
@@ -8391,7 +8328,7 @@ paths:
                   state: missing_info
                   transaction_type: mileage_reimbursement
                   payer: John Smith
-                  expense_date: '2025-10-6T08:34:18.123Z'
+                  expense_date: '2025-10-06T08:34:18.123Z'
                   splits:
                     - amount:
                         amount: 25.99
@@ -8713,7 +8650,7 @@ paths:
                         labels: {}
                         tax_rate:
                           id: 812f50e7-37b3-480b-a7c4-2ad08442f7cf
-                          name: 20% (VAT on Expenses)
+                          name: 20% VAT on Expenses
                           percentage: 20
                     labels: {}
                     receipt_ids:
@@ -8734,6 +8671,14 @@ paths:
                       - amount:
                           amount: 100
                           currency: EUR
+                        category:
+                          id: 6ecb1a44-4f76-4a02-9ac5-91c1f04dd2a9
+                          name: Travel
+                          code: '421'
+                        tax_rate:
+                          id: e7b7f06f-9f22-4df1-bf51-9e6f7b9ae4c2
+                          name: 20% VAT
+                          percentage: 20
                         labels: {}
                     labels: {}
                     receipt_ids: []
@@ -9086,7 +9031,7 @@ paths:
                 message: Label group with name 'My Unique Label Group' already exists
         '422':
           description: |-
-            Unprocessable entity - label group cannot be created due to business rules 
+            Unprocessable content - label group cannot be created due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.
 
@@ -9189,7 +9134,7 @@ paths:
                         name: Department
                         created_at: '2026-03-19T07:15:00.000000Z'
                         updated_at: '2026-03-19T08:45:22.111444Z'
-                      - id: f09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+                      - id: f09ad1ad-a1c0-4c09-b8f8-24b439e72690
                         name: Employee
                         created_at: '2026-03-11T10:33:51.121090Z'
                         updated_at: '2026-03-11T10:33:51.121090Z'
@@ -9213,7 +9158,7 @@ paths:
                         name: Department
                         created_at: '2026-03-19T07:15:00.000000Z'
                         updated_at: '2026-03-19T08:45:22.111444Z'
-                      - id: f09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+                      - id: f09ad1ad-a1c0-4c09-b8f8-24b439e72690
                         name: Employee
                         created_at: '2026-03-11T10:33:51.121090Z'
                         updated_at: '2026-03-11T10:33:51.121090Z'
@@ -9325,7 +9270,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       responses:
         '200':
           description: Label group details
@@ -9427,7 +9373,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       requestBody:
         required: true
         content:
@@ -9525,7 +9472,7 @@ paths:
                 message: Label group with name 'My Unique Label Group' already exists
         '422':
           description: |-
-            Unprocessable entity - label group cannot be updated due to business rules 
+            Unprocessable content - label group cannot be updated due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.
 
@@ -9604,7 +9551,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       responses:
         '204':
           description: Label group deleted
@@ -9653,7 +9601,7 @@ paths:
                 message: Label group with id be6c9d90-df25-458a-b559-be61896c94b8 not found
         '422':
           description: |-
-            Unprocessable entity - label group cannot be deleted due to business rules 
+            Unprocessable content - label group cannot be deleted due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and label groups are managed by that integration.
 
@@ -9726,7 +9674,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       requestBody:
         required: true
         content:
@@ -9809,7 +9758,7 @@ paths:
                 message: Label with name 'My Unique Label' already exists
         '422':
           description: |-
-            Unprocessable entity - label cannot be created due to business rules 
+            Unprocessable content - label cannot be created due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.
 
@@ -9882,7 +9831,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
         - name: limit
           in: query
           required: false
@@ -10053,7 +10003,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
         - name: label_id
           in: path
           description: The ID of the label to update.
@@ -10061,7 +10012,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 33279b4f-97ac-4a6f-8932-c6a3b0974060
+            examples:
+              - 33279b4f-97ac-4a6f-8932-c6a3b0974060
       requestBody:
         required: true
         content:
@@ -10159,7 +10111,7 @@ paths:
                 message: Label with name 'My Unique Label' already exists
         '422':
           description: |-
-            Unprocessable entity - label cannot be updated due to business rules 
+            Unprocessable content - label cannot be updated due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.
 
@@ -10238,7 +10190,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
         - name: label_id
           in: path
           description: The ID of the label to delete.
@@ -10246,7 +10199,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 33279b4f-97ac-4a6f-8932-c6a3b0974060
+            examples:
+              - 33279b4f-97ac-4a6f-8932-c6a3b0974060
       responses:
         '204':
           description: Label deleted
@@ -10295,7 +10249,7 @@ paths:
                 message: Label with id be6c9d90-df25-458a-b559-be61896c94b8 not found
         '422':
           description: |-
-            Unprocessable entity - label cannot be deleted due to business rules 
+            Unprocessable content - label cannot be deleted due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and labels are managed by that integration.
 
@@ -10792,7 +10746,7 @@ paths:
                     message: The specified payment draft was not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             Returned when the payment draft cannot be modified.
           headers:
@@ -10922,7 +10876,7 @@ paths:
                     message: The specified payment draft was not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             Returned when the payment draft cannot be modified.
           headers:
@@ -11056,7 +11010,7 @@ paths:
                     message: The specified payment draft or payment was not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             Returned when the payment draft cannot be modified.
           headers:
@@ -11150,7 +11104,7 @@ paths:
                     message: The specified payment draft or payment was not found
         '422':
           description: |-
-            Unprocessable Entity
+            Unprocessable content
 
             Returned when the payment draft cannot be modified.
           headers:
@@ -11216,6 +11170,9 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreatePayoutLinkRequest'
+            examples:
+              payoutLinkActive:
+                $ref: '#/components/examples/payoutLinkCreate'
       responses:
         '201':
           description: Created payout link details
@@ -11226,24 +11183,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PayoutLinkInitialProps'
-              example:
-                id: 12dcd8c2-6408-458f-98a9-3f4abc180898
-                state: active
-                created_at: '2023-07-11T13:55:54.834963Z'
-                updated_at: '2023-07-11T13:55:55.082655Z'
-                counterparty_name: John Smith
-                request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
-                expiry_date: '2023-07-18T13:55:55.082280Z'
-                payout_methods:
-                  - revolut
-                  - bank_account
-                  - card
-                account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-                amount: 105.6
-                currency: GBP
-                url: https://business.revolut.com/p/uSJVAd5SnP1
-                reference: Rent
-                transfer_reason_code: property_rental
+              examples:
+                payoutLinkActive:
+                  $ref: '#/components/examples/payoutLinkActive'
         '400':
           description: Bad Request
           headers:
@@ -11368,55 +11310,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PayoutLinks'
-              example:
-                - id: 8e32b08a-e012-4530-bd15-c4e9ebde953d
-                  state: processed
-                  created_at: '2024-01-11T14:02:53.472318Z'
-                  updated_at: '2024-01-11T14:05:02.962886Z'
-                  counterparty_name: Jane Doe
-                  request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM
-                  expiry_date: '2023-07-18T14:02:53.717626Z'
-                  payout_methods:
-                    - revolut
-                    - bank_account
-                    - card
-                  account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-                  amount: 5.6
-                  currency: GBP
-                  counterparty_id: 2ef4618a-f258-4ac5-a846-ca6e089214f6
-                  transaction_id: 64ad618e-655a-a925-8425-2284c03f6c08
-                  reference: Bus ticket
-                  transfer_reason_code: travel
-                - id: 12dcd8c2-6408-458f-98a9-3f4abc180898
-                  state: active
-                  created_at: '2023-07-11T13:55:54.834963Z'
-                  updated_at: '2023-07-11T14:02:12.868346Z'
-                  counterparty_name: John Doe
-                  request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
-                  expiry_date: '2023-07-18T13:55:55.082280Z'
-                  payout_methods:
-                    - revolut
-                    - bank_account
-                  account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-                  amount: 105.6
-                  currency: GBP
-                  url: https://business.revolut.com/p/uSJVAd5SnP1
-                  reference: Rent
-                  transfer_reason_code: property_rental
-                - id: d3b02315-044c-471f-ad41-59d9a4e3c538
-                  state: active
-                  created_at: '2023-07-11T13:53:45.986248Z'
-                  updated_at: '2023-07-11T13:53:46.475470Z'
-                  counterparty_name: John Smith
-                  request_id: rev-001
-                  expiry_date: '2023-07-18T13:53:46.474777Z'
-                  payout_methods:
-                    - revolut
-                  account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-                  amount: 15.6
-                  currency: GBP
-                  url: https://business.revolut.com/p/DPYtd2BUUwP
-                  reference: meal delivery
+              examples:
+                payoutLinks:
+                  $ref: '#/components/examples/payoutLinks'
         '403':
           description: Forbidden
           headers:
@@ -11488,18 +11384,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/PayoutLink'
               examples:
-                active_payout_link:
-                  summary: Active payout link
-                  value:
-                    $ref: '#/components/examples/payoutLinkActive'
-                processed_payout_link:
-                  summary: Processed payout link
-                  value:
-                    $ref: '#/components/examples/payoutLinkProcessed'
-                cancelled_payout_link:
-                  summary: Cancelled payout link
-                  value:
-                    $ref: '#/components/examples/payoutLinkCancelled'
+                payoutLinkActive:
+                  $ref: '#/components/examples/payoutLinkActive'
+                payoutLinkProcessed:
+                  $ref: '#/components/examples/payoutLinkProcessed'
+                payoutLinkCancelled:
+                  $ref: '#/components/examples/payoutLinkCancelled'
         '403':
           description: Forbidden
           headers:
@@ -12174,7 +12064,6 @@ paths:
               $ref: '#/components/schemas/CurrencyItem'
           style: form
           explode: true
-          example: currency=GBP&currency=USD
         - name: counterparty_id
           in: query
           required: false
@@ -13358,7 +13247,7 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateTaxRateRequest'
             example:
-              name: 20% (VAT on Expenses)
+              name: 20% VAT on Expenses
               percentage: 20
       responses:
         '201':
@@ -13446,7 +13335,7 @@ paths:
                 message: Tax rate with name My Unique Rate already exists
         '422':
           description: |-
-            Unprocessable entity - tax rate cannot be created due to business rules 
+            Unprocessable content - tax rate cannot be created due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.
 
@@ -13524,7 +13413,8 @@ paths:
             minimum: 1
             maximum: 500
             default: 100
-            example: 10
+            examples:
+              - 10
         - $ref: '#/components/parameters/PageToken'
       responses:
         '200':
@@ -13552,27 +13442,27 @@ paths:
                     next_page_token: MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA
                     tax_rates:
                       - id: f0e1d2c3-b4a5-4678-9012-3456789abcde
-                        name: Import Duty Surcharge
+                        name: Imp. Duty Surcharge
                         created_at: '2026-03-19T07:15:00.000000Z'
                         updated_at: '2026-03-19T08:45:22.111444Z'
                         percentage: 12.75
-                      - id: f09ad1ad3-a1c0-4c09-b8f8-24b439e72690
-                        name: 20% (VAT on Expenses)
+                      - id: f09ad1ad-a1c0-4c09-b8f8-24b439e72690
+                        name: 20% VAT on Expenses
                         created_at: '2026-03-11T10:33:51.121090Z'
                         updated_at: '2026-03-11T10:33:51.121090Z'
                         percentage: 20
                       - id: a1b2c3d4-e5f6-4a5b-bc6d-7e8f9a0b1c2d
-                        name: Reduced Rate Food & Beverage
+                        name: Reduced Rate F&B
                         created_at: '2026-02-01T08:00:00.000000Z'
                         updated_at: '2026-02-01T08:00:00.000000Z'
                         percentage: 5.5
                       - id: 5f4e3d2c-1b0a-4987-8765-43210fedcba9
-                        name: Standard Output Tax (High)
+                        name: Standard Output Tax
                         created_at: '2026-01-15T10:20:30.123456Z'
                         updated_at: '2026-03-10T14:45:12.987654Z'
                         percentage: 20
                       - id: 98765432-abcd-ef01-2345-67890abcdef0
-                        name: Exempt Financial Services
+                        name: Exempt Fin Serv
                         created_at: '2025-12-20T11:11:11.000Z'
                         updated_at: '2026-03-15T09:30:00.555222Z'
                         percentage: 0
@@ -13585,7 +13475,7 @@ paths:
                         created_at: '2026-03-23T14:30:00.000000Z'
                         updated_at: '2026-03-23T14:30:00.000000Z'
                         percentage: 25
-                      - id: 8a7b6c5d-4e3f-2g1h-0i9j-8k7l6m5n4o3p
+                      - id: 8a7b6c5d-4e3f-4c1d-8a9b-8d7e6f5a4b3c
                         name: Environmental Levy
                         created_at: '2026-03-22T09:15:22.000000Z'
                         updated_at: '2026-03-22T10:00:00.000000Z'
@@ -13691,7 +13581,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       responses:
         '200':
           description: Tax rate details
@@ -13704,7 +13595,7 @@ paths:
                 $ref: '#/components/schemas/TaxRateResponse'
               example:
                 id: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
-                name: 20% (VAT on Expenses)
+                name: 20% VAT on Expenses
                 created_at: '2026-03-11T10:33:51.121090Z'
                 updated_at: '2026-03-11T10:33:51.121090Z'
                 percentage: 20
@@ -13794,7 +13685,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       requestBody:
         required: true
         content:
@@ -13892,7 +13784,7 @@ paths:
                 message: Tax rate with name My Unique Rate already exists
         '422':
           description: |-
-            Unprocessable entity - tax rate cannot be updated due to business rules 
+            Unprocessable content - tax rate cannot be updated due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.
 
@@ -13971,7 +13863,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
+            examples:
+              - 09ad1ad3-a1c0-4c09-b8f8-24b439e72690
       responses:
         '204':
           description: Tax rate deleted
@@ -14020,7 +13913,7 @@ paths:
                 message: Tax rate with id be6c9d90-df25-458a-b559-be61896c94b8 not found
         '422':
           description: |-
-            Unprocessable entity - tax rate cannot be deleted due to business rules 
+            Unprocessable content - tax rate cannot be deleted due to business rules 
 
             Returned, for example, when you have an accounting software integration connected to your Revolut Business account, and tax rates are managed by that integration.
 
@@ -14339,7 +14232,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '200':
           description: Team member details
@@ -14434,7 +14328,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '204':
           description: Team member was deleted
@@ -14515,7 +14410,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       requestBody:
         required: true
         content:
@@ -14608,7 +14504,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '204':
           description: Department was unassigned from the team member.
@@ -14675,7 +14572,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       requestBody:
         required: true
         content:
@@ -14768,7 +14666,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '204':
           description: Manager was unassigned from the team member.
@@ -14839,7 +14738,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       requestBody:
         required: true
         content:
@@ -14963,7 +14863,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '204':
           description: Team member was suspended.
@@ -14992,7 +14893,7 @@ paths:
                 message: Team member with id 76969b71-a123-42dc-b874-a34688d7bba4 not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             Returned when:
             - You're trying to suspend the business owner.
@@ -15061,7 +14962,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 76969b71-a123-42dc-b874-a34688d7bba4
+            examples:
+              - 76969b71-a123-42dc-b874-a34688d7bba4
       responses:
         '204':
           description: Team member was unsuspended.
@@ -15090,7 +14992,7 @@ paths:
                 message: Team member with id 76969b71-a123-42dc-b874-a34688d7bba4 not found
         '422':
           description: |-
-            Unprocessable entity
+            Unprocessable content
 
             Returned when:
             - You're trying to unsuspend the business owner (the owner cannot be suspended).
@@ -15479,7 +15381,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
+            examples:
+              - 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
       responses:
         '200':
           description: Information about the department.
@@ -15550,7 +15453,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
+            examples:
+              - 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
       requestBody:
         required: true
         content:
@@ -15674,7 +15578,8 @@ paths:
           schema:
             type: string
             format: uuid
-            example: 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
+            examples:
+              - 9b3f7a2c-1d4e-4f5b-8a6c-7d8e9f0a1b2c
       responses:
         '204':
           description: Department was deleted.
@@ -15743,25 +15648,38 @@ paths:
         - in: query
           name: from
           schema:
-            type: string
-            format: date-time or date
+            anyOf:
+              - type: string
+                format: date-time
+                examples:
+                  - '2026-01-01T09:15:15.406Z'
+              - type: string
+                format: date
+                examples:
+                  - '2026-01-01'
           description: |-
             The date and time you retrieve the historical transactions from, including this date-time.
             Corresponds to the `created_at` value of the transaction.
-            Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+            Accepts a full date-time, for example `2026-01-01T09:15:15.406Z`, or a date, for example `2026-01-01`.
 
             Used also for pagination.
             To get back to the previous page of results, make a new request and use the `created_at` date from the first item of the current page as the value for the `from` parameter.
         - in: query
           name: to
           schema:
-            type: string
-            format: date-time or date
-          example: '2026-01-01T00:00:00Z'
+            anyOf:
+              - type: string
+                format: date-time
+                examples:
+                  - '2026-01-01T09:15:15.406Z'
+              - type: string
+                format: date
+                examples:
+                  - '2026-01-01'
           description: |-
             The date and time you retrieve the historical transactions to, excluding this date-time. 
             Corresponds to the `created_at` value of the transaction.
-            Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+            Accepts a full date-time, for example `2026-01-01T09:15:15.406Z`, or a date, for example `2026-01-01`.
             The default value is the date and time at which you're calling the endpoint.
 
             Used also for pagination.
@@ -15791,7 +15709,8 @@ paths:
           name: request_id
           schema:
             type: string
-            example: invoice00912345
+            examples:
+              - invoice00912345
           description: |-
             The request ID provided when the transaction was created.
             Lets you filter transactions related to that ID.
@@ -17097,11 +17016,9 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateWebhookRequest'
-            example:
-              url: https://www.example.com
-              events:
-                - TransactionCreated
-                - PayoutLinkCreated
+            examples:
+              webhookWithSelectedEvents:
+                $ref: '#/components/examples/webhookV2BasicSelectedEventsRequest'
       responses:
         '201':
           description: The successfully created webhook
@@ -17112,13 +17029,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Webhook-v2'
-              example:
-                id: c6db947e-e9ce-41c2-b445-02e6eb741d21
-                url: https://www.example.com
-                events:
-                  - TransactionCreated
-                  - PayoutLinkCreated
-                signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
+              examples:
+                webhookWithSelectedEvents:
+                  $ref: '#/components/examples/webhookV2SelectedEvents'
         '400':
           description: Bad Request
           headers:
@@ -17133,7 +17046,7 @@ paths:
                 code: 3000
                 message: Required 'url' is missing
         '422':
-          description: Unprocessable Entity
+          description: Unprocessable content
           headers:
             Request-Id:
               $ref: '#/components/headers/Request-Id'
@@ -17182,9 +17095,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Webhooks'
-              example:
-                - $ref: '#/components/examples/webhookV2BasicSelectedEvents'
-                - $ref: '#/components/examples/webhookV2BasicAllEvents'
+              examples:
+                webhookEventsList:
+                  $ref: '#/components/examples/webhookV2EventsList'
         default:
           $ref: '#/components/responses/UnexpectedError'
       tags:
@@ -17240,13 +17153,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Webhook-v2'
-              example:
-                id: c6db947e-e9ce-41c2-b445-02e6eb741d21
-                url: https://www.example.com
-                events:
-                  - TransactionCreated
-                  - PayoutLinkCreated
-                signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
+              examples:
+                webhookWithSelectedEvents:
+                  $ref: '#/components/examples/webhookV2SelectedEvents'
         '400':
           description: Bad Request
           headers:
@@ -17345,12 +17254,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Webhook-v2-basic'
-              example:
-                id: c6db947e-e9ce-41c2-b445-02e6eb741d21
-                url: https://www.example.com
-                events:
-                  - TransactionCreated
-                  - PayoutLinkCreated
+              examples:
+                webhookWithSelectedEvents:
+                  $ref: '#/components/examples/webhookV2BasicSelectedEvents'
         '400':
           description: Bad Request
           headers:
@@ -17482,13 +17388,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Webhook-v2'
-              example:
-                id: c6db947e-e9ce-41c2-b445-02e6eb741d21
-                url: https://www.example.com
-                events:
-                  - TransactionCreated
-                  - PayoutLinkCreated
-                signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
+              examples:
+                webhookWithSelectedEvents:
+                  $ref: '#/components/examples/webhookV2SelectedEvents'
         '400':
           description: |-
             Bad Request
@@ -17519,7 +17421,7 @@ paths:
                 code: 3040
                 message: Webhook not found
         '422':
-          description: Unprocessable Entity
+          description: Unprocessable content
           headers:
             Request-Id:
               $ref: '#/components/headers/Request-Id'
@@ -17602,10 +17504,15 @@ paths:
 
             Provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
           schema:
-            type: string
-            format: date-time or date
-            minimum: '''created_at'' - 21 days'
-          example: '2026-01-01T00:00:00Z'
+            anyOf:
+              - type: string
+                format: date-time
+                examples:
+                  - '2026-01-01T09:15:15.406Z'
+              - type: string
+                format: date
+                examples:
+                  - '2026-01-01'
       responses:
         '200':
           description: The list of all your existing failed webhook events
@@ -17706,12 +17613,14 @@ components:
         Can be used for reference when contacting support or debugging issues.
       schema:
         type: string
-        example: 19NKYQ7EBT9ZX
+        examples:
+          - 19NKYQ7EBT9ZX
     Retry-After:
       description: Time in seconds before the client should retry.
       schema:
         type: integer
-        example: 120
+        examples:
+          - 120
   securitySchemes:
     ApiKey:
       type: http
@@ -17785,30 +17694,36 @@ components:
           type: string
           format: uuid
           description: The unique ID of the accounting category.
-          example: 8d831292-f950-4c5a-83f9-030df8cacd3f
+          examples:
+            - 8d831292-f950-4c5a-83f9-030df8cacd3f
         name:
           type: string
           description: The name of the accounting category.
-          example: Transportation
+          examples:
+            - Transportation
         code:
           type: string
           description: The code of the accounting category.
-          example: '305'
+          examples:
+            - '305'
         created_at:
           type: string
           format: date-time
           description: The date and time the accounting category was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-          example: '2025-10-20T15:09:24Z'
+          examples:
+            - '2025-10-20T15:09:24Z'
         updated_at:
           type: string
           format: date-time
           description: The date and time the accounting category was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-          example: '2025-10-20T15:09:24Z'
+          examples:
+            - '2025-10-20T15:09:24Z'
         default_tax_rate_id:
           type: string
           format: uuid
           description: The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) applied to items in this accounting category unless overridden for a specific item.
-          example: 2a3520af-e6f7-416c-821e-0e83ffac1dfa
+          examples:
+            - 2a3520af-e6f7-416c-821e-0e83ffac1dfa
     AccountingTaxRate:
       type: object
       description: The tax rate that can be applied to financial records, such as expenses.
@@ -18125,7 +18040,8 @@ components:
       type: string
       pattern: ^[A-Z]{2}$
       description: The country of the bank, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
-      example: GB
+      examples:
+        - GB
     BeneficiaryAddress:
       type: object
       description: The address of the counterparty.
@@ -18133,28 +18049,34 @@ components:
         street_line1:
           type: string
           description: Street line 1 information.
-          example: Revolut LTD
+          examples:
+            - Revolut LTD
         street_line2:
           type: string
           description: Street line 2 information.
-          example: 1 Canada Square
+          examples:
+            - 1 Canada Square
         region:
           type: string
           description: The name of the region (state or province), for example, Ontario for Canada.
-          example: Ontario
+          examples:
+            - Ontario
         city:
           type: string
           description: The name of the city.
-          example: London
+          examples:
+            - London
         country:
           type: string
           pattern: ^[A-Z]{2}$
           description: The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
-          example: GB
+          examples:
+            - GB
         postcode:
           type: string
           description: The postcode of the counterparty address.
-          example: E14 5AB
+          examples:
+            - E14 5AB
       required:
         - country
         - postcode
@@ -18174,32 +18096,38 @@ components:
           type: string
           maxLength: 100
           description: Street line 1 information.
-          example: 7 Revolut Street
+          examples:
+            - 7 Revolut Street
         street_line2:
           type: string
           maxLength: 100
           description: Street line 2 information.
-          example: Floor 3
+          examples:
+            - Floor 3
         region:
           type: string
           maxLength: 50
           description: The name of the region (state or province), for example, Ontario for Canada.
-          example: Greater London
+          examples:
+            - Greater London
         city:
           type: string
           maxLength: 50
           description: The name of the city.
-          example: London
+          examples:
+            - London
         country:
           type: string
           pattern: ^[A-Z]{2}$
           description: The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
-          example: GB
+          examples:
+            - GB
         postcode:
           type: string
           maxLength: 15
           description: The postcode of the counterparty address.
-          example: EC2V 8PH
+          examples:
+            - EC2V 8PH
       required:
         - country
         - street_line1
@@ -18269,7 +18197,8 @@ components:
         :::tip
         For other states, to find out when a card invitation transitioned to its [final state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state), check the `updated_at` value. 
         :::
-      example: '2025-10-20T15:09:24Z'
+      examples:
+        - '2025-10-20T15:09:24Z'
     CardInvitationCardId:
       type: string
       format: uuid
@@ -18297,14 +18226,6 @@ components:
     CardInvitationLabel:
       type: string
       description: The label of the card.
-    CardInvitationSpendingPeriod:
-      description: |-
-        The controls for the card's spending period.
-
-        They specify the dates when the card will become available or unavailable for spending, and define what happens after the end date.
-      type: object
-      allOf:
-        - $ref: '#/components/schemas/SpendingPeriodSchema'
     CardInvitationCategories:
       type: array
       description: |-
@@ -18320,7 +18241,8 @@ components:
       items:
         type: string
         pattern: ^[A-Z]{2}$
-        example: GB
+        examples:
+          - GB
     CardInvitationAccounts:
       type: array
       description: The list of accounts that will be linked to the card.
@@ -18349,7 +18271,7 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsSchema'
         spending_period:
-          $ref: '#/components/schemas/CardInvitationSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardInvitationCategories'
         merchant_controls:
@@ -18391,7 +18313,7 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsSchema'
         spending_period:
-          $ref: '#/components/schemas/CardInvitationSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardInvitationCategories'
         merchant_controls:
@@ -18435,7 +18357,7 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsSchema'
         spending_period:
-          $ref: '#/components/schemas/CardInvitationSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardInvitationCategories'
         merchant_controls:
@@ -18491,11 +18413,11 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsSchema'
         spending_period:
-          $ref: '#/components/schemas/CardSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardBusinessMerchantCategories'
         merchant_controls:
-          $ref: '#/components/schemas/CardMerchantControls'
+          $ref: '#/components/schemas/MerchantControlsSchema'
         mcc_controls:
           $ref: '#/components/schemas/MccControlsSchema'
         countries:
@@ -18545,11 +18467,11 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsSchema'
         spending_period:
-          $ref: '#/components/schemas/CardSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardBusinessMerchantCategories'
         merchant_controls:
-          $ref: '#/components/schemas/CardMerchantControls'
+          $ref: '#/components/schemas/MerchantControlsSchema'
         mcc_controls:
           $ref: '#/components/schemas/MccControlsSchema'
         countries:
@@ -18606,11 +18528,11 @@ components:
         spending_limits:
           $ref: '#/components/schemas/SpendingLimitsWithUsage'
         spending_period:
-          $ref: '#/components/schemas/CardSpendingPeriod'
+          $ref: '#/components/schemas/SpendingPeriodSchema'
         categories:
           $ref: '#/components/schemas/CardBusinessMerchantCategories'
         merchant_controls:
-          $ref: '#/components/schemas/CardMerchantControls'
+          $ref: '#/components/schemas/MerchantControlsSchema'
         mcc_controls:
           $ref: '#/components/schemas/MccControlsSchema'
         countries:
@@ -18667,7 +18589,8 @@ components:
       items:
         type: string
         pattern: ^[A-Z]{2}$
-        example: GB
+        examples:
+          - GB
     CardCreatedAt:
       type: string
       description: The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -18696,14 +18619,6 @@ components:
       type: string
       description: The last 4 digits of the card's PAN.
       pattern: ^[0-9]{4}$
-    CardMerchantControls:
-      description: |-
-        The merchant-level controls for card spending.
-
-        They block or allow the card to only transact with specific merchants.
-      type: object
-      allOf:
-        - $ref: '#/components/schemas/MerchantControlsSchema'
     CardProduct:
       description: |-
         The card product offered by the card provider for this card.
@@ -18718,6 +18633,8 @@ components:
         code:
           type: string
           description: The code of the card product.
+          examples:
+            - MBJ
       required:
         - code
     CardReference:
@@ -18756,9 +18673,9 @@ components:
           type: string
           minLength: 1
           maxLength: 50
-      example:
-        name: PNR
-        value: RT12345
+      examples:
+        - name: PNR
+          value: RT12345
     CardReferences:
       description: |-
         References for the card.
@@ -18785,19 +18702,11 @@ components:
       uniqueItems: true
       items:
         $ref: '#/components/schemas/CardReference'
-      example:
-        - name: PNR
-          value: RT12345
-        - name: Traveller
-          value: John Smith
-    CardSpendingPeriod:
-      description: |-
-        The controls for the card's spending period.
-
-        They specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.
-      type: object
-      allOf:
-        - $ref: '#/components/schemas/SpendingPeriodSchema'
+      examples:
+        - - name: PNR
+            value: RT12345
+          - name: Traveller
+            value: John Smith
     CardState:
       enum:
         - created
@@ -18856,7 +18765,8 @@ components:
       type: string
       description: The date and time the card was terminated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Only returned for cards in the `terminated` state. This is distinct from `updated_at`, as a terminated card can still have updates after termination.
       format: date-time
-      example: '2026-07-22T11:15:41.113202Z'
+      examples:
+        - '2026-07-22T11:15:41.113202Z'
     CardVirtual:
       type: boolean
       description: Specifies whether the card is virtual (`true`) or physical (`false`).
@@ -19000,22 +18910,26 @@ components:
             - fedwire
             - swift
           description: Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.
-          example: ach
+          examples:
+            - ach
         bank_number:
           type: string
           description: Brazilian bank identification code (COMPE). Returned for BR counterparties.
-          example: '033'
+          examples:
+            - '033'
         branch_code:
           type: string
           description: Brazilian branch (agência) code. Returned for BR counterparties.
-          example: '0001'
+          examples:
+            - '0001'
         account_type:
           type: string
           enum:
             - checking
             - savings
           description: Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.
-          example: checking
+          examples:
+            - checking
         tax_id:
           type: string
           maxLength: 20
@@ -19047,12 +18961,14 @@ components:
             | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
             | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
             | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
-          example: '+573001234567'
+          examples:
+            - '+573001234567'
         business_registration_id:
           type: string
           maxLength: 64
           description: Company registration number. Used for business LK counterparties.
-          example: PV12345
+          examples:
+            - PV12345
         recipient_charges:
           enum:
             - 'no'
@@ -19132,22 +19048,6 @@ components:
           $ref: '#/components/schemas/CountryCodeCard'
         currency:
           $ref: '#/components/schemas/Currency'
-    CounterpartyError:
-      type: object
-      description: The error response for counterparty creation.
-      allOf:
-        - $ref: '#/components/schemas/Error'
-      properties:
-        params:
-          $ref: '#/components/schemas/CounterpartyErrorParams'
-    CounterpartyErrorParams:
-      type: object
-      description: Additional parameters related to the error.
-      properties:
-        counterparty_id:
-          type: string
-          format: uuid
-          description: The ID of the Revolut counterparty (i.e. internal counterparty) that already exists.
     CountryCode:
       type: string
       pattern: ^[A-Z]{2}$
@@ -19174,18 +19074,21 @@ components:
           description: The full name for the accounting category.
           minLength: 1
           maxLength: 60
-          example: Work From Home equipment
+          examples:
+            - Work From Home equipment
         code:
           type: string
           description: The code name for the accounting category.
           minLength: 1
           maxLength: 50
-          example: WFH
+          examples:
+            - WFH
         default_tax_rate_id:
           type: string
           format: uuid
           description: The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
-          example: f93f6c3e-bf95-4b58-bfcd-e642c4fc098e
+          examples:
+            - f93f6c3e-bf95-4b58-bfcd-e642c4fc098e
     CounterpartyCountriesResponse:
       type: object
       description: The response containing supported bank countries and their available currencies.
@@ -19350,19 +19253,22 @@ components:
             Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses. 
 
             Required when `bank_country` is `US` and the desired routing method differs from the default.
-          example: ach
+          examples:
+            - ach
         bank_number:
           type: string
           minLength: 3
           maxLength: 3
           description: Brazilian bank identification code (COMPE). Required for BR counterparties.
-          example: '033'
+          examples:
+            - '033'
         branch_code:
           type: string
           minLength: 4
           maxLength: 4
           description: Brazilian branch (agência) code. Required for BR counterparties.
-          example: '0001'
+          examples:
+            - '0001'
         account_type:
           type: string
           enum:
@@ -19372,7 +19278,8 @@ components:
             Bank account type. Defaults to `checking` for US ACH transfers when omitted. 
 
             Required for BR, CO, and CL counterparties.
-          example: checking
+          examples:
+            - checking
         tax_id:
           type: string
           maxLength: 20
@@ -19406,12 +19313,14 @@ components:
             | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
             | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
             | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
-          example: '+573001234567'
+          examples:
+            - '+573001234567'
         business_registration_id:
           type: string
           maxLength: 64
           description: 'Company registration number. Required for business LK counterparties (`profile_type`: `business`).'
-          example: PV12345
+          examples:
+            - PV12345
     CreateLabelGroupRequest:
       type: object
       required:
@@ -19510,14 +19419,16 @@ components:
             :::warning
             To ensure that a link payment is not processed multiple times if there are network or system errors, the same `request_id` should be used for requests related to the same link.
             :::
-          example: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
+          examples:
+            - 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
         account_id:
           $ref: '#/components/schemas/PayoutLinkAccountId'
         amount:
           $ref: '#/components/schemas/PayoutLinkAmount'
         currency:
           $ref: '#/components/schemas/Currency'
-          example: GBP
+          examples:
+            - GBP
         reference:
           type: string
           minLength: 1
@@ -19560,7 +19471,7 @@ components:
           maxItems: 100
           items:
             type: object
-            description: '**Array item:** A recipient to map to the supplier.'
+            description: A recipient to map to the supplier.
             required:
               - counterparty_id
               - recipient_id
@@ -19632,7 +19543,7 @@ components:
     CurrencyItem:
       type: string
       pattern: ^[A-Z]{3}$
-      description: '**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.'
+      description: An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.
       example: GBP
     Department:
       type: object
@@ -19684,15 +19595,18 @@ components:
           enum:
             - days
             - hours
-          example: days
+          examples:
+            - days
         min:
           type: integer
           description: The minimum time estimate.
-          example: 1
+          examples:
+            - 1
         max:
           type: integer
           description: The maximum time estimate.
-          example: 3
+          examples:
+            - 3
       required:
         - unit
     ExchangePartFrom:
@@ -19795,43 +19709,6 @@ components:
       items:
         $ref: '#/components/schemas/ExchangeReason'
       description: The list of available exchange reasons.
-      example:
-        - code: business_expense_and_claims
-          name: Business expense and claims
-        - code: fees_and_charges
-          name: Fees and charges
-        - code: fund_transfer_and_intracompany_payment
-          name: Fund transfer and intracompany payment
-        - code: gifts_and_donations
-          name: Gifts and donations
-        - code: government_services_and_tax
-          name: Government services and tax
-        - code: insurance
-          name: Insurance
-        - code: inventory
-          name: Inventory
-        - code: investment_dividend_and_interest
-          name: Investment, dividend and interest
-        - code: loan_and_loan_repayment
-          name: Loan and loan repayment
-        - code: marketing
-          name: Marketing
-        - code: payment_for_goods_and_services
-          name: Payment for goods and services
-        - code: payroll
-          name: Payroll
-        - code: refund
-          name: Refund
-        - code: rental_and_property
-          name: Rental and property
-        - code: sales
-          name: Sales
-        - code: service_provider_and_software
-          name: Service provider and software
-        - code: travel_and_transportation
-          name: Travel and transportation
-        - code: utilities
-          name: Utilities
     ExchangeReasonCode:
       type: string
       description: |-
@@ -19840,7 +19717,8 @@ components:
         You can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/api/business#get-exchange-reasons).
 
         If an exchange reason is not required, this field is ignored.
-      example: fund_transfer_and_intracompany_payment
+      examples:
+        - fund_transfer_and_intracompany_payment
     ExchangeRequest:
       type: object
       description: The exchange information.
@@ -19963,11 +19841,11 @@ components:
           additionalProperties:
             $ref: '#/components/schemas/LabelGroup'
           deprecated: true
-          example:
-            Office supplies:
-              - Photocopying
-            Department:
-              - HR
+          examples:
+            - Office supplies:
+                - Photocopying
+              Department:
+                - HR
         splits:
           type: array
           description: |-
@@ -20048,9 +19926,9 @@ components:
           maxProperties: 5
           additionalProperties:
             $ref: '#/components/schemas/LabelGroup'
-          example:
-            Office supplies:
-              - Photocopying
+          examples:
+            - Office supplies:
+                - Photocopying
         tax_rate:
           $ref: '#/components/schemas/TaxRate'
     ExpenseState:
@@ -20252,12 +20130,13 @@ components:
         For example, you might have a label group called **Department**, and the label you select from that group might be **HR**: `"Department": [ "HR" ]`.
       minItems: 1
       maxItems: 1
-      example:
-        - HR
+      examples:
+        - - HR
       items:
         type: string
         description: The name of the selected label.
-        example: HR
+        examples:
+          - HR
     LabelGroupResponse:
       type: object
       required:
@@ -20364,6 +20243,25 @@ components:
           $ref: '#/components/schemas/MccControlType'
         mccs:
           $ref: '#/components/schemas/Mccs'
+    NullableMccControlsSchema:
+      type:
+        - object
+        - 'null'
+      description: |-
+        The MCC controls for card spending.
+        Set to `null` to remove MCC controls.
+        They restrict card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).
+        :::tip
+        MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
+        :::
+      required:
+        - control_type
+        - mccs
+      properties:
+        control_type:
+          $ref: '#/components/schemas/MccControlType'
+        mccs:
+          $ref: '#/components/schemas/Mccs'
     MccControlType:
       type: string
       enum:
@@ -20380,7 +20278,8 @@ components:
         type: string
         description: A 4-digit [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category code.
         pattern: ^[0-9]{4}$
-        example: '7033'
+        examples:
+          - '7033'
     Money:
       type: object
       description: A monetary amount and its associated currency.
@@ -20432,7 +20331,8 @@ components:
         :::note
         If there are no more results to fetch, `next_page_token` is not returned in the response.
         :::
-      example: MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA
+      examples:
+        - MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA
     NextPageToken:
       type: string
       maxLength: 4096
@@ -20440,7 +20340,8 @@ components:
         An opaque cursor for the next page.
         Omitted when no further pages exist.
         Keep paginating as long as the response contains `next_page_token`, even when a page is empty.
-      example: MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA
+      examples:
+        - MjAyNi0wMS0wMVQwOToxMzoxNS40MDZaN2RhNTFjZGY0LTZiYjctNDRkNi04OWU1LTc2OWEzZGYxZDc5ZA
     PaymentDraftsResponse:
       type: object
       required:
@@ -20581,8 +20482,7 @@ components:
         amount:
           type: number
           format: double
-          exclusiveMinimum: true
-          minimum: 0
+          exclusiveMinimum: 0
           description: The amount of the payment.
         currency:
           $ref: '#/components/schemas/Currency'
@@ -20738,7 +20638,8 @@ components:
         - nics
         - rix
         - sumclearing
-      example: swift
+      examples:
+        - swift
       type: string
       description: Indicates the payment scheme used to execute transactions.
     PayoutLinkInitialProps:
@@ -20841,7 +20742,8 @@ components:
       type: string
       format: uuid
       description: The ID of the sender's account.
-      example: 85f515e4-588f-4496-a6a5-a7615a193e6b
+      examples:
+        - 85f515e4-588f-4496-a6a5-a7615a193e6b
     PayoutLinkAmount:
       type: number
       format: double
@@ -20851,11 +20753,13 @@ components:
         :::note
         The amount must be between £1 and £2,500, or equivalent in the selected currency.
         :::
-      example: 105.6
+      examples:
+        - 105.6
     PayoutLinkCounterpartyName:
       type: string
       description: The name of the counterparty provided by the sender.
-      example: John Smith
+      examples:
+        - John Smith
     PayoutLinkExpiryDate:
       type: string
       format: date-time
@@ -20864,10 +20768,10 @@ components:
         If the recipient doesn't claim the money before then, the payout link expires and is no longer available.
 
         The default and maximum value is the date and time of creating the link + 7 days.
-      default: now + 7 days
-      maximum: now + 7 days
-      minimum: now + 1 day
-      example: 2023‐07‐20T15:09:24Z
+        Minimum: the link creation date + 1 day
+        Maximum: the link creation date + 7 days
+      examples:
+        - 2023‐07‐20T15:09:24Z
     PayoutLinkExpiryPeriod:
       type: string
       format: duration
@@ -20875,28 +20779,32 @@ components:
         The period after which the payout link expires if not claimed before, provided in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 
         The default and maximum value is 7 days from the link creation.
+        Minimum: `P1D`
+        Maximum: `P7D`
       default: P7D
-      maximum: P7D
-      minimum: P1D
-      example: P3D
+      pattern: ^P([1-7]D)(T(?=\d)(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$
+      examples:
+        - P3D
     PayoutLinkPayoutMethods:
       type: array
       items:
         $ref: '#/components/schemas/PayoutMethod'
       explode: true
       description: The list of payout methods that the recipient can use to claim the payout.
-      example:
-        - revolut
-        - bank_account
-        - card
+      examples:
+        - - revolut
+          - bank_account
+          - card
     PayoutLinkReference:
       type: string
       description: The reference for the payout transaction, provided by the sender.
-      example: Rent
+      examples:
+        - Rent
     PayoutLinkRequestId:
       type: string
       description: The ID of the request, provided by the sender.
-      example: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
+      examples:
+        - 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
     PayoutLinkState:
       enum:
         - created
@@ -21101,13 +21009,13 @@ components:
         all_time:
           description: The all-time limit for transactions.
           $ref: '#/components/schemas/SpendingLimitPeriodic'
-      example:
-        single:
-          amount: 200.22
-          currency: GBP
-        week:
-          amount: 200.44
-          currency: GBP
+      examples:
+        - single:
+            amount: 200.22
+            currency: GBP
+          week:
+            amount: 200.44
+            currency: GBP
     SpendingLimitPeriodicWithUsage:
       type: object
       description: The limit for transactions within a given period, including spending limit utilisation.
@@ -21154,14 +21062,16 @@ components:
           description: |-
             The start date (inclusive) of the spending period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DD`).
             Uses the [timezone set by the business](https://business.revolut.com/settings/appearance), or defaults to `Europe/London`.
-          example: '2025-09-26'
+          examples:
+            - '2025-09-26'
         end_date:
           type: string
           format: date
           description: |-
             The end date (inclusive) of the spending period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DD`).
             Uses the [timezone set by the business](https://business.revolut.com/settings/appearance), or defaults to `Europe/London`.
-          example: '2030-12-31'
+          examples:
+            - '2030-12-31'
         end_date_action:
           type: string
           enum:
@@ -21211,7 +21121,7 @@ components:
     SupplierListItem:
       type: object
       description: |-
-        **Array item:** A simplified representation of the supplier.
+        A simplified representation of the supplier.
         For more details, [retrieve the specific supplier](https://developer.revolut.com/docs/api/business#get-supplier) by ID.
       required:
         - id
@@ -21321,7 +21231,7 @@ components:
         - pix
     SupplierRecipient:
       type: object
-      description: '**Array item:** A recipient mapped to a supplier.'
+      description: A recipient mapped to a supplier.
       required:
         - counterparty_id
         - recipient_id
@@ -21343,7 +21253,7 @@ components:
           description: The name of the recipient.
     SupplierRecipientReference:
       type: object
-      description: '**Array item:** A reference to a recipient to map to a supplier.'
+      description: A reference to a recipient to map to a supplier.
       required:
         - counterparty_id
         - recipient_id
@@ -21784,11 +21694,13 @@ components:
         name:
           type: string
           description: The name of the merchant. If `full_name` is available and merchant mapping applies, this is the cleaned, mapped name.
-          example: Acme Corp.
+          examples:
+            - Acme Corp.
         full_name:
           type: string
           description: The original merchant name supplied by the card network.
-          example: ACME*1234MN1HA2
+          examples:
+            - ACME*1234MN1HA2
         city:
           type: string
           description: The city of the merchant.
@@ -21862,7 +21774,8 @@ components:
             Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).
 
             The business's own tax identification number (TIN) is attached automatically from the business profile.
-          example: RO12345678
+          examples:
+            - RO12345678
         name_validation_id:
           type: string
           format: uuid
@@ -21870,7 +21783,8 @@ components:
             The identifier returned by a preceding [account name validation (CoP)](https://developer.revolut.com/docs/api/business#validate-account-name) check.
 
             Pass this to link the CoP check to the payment, preventing rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.
-          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+          examples:
+            - a1b2c3d4-e5f6-7890-abcd-ef1234567890
       required:
         - request_id
         - account_id
@@ -21978,7 +21892,8 @@ components:
         You can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/api/business#get-transfer-reasons).
 
         If a transfer reason is not required for the given currency and country, this field is ignored.
-      example: property_rental
+      examples:
+        - property_rental
     TransferRequest:
       type: object
       description: Transfer the funds between accounts of the business in the same currency.
@@ -22047,18 +21962,21 @@ components:
           description: The new full name for the accounting category.
           minLength: 1
           maxLength: 60
-          example: Work From Home equipment
+          examples:
+            - Work From Home equipment
         code:
           type: string
           description: The new code name for the accounting category.
           minLength: 1
           maxLength: 50
-          example: WFH
+          examples:
+            - WFH
         default_tax_rate_id:
           type: string
           format: uuid
           description: The ID of the new default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
-          example: f93f6c3e-bf95-4b58-bfcd-e642c4fc098e
+          examples:
+            - f93f6c3e-bf95-4b58-bfcd-e642c4fc098e
     UpdateDraftPaymentRequest:
       type: object
       description: The updated details of a single payment in a payment draft.
@@ -22069,8 +21987,7 @@ components:
         amount:
           type: number
           format: double
-          exclusiveMinimum: true
-          minimum: 0
+          exclusiveMinimum: 0
           description: The amount of the payment.
         currency:
           $ref: '#/components/schemas/Currency'
@@ -22083,8 +22000,9 @@ components:
             A piece of text or number you provide to help identify what the payment relates to.
             It can be used, for example, for reconciliation or tracking purposes.
         charge_bearer:
-          type: string
-          nullable: true
+          type:
+            - string
+            - 'null'
           description: |-
             The party that should bear the transaction fees related to the selected transaction route if applied.
 
@@ -22095,6 +22013,7 @@ components:
           enum:
             - shared
             - debtor
+            - null
         transfer_reason_code:
           $ref: '#/components/schemas/TransferReasonCode'
     UpdateLabelGroupRequest:
@@ -22125,15 +22044,17 @@ components:
       minProperties: 1
       properties:
         title:
-          type: string
+          type:
+            - string
+            - 'null'
           minLength: 1
           maxLength: 255
-          nullable: true
           description: The title of the payment draft. To clear the title, provide `null`.
         schedule_for:
-          type: string
+          type:
+            - string
+            - 'null'
           format: date
-          nullable: true
           description: |-
             The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 
@@ -22196,7 +22117,8 @@ components:
 
         Pass this as `name_validation_id` on a subsequent [`POST /pay`](https://developer.revolut.com/docs/api/business#create-payment) request to link the check to the payment.
         This prevents rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.
-      example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+      examples:
+        - a1b2c3d4-e5f6-7890-abcd-ef1234567890
     ValidateAccountNameRequest:
       discriminator:
         mapping:
@@ -22297,7 +22219,8 @@ components:
             The counterparty's bank country, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
 
             For RO CoP, the **possible value** is `RO`.
-          example: RO
+          examples:
+            - RO
         recipient_currency:
           type: string
           pattern: ^[A-Z]{3}$
@@ -22305,7 +22228,8 @@ components:
             The counterparty account’s currency, provided as a 3-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.
 
             For RO CoP, the **possible value** is `RON`.
-          example: RON
+          examples:
+            - RON
         company_name:
           type: string
           description: |
@@ -22357,7 +22281,8 @@ components:
           type: string
           pattern: ^[A-Z]{2}$
           description: The counterparty's bank country, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
-          example: FR
+          examples:
+            - FR
         recipient_currency:
           type: string
           pattern: ^[A-Z]{3}$
@@ -22365,7 +22290,8 @@ components:
             The counterparty account’s currency, provided as a 3-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.
 
             For VoP, the **possible value** is `EUR`.
-          example: EUR
+          examples:
+            - EUR
         company_name:
           type: string
           description: |
@@ -22558,7 +22484,8 @@ components:
               This means that the name type in the response is returned as it was provided in the request.
               For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).
             :::
-          example: Rodri**** SA
+          examples:
+            - Rodri**** SA
         individual_name:
           type: object
           required:
@@ -22580,11 +22507,13 @@ components:
             first_name:
               type: string
               description: The first name of the recipient.
-              example: Alexandru
+              examples:
+                - Alexandru
             last_name:
               type: string
               description: The initial of the last name of the recipient.
-              example: I.
+              examples:
+                - I.
         name_validation_id:
           $ref: '#/components/schemas/AccountNameValidationId'
       required:
@@ -22684,11 +22613,11 @@ components:
           items:
             $ref: '#/components/schemas/WebhookEventType'
           description: The list of event types that you are subscribed to.
-      example:
-        id: 6fc346be-5cb5-4c14-aadc-e8aba6a655d7
-        url: https://www.example.com/
-        events:
-          - TransactionCreated
+      examples:
+        - id: 6fc346be-5cb5-4c14-aadc-e8aba6a655d7
+          url: https://www.example.com/
+          events:
+            - TransactionCreated
     Webhook-v2:
       type: object
       required:
@@ -22713,12 +22642,12 @@ components:
         signing_secret:
           type: string
           description: The signing secret for the webhook.
-      example:
-        id: 6fc346be-5cb5-4c14-aadc-e8aba6a655d7
-        url: https://www.example.com/
-        events:
-          - TransactionCreated
-        signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
+      examples:
+        - id: 6fc346be-5cb5-4c14-aadc-e8aba6a655d7
+          url: https://www.example.com/
+          events:
+            - TransactionCreated
+          signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
     Webhooks:
       type: array
       items:
@@ -22778,9 +22707,16 @@ components:
         expiration_period:
           type: string
           format: duration
-          description: The expiration period for the signing secret in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601#Durations). If set, when you rotate the secret, it continues to be valid until the expiration period has passed. Otherwise, on rotation, the secret is invalidated immediately. The maximum value is 7 days.
-          maximum: P7D
-          example: PT5H30M
+          description: |-
+            The expiration period for the signing secret in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601#Durations).
+            If set, when you rotate the secret, it continues to be valid until the expiration period has passed.
+            Otherwise, on rotation, the secret is invalidated immediately.
+            The maximum value is 7 days from rotation.
+
+            Maximum: `P7D`
+          pattern: ^P(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$
+          examples:
+            - PT5H30M
           default: P0D
     AnalyticsAggregationCycle:
       type: string
@@ -22790,7 +22726,8 @@ components:
         - month
         - quarter
         - year
-      example: month
+      examples:
+        - month
       description: The length of the interval that each returned data point covers, for example `month` returns one data point per month in the requested period.
     AnalyticsAssetType:
       type: string
@@ -22800,7 +22737,8 @@ components:
         - savings_mmf
         - merchant
         - crypto
-      example: cash
+      examples:
+        - cash
       description: |-
         The type of the asset contributing to the total wealth:
 
@@ -22817,7 +22755,8 @@ components:
         - cash
         - treasury
         - merchant
-      example: treasury
+      examples:
+        - treasury
       description: |-
         A group of asset types:
 
@@ -22833,7 +22772,8 @@ components:
         amount:
           type: string
           pattern: ^-?\d+(\.\d+)?$
-          example: '1099.72'
+          examples:
+            - '1099.72'
           description: The monetary amount as a decimal string.
         currency:
           $ref: '#/components/schemas/AnalyticsCurrency'
@@ -22843,11 +22783,13 @@ components:
     AnalyticsCurrency:
       type: string
       pattern: ^[A-Z]{3}$
-      example: GBP
+      examples:
+        - GBP
       description: The currency of the amount, provided as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code or a standard cryptocurrency code such as `BTC` or `ETH`.
     AnalyticsTransactionType:
       type: string
-      example: topup
+      examples:
+        - topup
       description: |-
         The transaction type. For example:
 
@@ -22861,14 +22803,14 @@ components:
     AnalyticsTransactionTypes:
       type: array
       maxItems: 100
-      example:
-        - topup
-        - transfer
+      examples:
+        - - topup
+          - transfer
       description: Restricts the analytics to transactions of the given types.
       items:
         $ref: '#/components/schemas/AnalyticsTransactionType'
         description: |-
-          **Array item:** The transaction type. For example:
+          The transaction type. For example:
 
           | Transaction direction | Example values |
           | --------------------- | -------------- |
@@ -22880,7 +22822,8 @@ components:
     AnalyticsPageToken:
       type: string
       maxLength: 4096
-      example: eyJvZmZzZXQiOjJ9
+      examples:
+        - eyJvZmZzZXQiOjJ9
       description: |-
         An opaque cursor taken from `next_page_token` in a previous response.
         Omit it to retrieve the first page.
@@ -22889,12 +22832,14 @@ components:
       minimum: 1
       maximum: 500
       default: 100
-      example: 20
+      examples:
+        - 20
       description: The page size, that is, the maximum number of items to return per page.
     AnalyticsReportingPeriodStart:
       type: string
       format: date
-      example: '2025-01-01'
+      examples:
+        - '2025-01-01'
       description: |-
         The start date of the reporting period (inclusive).
         Interpreted in the business's timezone.
@@ -22902,7 +22847,8 @@ components:
     AnalyticsReportingPeriodEnd:
       type: string
       format: date
-      example: '2025-02-01'
+      examples:
+        - '2025-02-01'
       description: |-
         The end date of the reporting period (exclusive).
         Interpreted in the business's timezone.
@@ -22912,39 +22858,39 @@ components:
     AnalyticsAccountIds:
       type: array
       maxItems: 100
-      example:
-        - 9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d
-        - b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f
+      examples:
+        - - 9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d
+          - b3d9e7f1-4c2a-4b8e-9d5f-6a7b8c9d0e1f
       description: Restricts the analytics to transactions on the given accounts. If not provided, the analytics cover all accounts of the business.
       items:
         type: string
         format: uuid
-        description: '**Array item:** The ID of an account to include in the analytics.'
+        description: The ID of an account to include in the analytics.
     AnalyticsCurrencies:
       type: array
       maxItems: 100
-      example:
-        - GBP
-        - EUR
+      examples:
+        - - GBP
+          - EUR
       description: Restricts the analytics to transactions in the given currencies.
       items:
         $ref: '#/components/schemas/AnalyticsCurrency'
-        description: '**Array item:** An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code or a standard cryptocurrency code such as `BTC` or `ETH`.'
+        description: An [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code or a standard cryptocurrency code such as `BTC` or `ETH`.
     AnalyticsMerchantIds:
       type: array
       maxItems: 100
-      example:
-        - 5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b
+      examples:
+        - - 5e8a9f2b-3c1d-4e6f-8a7b-2c3d4e5f6a7b
       description: Restricts the analytics to transactions made with the given merchants.
       items:
         type: string
         format: uuid
-        description: '**Array item:** The ID of a merchant to include in the analytics.'
+        description: The ID of a merchant to include in the analytics.
     AnalyticsBrandIds:
       type: array
       maxItems: 100
-      example:
-        - 1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f
+      examples:
+        - - 1f2e3d4c-5b6a-4c9d-8e7f-6a5b4c3d2e1f
       description: |-
         Restricts the analytics to transactions made with the given brands.
         A brand groups multiple merchants.
@@ -22952,51 +22898,53 @@ components:
       items:
         type: string
         format: uuid
-        description: '**Array item:** The ID of a brand to include in the analytics.'
+        description: The ID of a brand to include in the analytics.
     AnalyticsSpendProgramIds:
       type: array
       maxItems: 100
-      example:
-        - a1b2c3d4-e5f6-4789-aabb-001122334455
-        - b2c3d4e5-f6a7-4898-9abb-112233445566
+      examples:
+        - - a1b2c3d4-e5f6-4789-aabb-001122334455
+          - b2c3d4e5-f6a7-4898-9abb-112233445566
       description: Restricts the analytics to transactions made under the given spend programs.
       items:
         type: string
         format: uuid
-        description: '**Array item:** The ID of a spend program to include in the analytics.'
+        description: The ID of a spend program to include in the analytics.
     AnalyticsTeamMemberIds:
       type: array
       maxItems: 100
-      example:
-        - 77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c
-        - 88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4
+      examples:
+        - - 77c3e5a1-9b8d-4f2e-a6c4-3d5e7f9a1b2c
+          - 88d4f6b2-0c9e-4039-b7d5-4e6f80a2c3d4
       description: Restricts the analytics to transactions made by the given team members.
       items:
         type: string
         format: uuid
-        description: '**Array item:** The ID of a team member to include in the analytics.'
+        description: The ID of a team member to include in the analytics.
     AnalyticsMerchantCategories:
       type: array
       maxItems: 100
-      example:
-        - food
-        - software
+      examples:
+        - - food
+          - software
       description: Restricts the analytics to transactions with merchants in the given categories.
       items:
         type: string
-        example: food
+        examples:
+          - food
         description: '**Array item:** A merchant category to include in the analytics.'
     AnalyticsMerchantCountries:
       type: array
       maxItems: 100
-      example:
-        - GB
-        - US
+      examples:
+        - - GB
+          - US
       description: Restricts the analytics to transactions with merchants in the given countries.
       items:
         type: string
         pattern: ^[A-Z]{2}$
-        example: GB
+        examples:
+          - GB
         description: '**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.'
     AnalyticsSpendingSearchRequest:
       type: object
@@ -23030,7 +22978,8 @@ components:
             - team_member
             - currency
             - spend_program
-          example: merchant_category
+          examples:
+            - merchant_category
           description: The dimension to group spending by.
         filter:
           $ref: '#/components/schemas/AnalyticsSpendingFilter'
@@ -23069,7 +23018,8 @@ components:
           enum:
             - transaction_type
             - currency
-          example: transaction_type
+          examples:
+            - transaction_type
           description: The dimension to group income by.
         filter:
           $ref: '#/components/schemas/AnalyticsIncomeFilter'
@@ -23170,7 +23120,8 @@ components:
             - savings_mmf
             - merchant
             - crypto
-          example: crypto
+          examples:
+            - crypto
     AnalyticsTotalWealthBreakdownSearchRequest:
       type: object
       properties:
@@ -23183,7 +23134,8 @@ components:
           enum:
             - asset_type
             - asset_group
-          example: asset_type
+          examples:
+            - asset_type
           description: |-
             The dimension to group wealth by:
 
@@ -23202,19 +23154,20 @@ components:
         from:
           type: string
           format: date
-          example: '2025-08-01'
+          examples:
+            - '2025-08-01'
           description: The start date of this data point (inclusive). Interpreted in the business's timezone.
         to:
           type: string
           format: date
-          example: '2025-08-02'
+          examples:
+            - '2025-08-02'
           description: The end date of this data point (exclusive). Interpreted in the business's timezone.
         total:
           description: |-
             The total for this data point's interval, i.e. the sum of the transactions in this interval.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
       required:
         - from
         - to
@@ -23228,14 +23181,13 @@ components:
             The total spending for the whole requested period.
             Equals the sum of all data point totals.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         data_points:
           type: array
           description: Data points for the requested aggregation cycle.
           items:
             $ref: '#/components/schemas/AnalyticsTimeSeriesDataPoint'
-            description: '**Array item:** A single data point of the spending time series.'
+            description: A single data point of the spending time series.
       required:
         - total
         - data_points
@@ -23248,14 +23200,13 @@ components:
             The total income for the whole requested period.
             Equals the sum of all data point totals.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         data_points:
           type: array
           description: Data points for the requested aggregation cycle.
           items:
             $ref: '#/components/schemas/AnalyticsTimeSeriesDataPoint'
-            description: '**Array item:** A single data point of the income time series.'
+            description: A single data point of the income time series.
       required:
         - total
         - data_points
@@ -23267,14 +23218,13 @@ components:
           description: |-
             The total wealth of the business.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         data_points:
           type: array
           description: Daily data points over the requested period.
           items:
             $ref: '#/components/schemas/AnalyticsTotalWealthDataPoint'
-            description: '**Array item:** A single data point of the total wealth time series.'
+            description: A single data point of the total wealth time series.
       required:
         - total
         - data_points
@@ -23285,19 +23235,20 @@ components:
         from:
           type: string
           format: date
-          example: '2026-08-01'
+          examples:
+            - '2026-08-01'
           description: The start date of this data point (inclusive). Interpreted in the business's timezone.
         to:
           type: string
           format: date
-          example: '2026-08-02'
+          examples:
+            - '2026-08-02'
           description: The end date of this data point (exclusive). Interpreted in the business's timezone.
         total:
           description: |-
             The total value of the business's assets.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
       required:
         - from
         - to
@@ -23311,7 +23262,7 @@ components:
           description: Data points for the requested aggregation cycle.
           items:
             $ref: '#/components/schemas/AnalyticsTimeSeriesDataPoint'
-            description: '**Array item:** A single data point of the cashflow time series.'
+            description: A single data point of the cashflow time series.
       required:
         - data_points
     AnalyticsCashflowSummary:
@@ -23322,20 +23273,17 @@ components:
           description: |-
             The net cashflow, calculated as income minus spending.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         total_income:
           description: |-
             The total income for the requested period.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         total_spent:
           description: |-
             The total spending for the requested period.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
       required:
         - total
         - total_income
@@ -23348,12 +23296,10 @@ components:
           $ref: '#/components/schemas/AnalyticsCashflowSummary'
         income:
           description: The income time series.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsTimeSeries'
+          $ref: '#/components/schemas/AnalyticsTimeSeries'
         spent:
           description: The spending time series.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsTimeSeries'
+          $ref: '#/components/schemas/AnalyticsTimeSeries'
       required:
         - summary
         - income
@@ -23366,12 +23312,12 @@ components:
           description: |-
             The total amount of the excluded transactions.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         transaction_count:
           type: integer
           minimum: 0
-          example: 2
+          examples:
+            - 2
           description: The number of excluded transactions.
       required:
         - total
@@ -23415,7 +23361,8 @@ components:
             - merchant_category
         name:
           type: string
-          example: software
+          examples:
+            - software
           description: Merchant category display name.
       required:
         - type
@@ -23430,7 +23377,8 @@ components:
         country:
           type: string
           pattern: ^[A-Z]{2}$
-          example: GB
+          examples:
+            - GB
           description: Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
       required:
         - type
@@ -23460,7 +23408,8 @@ components:
             | `brand` | The merchant belongs to a brand. | Amazon |
         name:
           type: string
-          example: Software Ltd
+          examples:
+            - Software Ltd
           description: Display name of the merchant or brand.
       required:
         - type
@@ -23517,7 +23466,8 @@ components:
           description: The spend program UUID.
         name:
           type: string
-          example: Team budget
+          examples:
+            - Team budget
           description: Display name of the spend program.
       required:
         - type
@@ -23556,7 +23506,8 @@ components:
             - default
             - other
             - excluded
-          example: default
+          examples:
+            - default
           description: |-
             The type of this record:
 
@@ -23567,22 +23518,22 @@ components:
             | **`excluded`** | Transactions that a user excluded from analytics. |
         record_info:
           description: The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsSpendingRecordInfo'
+          $ref: '#/components/schemas/AnalyticsSpendingRecordInfo'
         total:
           description: The total of the transactions in this group, in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         percentage:
           type: number
           minimum: 0
           maximum: 100
-          example: 27.4
+          examples:
+            - 27.4
           description: The share of the overall total that this group represents, on a 0-100 scale.
         transaction_count:
           type: integer
           minimum: 0
-          example: 42
+          examples:
+            - 42
           description: The number of transactions in this group.
       required:
         - record_type
@@ -23599,7 +23550,8 @@ components:
             - default
             - other
             - excluded
-          example: default
+          examples:
+            - default
           description: |-
             The type of this record:
 
@@ -23610,22 +23562,22 @@ components:
             | **`excluded`** | Transactions that a user excluded from analytics. |
         record_info:
           description: The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsIncomeRecordInfo'
+          $ref: '#/components/schemas/AnalyticsIncomeRecordInfo'
         total:
           description: The total of the transactions in this group, in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         percentage:
           type: number
           minimum: 0
           maximum: 100
-          example: 27.4
+          examples:
+            - 27.4
           description: The share of the overall total that this group represents, on a 0-100 scale.
         transaction_count:
           type: integer
           minimum: 0
-          example: 42
+          examples:
+            - 42
           description: The number of transactions in this group.
       required:
         - record_type
@@ -23640,21 +23592,19 @@ components:
           description: |-
             The total spending for the whole requested period, across all aggregation groups.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         aggregations:
           type: array
           description: Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.
           items:
             $ref: '#/components/schemas/AnalyticsSpendingAggregationRecord'
-            description: '**Array item:** A single row of the breakdown.'
+            description: A single row of the breakdown.
         next_page_token:
           type: string
           description: An opaque cursor for the next page. Omitted when no further pages exist.
         excluded:
           description: Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsExcludedSummary'
+          $ref: '#/components/schemas/AnalyticsExcludedSummary'
       required:
         - total
         - aggregations
@@ -23666,21 +23616,19 @@ components:
           description: |-
             The total income for the whole requested period, across all aggregation groups.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         aggregations:
           type: array
           description: Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.
           items:
             $ref: '#/components/schemas/AnalyticsIncomeAggregationRecord'
-            description: '**Array item:** A single row of the breakdown.'
+            description: A single row of the breakdown.
         next_page_token:
           type: string
           description: An opaque cursor for the next page. Omitted when no further pages exist.
         excluded:
           description: Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsExcludedSummary'
+          $ref: '#/components/schemas/AnalyticsExcludedSummary'
       required:
         - total
         - aggregations
@@ -23692,7 +23640,8 @@ components:
           type: string
           enum:
             - default
-          example: default
+          examples:
+            - default
           description: |-
             The type of this record.
             Total wealth breakdowns contain only `default` records.
@@ -23712,18 +23661,19 @@ components:
               asset_group: '#/components/schemas/AnalyticsAssetGroupRecordInfo'
         total:
           description: The total value of the assets in this group, in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         percentage:
           type: number
           minimum: 0
           maximum: 100
-          example: 60
+          examples:
+            - 60
           description: The share of the overall total that this group represents, on a 0-100 scale.
         account_count:
           type: integer
           minimum: 0
-          example: 3
+          examples:
+            - 3
           description: The number of accounts included in this group.
       required:
         - record_type
@@ -23739,8 +23689,7 @@ components:
           description: |-
             The total wealth of the business.
             Expressed in the business's base currency.
-          allOf:
-            - $ref: '#/components/schemas/AnalyticsMoney'
+          $ref: '#/components/schemas/AnalyticsMoney'
         aggregations:
           type: array
           description: |-
@@ -23749,7 +23698,7 @@ components:
             Group totals and account counts are combined before percentages are calculated.
           items:
             $ref: '#/components/schemas/AnalyticsTotalWealthAggregationRecord'
-            description: '**Array item:** A single row of the total wealth breakdown.'
+            description: A single row of the total wealth breakdown.
       required:
         - total
         - aggregations
@@ -23784,7 +23733,8 @@ components:
       required: true
       schema:
         type: string
-        example: Bearer sk_rev_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ
+        examples:
+          - Bearer sk_rev_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ
       description: |-
         This parameter authorises requests with your API key, passed as a `Bearer` token in the request header.
         If you haven't migrated to the API key yet, it accepts your access token instead (deprecated).
@@ -23795,7 +23745,8 @@ components:
       required: false
       schema:
         type: string
-        example: '1783616701644'
+        examples:
+          - '1783616701644'
       description: |-
         The current Unix timestamp in **milliseconds**, for example `1783616701644`.
         Required when your API key has signing enabled. Used to prevent replay attacks.
@@ -23806,7 +23757,8 @@ components:
       required: false
       schema:
         type: string
-        example: XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==
+        examples:
+          - XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==
       description: |-
         A Base64-encoded Ed25519 [signature](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) of the request data.
         Required when your API key has signing enabled.
@@ -23963,9 +23915,9 @@ components:
             error_id: 6b084536-8d2f-a9a1-8e4c-9f0d1b2c3d4e
             code: 9002
             message: 'The following scopes are required: [suppliers:write]'
-    UnprocessableEntityAnalyticsNotEnabled:
+    UnprocessableContentAnalyticsNotEnabled:
       description: |-
-        Unprocessable entity
+        Unprocessable content
 
         Returned when the Analytics capability is not enabled for your business.
 
@@ -23981,6 +23933,56 @@ components:
             error_id: 6b0f3e4d-d5f5-a5a0-a129-5f647ed17aab
             code: analytics_not_enabled
             message: Analytics is not enabled for this business
+    UnprocessableContentCounterparty:
+      description: |-
+        Unprocessable content
+
+        Returned, for example, when the Revolut counterparty that you're trying to add using Revtag already exists, or when the counterparty cannot be added.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/Request-Id'
+      content:
+        application/json:
+          schema:
+            required:
+              - error_id
+              - code
+              - message
+            type: object
+            description: The error response for counterparty creation.
+            properties:
+              error_id:
+                type: string
+                description: The ID of the specific error instance. Used for traceability.
+              code:
+                type: integer
+                description: The error code.
+              message:
+                type: string
+                description: The description of the error.
+              params:
+                type: object
+                description: Additional parameters related to the error.
+                properties:
+                  counterparty_id:
+                    type: string
+                    format: uuid
+                    description: The ID of the Revolut counterparty (i.e. internal counterparty) that already exists.
+          examples:
+            counterparty_exists:
+              summary: Counterparty already exists
+              value:
+                error_id: 6b0f1766-266e-a502-a015-e6a868949b8d
+                code: 3012
+                message: This counterparty already exists
+                params:
+                  counterparty_id: 878029d4-5972-4424-ae8c-80fe5f59407b
+            counterparty_cannot_be_added:
+              summary: Counterparty cannot be added
+              value:
+                error_id: 6b0f17bf-f098-a951-a10b-93823b4206c5
+                code: 2101
+                message: Recipient can't be added
     TooManyRequests:
       description: |-
         Too many requests
@@ -24095,11 +24097,13 @@ components:
     cardErrorBadId:
       summary: Invalid ID - the path parameter must be UUID
       value:
+        error_id: 0cf4b3aa-1c1d-4f72-9b7c-5c58f5a3a1e2
         message: 'Invalid path parameter ''id'': expected UUID'
         code: 2101
     cardErrorBadCountryCode:
       summary: Invalid country code (when countries=["GB", "USA"])
       value:
+        error_id: 7e2c9f8b-3a41-4e8d-b6d5-92f1a4c7e0b3
         code: 3000
         message: 'Invalid value for ''countries[1]'': expected a 2-letter ISO country code (e.g. ''US'').'
     cardInvitationMinCreate:
@@ -24623,6 +24627,8 @@ components:
           accounts:
             - f52c6c84-26b9-4e95-bbcf-99ed6523fb51
         - id: b8b56da4-1fde-4320-a8d7-cb7560252f7e
+          accounts:
+            - f52c6c84-26b9-4e95-bbcf-99ed6523fb51
           created_at: '2025-09-15T11:04:11.047305Z'
           updated_at: '2025-09-15T11:04:11.047305Z'
           virtual: false
@@ -25024,6 +25030,8 @@ components:
       summary: Physical card details
       value:
         id: b8b56da4-1fde-4320-a8d7-cb7560252f7e
+        accounts:
+          - f52c6c84-26b9-4e95-bbcf-99ed6523fb51
         created_at: '2025-09-15T11:04:11.047305Z'
         updated_at: '2025-09-15T11:04:11.047305Z'
         virtual: false
@@ -25283,71 +25291,227 @@ components:
         error_id: 6b0f3ed8-91b2-ae8a-afce-efa0811414f8
         code: 1002
         message: The request should be authorized.
+    exchangeReasons:
+      summary: Exchange reasons list
+      value:
+        - code: business_expense_and_claims
+          name: Business expense and claims
+        - code: fees_and_charges
+          name: Fees and charges
+        - code: fund_transfer_and_intracompany_payment
+          name: Fund transfer and intracompany payment
+        - code: gifts_and_donations
+          name: Gifts and donations
+        - code: government_services_and_tax
+          name: Government services and tax
+        - code: insurance
+          name: Insurance
+        - code: inventory
+          name: Inventory
+        - code: investment_dividend_and_interest
+          name: Investment, dividend and interest
+        - code: loan_and_loan_repayment
+          name: Loan and loan repayment
+        - code: marketing
+          name: Marketing
+        - code: payment_for_goods_and_services
+          name: Payment for goods and services
+        - code: payroll
+          name: Payroll
+        - code: refund
+          name: Refund
+        - code: rental_and_property
+          name: Rental and property
+        - code: sales
+          name: Sales
+        - code: service_provider_and_software
+          name: Service provider and software
+        - code: travel_and_transportation
+          name: Travel and transportation
+        - code: utilities
+          name: Utilities
+    payoutLinks:
+      summary: A list of payout links
+      value:
+        - id: d3b02315-044c-471f-ad41-59d9a4e3c538
+          state: active
+          created_at: '2023-07-11T13:53:45.986248Z'
+          updated_at: '2023-07-11T13:53:46.475470Z'
+          counterparty_name: John Brown
+          save_counterparty: false
+          request_id: rev-001
+          expiry_date: '2023-07-16T13:53:46.474777Z'
+          payout_methods:
+            - revolut
+          account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+          amount: 15.6
+          currency: GBP
+          url: https://business.revolut.com/p/DPYtd2BUUwP
+          reference: meal delivery
+        - id: 12dcd8c2-6408-458f-98a9-3f4abc180898
+          state: active
+          created_at: '2023-07-11T13:55:54.834963Z'
+          updated_at: '2023-07-11T13:55:55.082655Z'
+          counterparty_name: John Smith
+          save_counterparty: true
+          request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
+          expiry_date: '2023-07-16T13:55:55.082280Z'
+          payout_methods:
+            - revolut
+            - bank_account
+            - card
+          account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+          amount: 105.6
+          currency: GBP
+          url: https://business.revolut.com/p/uSJVAd5SnP1
+          reference: Rent
+          transfer_reason_code: property_rental
+        - id: b7e3f2a1-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+          state: cancelled
+          created_at: '2023-07-11T13:55:54.834963Z'
+          updated_at: '2023-07-11T15:01:20.236508Z'
+          counterparty_name: John Doe
+          save_counterparty: false
+          request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd2
+          expiry_date: '2023-07-16T13:55:55.082280Z'
+          payout_methods:
+            - revolut
+            - bank_account
+          account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+          amount: 105.6
+          currency: GBP
+          reference: Rent
+        - id: 8e32b08a-e012-4530-bd15-c4e9ebde953d
+          state: processed
+          created_at: '2024-01-11T14:02:53.472318Z'
+          updated_at: '2024-01-11T14:05:02.962886Z'
+          counterparty_name: Jane Doe
+          save_counterparty: true
+          request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM
+          expiry_date: '2024-01-16T14:02:53.717626Z'
+          payout_methods:
+            - revolut
+          account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+          amount: 5.6
+          currency: GBP
+          counterparty_id: 2ef4618a-f258-4ac5-a846-ca6e089214f6
+          transaction_id: 64ad618e-655a-a925-8425-2284c03f6c08
+          reference: Bus ticket
+          transfer_reason_code: travel
     payoutLinkActive:
-      id: 12dcd8c2-6408-458f-98a9-3f4abc180898
-      state: active
-      created_at: '2023-07-11T13:55:54.834963Z'
-      updated_at: '2023-07-11T13:55:55.082655Z'
-      counterparty_name: John Smith
-      request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
-      expiry_date: '2023-07-18T13:55:55.082280Z'
-      payout_methods:
-        - revolut
-        - bank_account
-        - card
-      account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-      amount: 105.6
-      currency: GBP
-      url: https://business.revolut.com/p/uSJVAd5SnP1
-      reference: Rent
-      transfer_reason_code: property_rental
-    payoutLinkProcessed:
-      id: 8e32b08a-e012-4530-bd15-c4e9ebde953d
-      state: processed
-      created_at: '2024-01-11T14:02:53.472318Z'
-      updated_at: '2024-01-11T14:05:02.962886Z'
-      counterparty_name: Jane Doe
-      request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM
-      expiry_date: '2023-07-18T14:02:53.717626Z'
-      payout_methods:
-        - revolut
-      account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-      amount: 5.6
-      currency: GBP
-      counterparty_id: 2ef4618a-f258-4ac5-a846-ca6e089214f6
-      transaction_id: 64ad618e-655a-a925-8425-2284c03f6c08
-      reference: Bus ticket
-      transfer_reason_code: travel
+      summary: Active payout link
+      value:
+        id: 12dcd8c2-6408-458f-98a9-3f4abc180898
+        state: active
+        created_at: '2023-07-11T13:55:54.834963Z'
+        updated_at: '2023-07-11T13:55:55.082655Z'
+        counterparty_name: John Smith
+        save_counterparty: true
+        request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
+        expiry_date: '2023-07-16T13:55:55.082280Z'
+        payout_methods:
+          - revolut
+          - bank_account
+          - card
+        account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+        amount: 105.6
+        currency: GBP
+        url: https://business.revolut.com/p/uSJVAd5SnP1
+        reference: Rent
+        transfer_reason_code: property_rental
     payoutLinkCancelled:
-      id: 12dcd8c2-6408-458f-98a9-3f4abc180898
-      state: cancelled
-      created_at: '2023-07-11T13:55:54.834963Z'
-      updated_at: '2023-07-11T15:01:20.236508Z'
-      counterparty_name: John Doe
-      request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
-      expiry_date: '2023-07-18T13:55:55.082280Z'
-      payout_methods:
-        - revolut
-        - bank_account
-      account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
-      amount: 105.6
-      currency: GBP
-      reference: Rent
-      transfer_reason_code: property_rental
+      summary: Cancelled payout link
+      value:
+        id: b7e3f2a1-4c5d-4e6f-8a9b-0c1d2e3f4a5b
+        state: cancelled
+        created_at: '2023-07-11T13:55:54.834963Z'
+        updated_at: '2023-07-11T15:01:20.236508Z'
+        counterparty_name: John Doe
+        save_counterparty: false
+        request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd2
+        expiry_date: '2023-07-16T13:55:55.082280Z'
+        payout_methods:
+          - revolut
+          - bank_account
+        account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+        amount: 105.6
+        currency: GBP
+        reference: Rent
+        transfer_reason_code: property_rental
+    payoutLinkCreate:
+      summary: Payout link to create
+      value:
+        counterparty_name: John Smith
+        save_counterparty: true
+        request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dd1
+        account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+        amount: 105.6
+        currency: GBP
+        reference: Rent
+        payout_methods:
+          - revolut
+          - bank_account
+          - card
+        expiry_period: P5D
+        transfer_reason_code: property_rental
+    payoutLinkProcessed:
+      summary: Processed payout link
+      value:
+        id: 8e32b08a-e012-4530-bd15-c4e9ebde953d
+        state: processed
+        created_at: '2024-01-11T14:02:53.472318Z'
+        updated_at: '2024-01-11T14:05:02.962886Z'
+        counterparty_name: Jane Doe
+        save_counterparty: true
+        request_id: 5a7fcb46-4be4-47d4-a56f-27a2e5b78dMM
+        expiry_date: '2024-01-16T14:02:53.717626Z'
+        payout_methods:
+          - revolut
+        account_id: 85f515e4-588f-4496-a6a5-a7615a193e6b
+        amount: 5.6
+        currency: GBP
+        counterparty_id: 2ef4618a-f258-4ac5-a846-ca6e089214f6
+        transaction_id: 64ad618e-655a-a925-8425-2284c03f6c08
+        reference: Bus ticket
+        transfer_reason_code: travel
+    webhookV2BasicSelectedEventsRequest:
+      summary: Subscription to selected webhook events
+      value:
+        url: https://www.example.com
+        events:
+          - TransactionCreated
+          - PayoutLinkCreated
     webhookV2BasicSelectedEvents:
-      id: c6db947e-e9ce-41c2-b445-02e6eb741d21
-      url: https://www.example.com
-      events:
-        - TransactionCreated
-        - PayoutLinkCreated
-    webhookV2BasicAllEvents:
-      id: 9f9919a2-932d-498f-a088-3a01b9080c4a
-      url: https://www.revolut.com
-      events:
-        - TransactionCreated
-        - TransactionStateChanged
-        - PayoutLinkCreated
-        - PayoutLinkStateChanged
+      summary: Subscription to selected webhook events
+      value:
+        id: c6db947e-e9ce-41c2-b445-02e6eb741d21
+        url: https://www.example.com
+        events:
+          - TransactionCreated
+          - PayoutLinkCreated
+    webhookV2SelectedEvents:
+      summary: Subscription to selected webhook events
+      value:
+        id: c6db947e-e9ce-41c2-b445-02e6eb741d21
+        url: https://www.example.com
+        events:
+          - TransactionCreated
+          - PayoutLinkCreated
+        signing_secret: wsk_4jETWMz1g1b37gCONjNp84t2KSSIT7dK
+    webhookV2EventsList:
+      value:
+        - id: c6db947e-e9ce-41c2-b445-02e6eb741d21
+          url: https://www.example.com
+          events:
+            - TransactionCreated
+            - PayoutLinkCreated
+        - id: 9f9919a2-932d-498f-a088-3a01b9080c4a
+          url: https://www.revolut.com
+          events:
+            - TransactionCreated
+            - TransactionStateChanged
+            - PayoutLinkCreated
+            - PayoutLinkStateChanged
 tags:
   - name: Accounting
     description: |-

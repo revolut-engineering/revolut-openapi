@@ -1080,7 +1080,7 @@ paths:
         This endpoint is part of a new API, pay attention to the different endpoint URL. 
         :::
 
-        For more information about how to save and charge payment methods, see: [Charge a customer's saved payment method](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/charge-saved-payment-method).
+        For more information about how to save and charge payment methods, see: [Introduction to saved payment methods](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/introduction).
 
         The following table shows who can initiate payments on saved payment methods (`initiator` parameter), depending on if the payment method was saved for the customer or the merchant (`savedPaymentMethodFor` parameter):
 
@@ -1281,9 +1281,9 @@ paths:
         This endpoint is part of a new API, pay attention to the different endpoint URL.
         :::
 
-        Use this endpoint to retrieve payment details for saved payment methods to make merchant and customer initiated transactions. For more information, see: 
-          - [Speed up customer checkout by using saved card details](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/checkout-with-saved-card)
-          - [Manage subscriptions](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/subscription-management)
+        Use this endpoint to retrieve payment details for saved payment methods to make merchant and customer initiated transactions. For more information, see:
+          - [Speed up customer checkout by using saved card details](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/customer-initiated-payments)
+          - [Manage subscriptions](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/merchant-initiated-payments)
       responses:
         '200':
           description: List of payments
@@ -1424,7 +1424,7 @@ paths:
           - [ ] Have a customer object with `email` and assign it to the order by providing `customer.id`
           - [ ] Create a new customer with, at least, `customer.email` during [order creation](https://developer.revolut.com/docs/api/merchant/2024-09-01#create-order)
 
-        For more information, see: [Charge a customer's saved payment method](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/charge-saved-payment-method).
+        For more information, see: [Customer-initiated payments](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/customer-initiated-payments).
 
         <details>
         <summary>AFT processing requirements</summary>
@@ -1869,7 +1869,7 @@ paths:
 
         For more information, see:
         - [Pay for an order](https://developer.revolut.com/docs/api/merchant/2024-09-01#pay-order)
-        - [Charge a customer's saved payment method](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/charge-saved-payment-method)
+        - [Merchant-initiated payments](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/merchant-initiated-payments)
         :::
       requestBody:
         content:
@@ -2467,8 +2467,8 @@ paths:
         Retrieve information about a specific payment, based on the payment's ID.
 
         Use this endpoint to track a payment's lifecycle, for example:
-          - When you develop a [1-click checkout process](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/checkout-with-saved-card)
-          - When you build a [subscription management system](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/subscription-management)
+          - When you develop a [1-click checkout process](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/customer-initiated-payments)
+          - When you build a [subscription management system](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/merchant-initiated-payments)
       responses:
         '200':
           description: Payment details
@@ -10051,8 +10051,8 @@ components:
       discriminator:
         propertyName: subtype
         mapping:
-          revolut_pay_account: '#/components/schemas/Revolut-Pay-Account-Legacy'
-          revolut_pay_card: '#/components/schemas/Revolut-Pay-Card-Legacy'
+          revolut_account: '#/components/schemas/Revolut-Pay-Account-Legacy'
+          card: '#/components/schemas/Revolut-Pay-Card-Legacy'
       oneOf:
         - $ref: '#/components/schemas/Revolut-Pay-Account-Legacy'
         - $ref: '#/components/schemas/Revolut-Pay-Card-Legacy'
@@ -17856,7 +17856,7 @@ tags:
 
       A `Customer` object can be created using the [Create a customer](https://developer.revolut.com/docs/api/merchant/2025-10-16#create-customer) endpoint and you can then retrieve, update and delete a customer using its `id`. `Customer` objects enable you to track multiple transactions in your system associated with the same customer in the Merchant API.
 
-      You can save and store payment methods of a customer in the `payment_method` object, for more information, see: [Charge a customer's saved payment method](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/charge-saved-payment-method). A merchant can store the details of the payment securely and group transactions from the same payment method in their system. 
+      You can save and store payment methods of a customer in the `payment_method` object, for more information, see: [Introduction to saved payment methods](https://developer.revolut.com/docs/guides/merchant/optimise-checkout/save-payment-methods/introduction). A merchant can store the details of the payment securely and group transactions from the same payment method in their system.
 
       A payment method is unique for each customer. For example, if the same card is used for a transaction by two different customers, two payment method objects are created linked to each customer.
 
