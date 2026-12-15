@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.1.2",
   "info": {
     "title": "Open Banking API",
     "description": "The Revolut Open Banking API is the gateway for third-party providers to interact with Revolut customers and products.\n\n:::tip[Before you get started]\nTo learn more about the Open Banking API and its features, check the [**user guides**](https://developer.revolut.com/docs/guides/build-banking-apps/introduction-to-the-open-banking-api/introduction).\n\nYou can reach them at any time from the main navigation bar **→ Guides → Open Banking**.\n:::\n\nYou can take advantage of the Open Banking API to build your banking applications if you are a [regulated third party provider](https://developer.revolut.com/docs/guides/build-banking-apps/introduction-to-the-open-banking-api/who-can-access-the-api#regulated-third-party-providers-under-psd2) that wants to get account and transaction information of Revolut customers and initiate different types of payments.\n\nAs such, you can use the Open Banking API to leverage the following features:\n- [Account management](https://developer.revolut.com/docs/api/open-banking#tag-accounts)\n- [Transaction management](https://developer.revolut.com/docs/api/open-banking#tag-transactions)\n- Payment management:\n  - Domestic: [Domestic payments](https://developer.revolut.com/docs/api/open-banking#tag-domestic-payment), [Domestic scheduled payments](https://developer.revolut.com/docs/api/open-banking#tag-domestic-scheduled-payment), [Domestic standing orders](https://developer.revolut.com/docs/api/open-banking#tag-domestic-standing-order)\n  - International: [International payments](https://developer.revolut.com/docs/api/open-banking#tag-international-payment), [International scheduled payments](https://developer.revolut.com/docs/api/open-banking#tag-international-scheduled-payment), [International standing orders](https://developer.revolut.com/docs/api/open-banking#tag-international-standing-order)\n  - Other: [Draft payments](https://developer.revolut.com/docs/api/open-banking#tag-draft-payment), [File payments](https://developer.revolut.com/docs/api/open-banking#tag-file-payment)\n- [Application management](https://developer.revolut.com/docs/api/open-banking#tag-applications)\n\nBrowse the menu on the left to see the reference for the specific endpoints and operations of this API.\nYou can also go to [Updates](https://developer.revolut.com/blog) to learn about upcoming changes and other news related to the Open Banking API.\n\n### Test the Open Banking API\n\nYou can test the Open Banking API in Postman by forking this collection:\n\n[![View in Postman](https://run.pstmn.io/button.svg)](https://www.postman.com/revolut-api/workspace/revolut-developers/overview)\n\n## Get Access token\n\n### Certificates\n\nYou must use a transport certificate and its private key in order to request an access token.\n\n- For Sandbox testing, you can use the `transport.pem` certificate file which you obtained in [Convert certificates](https://developer.revolut.com/docs/guides/build-banking-apps/get-started/prepare-sandbox-environment#convert-certificates) together with the private key generated in step [Generate a CSR](https://developer.revolut.com/docs/guides/build-banking-apps/get-started/prepare-sandbox-environment#generate-a-csr).\n\n- For Production, you will need to use a valid OBIE or eIDAS transport certificate from a regulated Certificate Authority, and its corresponding private key.\n\n:::note\nRevolut Open Banking API servers use certificates issued by Open Banking Limited.\n\nYou can find the root and issuing certificates [here](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/23494678/Certificates+and+Software+Statements) if you need to add them to your truststore.\n:::\n\n### Headers\n\n- `Content-Type: application/x-www-form-urlencoded`\n\n### Parameters\n\n- `grant_type`: Must be set to `client_credentials` to get the access token.\n- `scope`: Must be set to `accounts`.\n\n### Example\n\n:::note\nThe parameters `-k` or `--insecure` are not necessary if you added Open Banking Root and Issuing certificates to your truststore.\n:::\n\n**For production:**\n\n```shell\ncurl -k --cert transport.pem --key private.key \\\n--location -X POST 'https://oba-auth.revolut.com/token' \\\n--header 'Content-Type: application/x-www-form-urlencoded' \\\n-d 'grant_type=client_credentials' \\\n-d 'scope=accounts' \\\n```\n\n**For sandbox:**\n\n```shell\ncurl -k --cert transport.pem --key private.key \\\n--location -X POST 'https://sandbox-oba-auth.revolut.com/token' \\\n--header 'Content-Type: application/x-www-form-urlencoded' \\\n-d 'grant_type=client_credentials' \\\n-d 'scope=accounts' \\\n```\n\n## Response\n\nThe response contains the following JSON object:\n\n```json\n{\n    \"access_token\":\"<access token>\",\n    \"token_type\":\"Bearer\",\n    \"expires_in\":2399\n}\n```\n\n**What's next**\n\nUse this access token as the authentication bearer for all subsequent requests to the API, as described in the [Tutorials](https://developer.revolut.com/docs/guides/build-banking-apps/tutorials/get-account-and-transaction-information) section.\nWhen your certificate expires, repeat the steps above to create a new one.",
@@ -1720,12 +1720,12 @@
                         "Frequency": "EvryDay",
                         "Reference": "Reference1234",
                         "FirstPaymentAmount": {
-                          "Amount": 3.48,
+                          "Amount": "3.48",
                           "Currency": "GBP"
                         },
-                        "FirstPaymentDateTime": "2023-09-24T00:00",
+                        "FirstPaymentDateTime": "2023-09-24T00:00:00Z",
                         "NextPaymentAmount": {
-                          "Amount": 3.48,
+                          "Amount": "3.48",
                           "Currency": "GBP"
                         },
                         "StandingOrderStatusCode": "Active",
@@ -3339,6 +3339,11 @@
                             "SchemeName": "UK.OBIE.SortCodeAccountNumber",
                             "Identification": "11223321325698"
                           },
+                          "DebtorAccount": {
+                            "SchemeName": "UK.OBIE.IBAN",
+                            "Identification": "GB95REVO00997053872360",
+                            "Name": "John Doe"
+                          },
                           "InstructedAmount": {
                             "Amount": "10.0",
                             "Currency": "GBP"
@@ -3371,6 +3376,11 @@
                             "Name": "Receiver Co.",
                             "SchemeName": "UK.OBIE.SortCodeAccountNumber",
                             "Identification": "11223321325698"
+                          },
+                          "DebtorAccount": {
+                            "SchemeName": "UK.OBIE.IBAN",
+                            "Identification": "GB95REVO00997053872360",
+                            "Name": "John Doe"
                           },
                           "InstructedAmount": {
                             "Amount": "10.0",
@@ -5875,7 +5885,7 @@
               "application/json": {
                 "schema": {
                   "description": "An empty JSON object (`{}`) is returned.",
-                  "$ref": "#/components/schemas/EmptyBody"
+                  "type": "object"
                 },
                 "example": {}
               }
@@ -7528,6 +7538,11 @@
                             "SchemeName": "UK.OBIE.SortCodeAccountNumber",
                             "Identification": "11223321325698"
                           },
+                          "DebtorAccount": {
+                            "SchemeName": "UK.OBIE.IBAN",
+                            "Identification": "GB95REVO00997053872360",
+                            "Name": "John Doe"
+                          },
                           "InstructedAmount": {
                             "Amount": "10.0",
                             "Currency": "GBP"
@@ -7558,6 +7573,11 @@
                             "Name": "Receiver Co.",
                             "SchemeName": "UK.OBIE.SortCodeAccountNumber",
                             "Identification": "11223321325698"
+                          },
+                          "DebtorAccount": {
+                            "SchemeName": "UK.OBIE.IBAN",
+                            "Identification": "GB95REVO00997053872360",
+                            "Name": "John Doe"
                           },
                           "InstructedAmount": {
                             "Amount": "10.0",
@@ -9941,7 +9961,7 @@
                 "example": {
                   "Items": [
                     {
-                      "Id": "27d92ade-xxxx-438c-xxxx-06d63a411d67",
+                      "Id": "27d92ade-4444-4444-9444-06d63a411d67",
                       "CreatedAt": "2022-09-29T12:24:31.985323Z",
                       "Status": "Awaiting"
                     }
@@ -10014,7 +10034,7 @@
             "description": "The date and time when the draft payment is executed.\n\n:::note\nAny draft payment in the CSV file is created as a scheduled payment.\n:::",
             "schema": {
               "type": "string",
-              "format": "YYYY-MM-DD"
+              "format": "date"
             }
           },
           {
@@ -10032,7 +10052,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "UUID"
+              "format": "uuid"
             }
           }
         ],
@@ -10075,7 +10095,7 @@
                   "$ref": "#/components/schemas/DraftPaymentResponse"
                 },
                 "example": {
-                  "DraftPaymentId": "27d92ade-xxxx-438c-xxxx-06d63a411d67",
+                  "DraftPaymentId": "27d92ade-4444-4444-9444-06d63a411d67",
                   "Status": "Awaiting",
                   "Transfers": [
                     {
@@ -10180,7 +10200,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "UUID"
+              "format": "uuid"
             }
           },
           {
@@ -10190,7 +10210,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "UUID"
+              "format": "uuid"
             }
           }
         ],
@@ -10289,7 +10309,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "UUID"
+              "format": "uuid"
             }
           }
         ],
@@ -10302,7 +10322,7 @@
                   "$ref": "#/components/schemas/DraftPaymentResponse"
                 },
                 "example": {
-                  "DraftPaymentId": "27d92ade-xxxx-438c-xxxx-06d63a411d67",
+                  "DraftPaymentId": "27d92ade-4444-4444-9444-06d63a411d67",
                   "Status": "Awaiting",
                   "Transfers": [
                     {
@@ -10394,7 +10414,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "UUID"
+              "format": "uuid"
             }
           }
         ],
@@ -10493,7 +10513,7 @@
                 "Id": {
                   "type": "string",
                   "description": "The ID of the draft payment.",
-                  "format": "UUID"
+                  "format": "uuid"
                 },
                 "CreatedAt": {
                   "type": "string",
@@ -10506,7 +10526,7 @@
                 "RequestedExecutionDate": {
                   "type": "string",
                   "description": "The execution date the draft payment is requested.",
-                  "format": "YYYY-MM-DD"
+                  "format": "date"
                 },
                 "Title": {
                   "type": "string",
@@ -10592,7 +10612,7 @@
           "RequestedExecutionDate": {
             "type": "string",
             "description": "The execution date the draft payment is requested.",
-            "format": "YYYY-MM-DD"
+            "format": "date"
           },
           "Status": {
             "$ref": "#/components/schemas/DraftPaymentStatus"
@@ -10618,11 +10638,6 @@
         "items": {
           "$ref": "#/components/schemas/DraftPaymentTransfer"
         }
-      },
-      "EmptyBody": {
-        "description": "An empty JSON object (`{}`).",
-        "type": "object",
-        "nullable": true
       },
       "Error": {
         "required": [
@@ -11286,14 +11301,14 @@
             "type": "string",
             "description": "The signing algorithm used to sign the `id_token` JWTs. Currently, only `PS256` is supported.",
             "enum": [
-              "tls_client_auth"
+              "PS256"
             ]
           },
           "request_object_signing_alg": {
             "type": "string",
             "description": "The signing algorithm used to sign request objects. Currently, only `PS256` is supported.",
             "enum": [
-              "tls_client_auth"
+              "PS256"
             ]
           },
           "redirect_uris": {
@@ -11316,7 +11331,9 @@
           "scope": {
             "type": "string",
             "description": "List of scopes that the [TPP](https://developer.revolut.com/docs/guides/build-banking-apps/glossary) has access to, provided as a **space-separated string**.\nFor example, `\"openid accounts payments\"`.\nPossible scopes to list: `openid`, `accounts`, `payments`, `fundsconfirmation`.",
-            "example": "openid payments"
+            "examples": [
+              "openid payments"
+            ]
           }
         }
       },
@@ -11669,13 +11686,17 @@
           "BookingDateTime": {
             "type": "string",
             "description": "The date and time when the transaction entry is created in Revolut's systems.\nRepresented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format including timezone.            \n\n:::note[Offline transactions]\nFor offline transactions, this value reflects when the transaction is recorded by Revolut, not when the transaction was originally initiated.\nThe original transaction date is available in `SupplementaryData.StartedDate`.\n:::",
-            "example": "2017-04-05T10:43:07.758260Z",
+            "examples": [
+              "2017-04-05T10:43:07.758260Z"
+            ],
             "format": "date-time"
           },
           "ValueDateTime": {
             "type": "string",
             "description": "The date and time when the transaction is completed.\nReturned only for transactions with `Status=Booked`.\n\nRepresented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format including timezone.",
-            "example": "2017-04-05T10:43:07.758260Z",
+            "examples": [
+              "2017-04-05T10:43:07.758260Z"
+            ],
             "format": "date-time"
           },
           "Amount": {
@@ -11747,7 +11768,9 @@
                     "readOnly": true,
                     "type": "string",
                     "format": "date-time",
-                    "example": "2017-04-05T10:43:07.275221Z",
+                    "examples": [
+                      "2017-04-05T10:43:07.275221Z"
+                    ],
                     "description": "The date and time the transaction started in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nReturned if it is different from `BookingDateTime`.\n\nFor example, if the transaction was an offline card transaction made during a flight and would be booked at a later time or date, this field indicates the actual date and time the transaction took place, as provided by the merchant."
                   }
                 }
@@ -11891,7 +11914,9 @@
           "US.RoutingNumberAccountNumber",
           "US.BranchCodeAccountNumber"
         ],
-        "example": "UK.OBIE.IBAN"
+        "examples": [
+          "UK.OBIE.IBAN"
+        ]
       },
       "OBRevolutAccountIdentificationCode": {
         "type": "string",
@@ -11903,7 +11928,9 @@
           "US.BranchCodeAccountNumber",
           "UK.Revolut.InternalAccountId"
         ],
-        "example": "UK.OBIE.IBAN"
+        "examples": [
+          "UK.OBIE.IBAN"
+        ]
       },
       "OBError1": {
         "required": [
@@ -14522,7 +14549,9 @@
       "OBExternalFileType1Code": {
         "type": "string",
         "description": "The payment file type.",
-        "example": "text/csv"
+        "examples": [
+          "text/csv"
+        ]
       },
       "OBBranchAndFinancialInstitutionIdentification6": {
         "type": "object",
@@ -14597,7 +14626,9 @@
         "schema": {
           "type": "string",
           "format": "date-time",
-          "example": "2025-10-09T00:00:00Z"
+          "examples": [
+            "2025-10-09T00:00:00Z"
+          ]
         }
       },
       "FromBookingDateTimeParam": {
@@ -14607,7 +14638,9 @@
         "schema": {
           "type": "string",
           "format": "date-time",
-          "example": "2025-10-09T00:00:00Z"
+          "examples": [
+            "2025-10-09T00:00:00Z"
+          ]
         }
       },
       "ToBookingDateTimeParam": {
@@ -14617,7 +14650,9 @@
         "schema": {
           "type": "string",
           "format": "date-time",
-          "example": "2026-02-13T00:00:00Z"
+          "examples": [
+            "2026-02-13T00:00:00Z"
+          ]
         }
       },
       "x-fapi-financial-id-Param": {
