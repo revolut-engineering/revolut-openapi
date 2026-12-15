@@ -18400,11 +18400,16 @@ components:
         - `Revolut-Api-Timestamp`: the current Unix timestamp in **milliseconds**, for example `1783616701644`. Used to prevent replay attacks.
         - `Revolut-Api-Signature`: a Base64-encoded Ed25519 [signature](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) of the request data.
 
+        If the API key doesn't have signing keys, these two headers must be skipped.
+        See [Signing requirements: When not to sign](https://developer.revolut.com/docs/guides/api-console/signing-requirements#when-not-to-sign).
+
         The scopes required by each endpoint correspond to the **Products and permissions** you select for your API key in the [API Console](https://developer.revolut.com/docs/guides/api-console/introduction).
         A key can only access the resources covered by its permissions — see the API Console documentation: [Create an API key](https://developer.revolut.com/docs/guides/api-console/create-key#2-select-products-and-permissions), [Manage API key settings](https://developer.revolut.com/docs/guides/api-console/manage-key-permissions#update-product-permissions), and [Signing requirements](https://developer.revolut.com/docs/guides/api-console/signing-requirements).
 
         :::info
         To create an API key, configure signing, and make your first authenticated request, see the [API Console guides](https://developer.revolut.com/docs/guides/api-console/introduction).
+
+        To learn how to make test requests, see [Test your integration with Revolut Sandbox](https://developer.revolut.com/docs/guides/api-console/test-with-sandbox).
         :::
     AccessToken:
       type: http
@@ -24850,7 +24855,8 @@ components:
           - '1783616701644'
       description: |-
         The current Unix timestamp in **milliseconds**, for example `1783616701644`.
-        Required when your API key has signing enabled. Used to prevent replay attacks.
+        Required when your API key has signing enabled; must be skipped otherwise.
+        Used to prevent replay attacks.
         For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
     Revolut-Api-Signature:
       in: header
@@ -24862,7 +24868,7 @@ components:
           - XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==
       description: |-
         A Base64-encoded Ed25519 [signature](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) of the request data.
-        Required when your API key has signing enabled.
+        Required when your API key has signing enabled; must be skipped otherwise.
         For more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).
     Idempotency-Key:
       name: Idempotency-Key
