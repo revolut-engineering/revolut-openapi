@@ -3,7 +3,7 @@
   "info": {
     "version": "1.0",
     "title": "Business API",
-    "description": "As a Revolut Business customer with a Business Account, you can use the Business API to automate your own business processes.\nSave time, reduce your costs, and avoid errors by using the Business API. \n\n:::tip[Before you get started]\nTo learn more about the Business API and its features, check the [**user guides**](https://developer.revolut.com/docs/guides/manage-accounts/introduction).\n\nYou can reach them at any time from the main navigation bar **→ Guides → Business**.\n:::\n\nYou can view accounts, manage counterparties, make payments or currency exchanges without manual effort in the Web UI:\n\n- Accounting: [Account management](https://developer.revolut.com/docs/api/business#get-account), [Accounting settings](https://developer.revolut.com/docs/api/business#tag-accounting), [Suppliers](https://developer.revolut.com/docs/api/business#tag-suppliers), [Expense management](https://developer.revolut.com/docs/api/business#get-expense), [Transactions](https://developer.revolut.com/docs/api/business#get-transactions) \n- Payments: \n  - [Counterparty management](https://developer.revolut.com/docs/api/business#get-counterparties)\n  - Payment management: [Payment drafts](https://developer.revolut.com/docs/api/business#delete-payment-draft), [Payout links](https://developer.revolut.com/docs/api/business#get-payout-link), [Transfers](https://developer.revolut.com/docs/api/business#tag-transfers)\n  - [Foreign exchange](https://developer.revolut.com/docs/api/business#tag-foreign-exchange)\n- Business team: [Card management](https://developer.revolut.com/docs/api/business#delete-card), [Card invitation management](https://developer.revolut.com/docs/api/business#update-card-invitation), [Team member management](https://developer.revolut.com/docs/api/business#delete-team-member)\n- Developer tools: [Sandbox simulations](https://developer.revolut.com/docs/api/business#tag-simulations), [Webhook management](https://developer.revolut.com/docs/api/business#tag-webhooks-v2)\n\nTo see the reference for the specific endpoints and operations of this API, browse the menu on the left.\n\n### Test the Business API\n\nYou can test the Business API in Postman by forking this collection:\n\n[![View in Postman](https://run.pstmn.io/button.svg)](https://www.postman.com/revolut-api/workspace/revolut-developers/overview)",
+    "description": "As a Revolut Business customer with a Business Account, you can use the Business API to automate your own business processes.\nSave time, reduce your costs, and avoid errors by using the Business API. \n\n:::tip[Before you get started]\nTo learn more about the Business API and its features, check the [**user guides**](https://developer.revolut.com/docs/guides/manage-accounts/introduction).\n\nYou can reach them at any time from the main navigation bar **→ Guides → Business**.\n:::\n\nYou can view accounts, manage counterparties, make payments or currency exchanges without manual effort in the Web UI:\n\n- Accounting: [Account management](https://developer.revolut.com/docs/api/business#get-account), [Accounting settings](https://developer.revolut.com/docs/api/business#tag-accounting), [Suppliers](https://developer.revolut.com/docs/api/business#tag-suppliers), [Expense management](https://developer.revolut.com/docs/api/business#get-expense), [Transactions](https://developer.revolut.com/docs/api/business#get-transactions), [Statements](https://developer.revolut.com/docs/api/business#tag-statements)\n- Payments: \n  - [Counterparty management](https://developer.revolut.com/docs/api/business#get-counterparties)\n  - Payment management: [Payment drafts](https://developer.revolut.com/docs/api/business#delete-payment-draft), [Payout links](https://developer.revolut.com/docs/api/business#get-payout-link), [Transfers](https://developer.revolut.com/docs/api/business#tag-transfers)\n  - [Foreign exchange](https://developer.revolut.com/docs/api/business#tag-foreign-exchange)\n- Business team: [Card management](https://developer.revolut.com/docs/api/business#delete-card), [Card invitation management](https://developer.revolut.com/docs/api/business#update-card-invitation), [Team member management](https://developer.revolut.com/docs/api/business#delete-team-member)\n- Developer tools: [Sandbox simulations](https://developer.revolut.com/docs/api/business#tag-simulations), [Webhook management](https://developer.revolut.com/docs/api/business#tag-webhooks-v2)\n\nTo see the reference for the specific endpoints and operations of this API, browse the menu on the left.\n\n### Test the Business API\n\nYou can test the Business API in Postman by forking this collection:\n\n[![View in Postman](https://run.pstmn.io/button.svg)](https://www.postman.com/revolut-api/workspace/revolut-developers/overview)",
     "contact": {}
   },
   "servers": [
@@ -5274,6 +5274,1086 @@
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableContentAnalyticsNotEnabled"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsV2"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedErrorV2"
+          }
+        }
+      }
+    },
+    "/statements/transactions": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "post": {
+        "summary": "Create a transactions statement",
+        "operationId": "createTransactionsStatement",
+        "description": "Request a transaction statement covering the transactions of the business for the requested period.\nThe transactions can be filtered using the `filter` request body parameter.\n\nStatement generation is asynchronous: the response returns a `pending` statement, and the file becomes available for download once the statement is `completed`.\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Statements** | Statements | Write | `statements:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "WRITE"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "statements:write"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "validation_error",
+              "description": "A required field is missing, or a value is malformed or not supported."
+            },
+            {
+              "code": "bad_request",
+              "description": "The request could not be processed."
+            },
+            {
+              "code": "operation_not_supported",
+              "description": "The statement type or the requested period is not supported for your business."
+            }
+          ],
+          "403": [
+            {
+              "code": "forbidden",
+              "description": "The API key lacks the required scope, or the referenced resources are not accessible to you."
+            }
+          ],
+          "404": [
+            {
+              "code": "not_found",
+              "description": "A resource referenced in the request does not exist or is not accessible to you."
+            }
+          ],
+          "409": [
+            {
+              "code": "conflict",
+              "description": "The `Idempotency-Key` was already used with a different request. Resend the original payload, or use a new key if you are intentionally requesting a different statement."
+            },
+            {
+              "code": "idempotency_key_processing",
+              "description": "A request with the same `Idempotency-Key` is still processing. Wait for the time indicated in the `Retry-After` header, then retry the same payload with the same key."
+            }
+          ],
+          "422": [
+            {
+              "code": "bad_state",
+              "description": "Too many statements are already being generated. Wait for the ongoing statements to finish before requesting new ones."
+            }
+          ],
+          "429": [
+            {
+              "code": "rate_limit_exceeded",
+              "description": "The request rate limit has been exceeded. Retry using the same `Idempotency-Key`."
+            }
+          ]
+        },
+        "tags": [
+          "Statements"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionsStatementRequest"
+              },
+              "examples": {
+                "simple": {
+                  "summary": "Transactions statement for September 2026",
+                  "value": {
+                    "from": "2026-09-01",
+                    "to": "2026-10-01",
+                    "format": "pdf"
+                  }
+                },
+                "filtered": {
+                  "summary": "Outgoing EUR transactions of 100.00 or more",
+                  "value": {
+                    "from": "2026-09-01",
+                    "to": "2026-10-01",
+                    "format": "csv",
+                    "external_action_id": "monthly-close-2026-09",
+                    "filter": {
+                      "currency": [
+                        "EUR"
+                      ],
+                      "direction": "out",
+                      "amount_gte": "100.00"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Statement generation request accepted",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              },
+              "Retry-After": {
+                "description": "Time in seconds before the client should retry.",
+                "schema": {
+                  "type": "integer",
+                  "example": 5
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatementCreationResponse"
+                },
+                "examples": {
+                  "simple": {
+                    "summary": "Statement accepted for generation",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "status": "pending",
+                      "message": "Statement generation is in progress. Check the status with the statement ID.",
+                      "format": "pdf",
+                      "created_at": "2026-10-06T10:12:44Z"
+                    }
+                  },
+                  "filtered": {
+                    "summary": "Filtered statement accepted for generation",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "external_action_id": "monthly-close-2026-09",
+                      "status": "pending",
+                      "message": "Statement generation is in progress. Check the status with the statement ID.",
+                      "format": "csv",
+                      "created_at": "2026-10-06T10:12:44Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nReturned when a required field is missing, a value is malformed or not supported, or the statement type or the requested period is not supported for your business.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "examples": {
+                  "validation_error": {
+                    "summary": "Invalid period bounds",
+                    "value": {
+                      "code": "validation_error",
+                      "message": "from must be earlier than to",
+                      "error_id": "01970c4c-5790-7fb5-8331-84dfa075bbe9"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedV2"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenStatementsWrite"
+          },
+          "404": {
+            "description": "Not found\n\nReturned when a resource referenced in the request does not exist or is not accessible to you.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "not_found",
+                  "message": "The referenced resource was not found",
+                  "error_id": "01970c4d-2b4a-7e6f-9c3d-1a2b3c4d5e6f"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictIdempotencyKeyInUse"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContentStatementsBadState"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsV2"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedErrorV2"
+          }
+        }
+      }
+    },
+    "/statements/accounts": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "post": {
+        "summary": "Create an account statement",
+        "operationId": "createAccountStatement",
+        "description": "Request an account statement for one or more accounts of the business, in PDF, CSV, MT940 (`txt`), or CAMT.053 (`xml`) format.\n\nWhen `format` is `xml`, `iso20022_type` is required.\n\nStatement generation is asynchronous: the response returns a `pending` statement, and the file becomes available for download once the statement is `completed`.\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Statements** | Statements | Write | `statements:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "WRITE"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "statements:write"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "validation_error",
+              "description": "A required field is missing, or a value is malformed or not supported."
+            },
+            {
+              "code": "bad_request",
+              "description": "The request could not be processed."
+            },
+            {
+              "code": "operation_not_supported",
+              "description": "The statement type or the requested period is not supported for your business."
+            }
+          ],
+          "403": [
+            {
+              "code": "forbidden",
+              "description": "The API key lacks the required scope, or the referenced resources are not accessible to you."
+            }
+          ],
+          "404": [
+            {
+              "code": "not_found",
+              "description": "A resource referenced in the request does not exist or is not accessible to you."
+            }
+          ],
+          "409": [
+            {
+              "code": "conflict",
+              "description": "The `Idempotency-Key` was already used with a different request. Resend the original payload, or use a new key if you are intentionally requesting a different statement."
+            },
+            {
+              "code": "idempotency_key_processing",
+              "description": "A request with the same `Idempotency-Key` is still processing. Wait for the time indicated in the `Retry-After` header, then retry the same payload with the same key."
+            }
+          ],
+          "422": [
+            {
+              "code": "bad_state",
+              "description": "Too many statements are already being generated. Wait for the ongoing statements to finish before requesting new ones."
+            }
+          ],
+          "429": [
+            {
+              "code": "rate_limit_exceeded",
+              "description": "The request rate limit has been exceeded. Retry using the same `Idempotency-Key`."
+            }
+          ]
+        },
+        "tags": [
+          "Statements"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountStatementRequest"
+              },
+              "examples": {
+                "xml": {
+                  "summary": "CAMT.053 account statement for September 2026",
+                  "value": {
+                    "from": "2026-09-01",
+                    "to": "2026-10-01",
+                    "account_ids": [
+                      "9d2b4c1e-7a34-4f5a-9b0c-1e6f8a7b2c3d"
+                    ],
+                    "format": "xml",
+                    "iso20022_type": "camt_053_v12"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Statement generation request accepted",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              },
+              "Retry-After": {
+                "description": "Time in seconds before the client should retry.",
+                "schema": {
+                  "type": "integer",
+                  "example": 5
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatementCreationResponse"
+                },
+                "examples": {
+                  "xml": {
+                    "summary": "Statement accepted for generation",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "status": "pending",
+                      "message": "Statement generation is in progress. Check the status with the statement ID.",
+                      "format": "xml",
+                      "created_at": "2026-10-06T10:12:44Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nReturned when a required field is missing, a value is malformed or not supported, or the statement type or the requested period is not supported for your business.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "examples": {
+                  "validation_error": {
+                    "summary": "Invalid period bounds",
+                    "value": {
+                      "code": "validation_error",
+                      "message": "from must be earlier than to",
+                      "error_id": "01970c4c-5790-7fb5-8331-84dfa075bbe9"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedV2"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenStatementsWrite"
+          },
+          "404": {
+            "description": "Not found\n\nReturned when a resource referenced in the request does not exist or is not accessible to you.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "not_found",
+                  "message": "The referenced resource was not found",
+                  "error_id": "01970c4d-2b4a-7e6f-9c3d-1a2b3c4d5e6f"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictIdempotencyKeyInUse"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContentStatementsBadState"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsV2"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedErrorV2"
+          }
+        }
+      }
+    },
+    "/statements/single-transaction": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        },
+        {
+          "$ref": "#/components/parameters/Idempotency-Key"
+        }
+      ],
+      "post": {
+        "summary": "Create a single-transaction statement",
+        "operationId": "createSingleTransactionStatement",
+        "description": "Request a statement for a single transaction of the business.\n\n:::tip\nTo find the transaction ID, first [retrieve the transactions](https://developer.revolut.com/docs/api/business#get-transactions) of the business.\n:::\n\nStatement generation is asynchronous: the response returns a `pending` statement, and the file becomes available for download once the statement is `completed`.\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Statements** | Statements | Write | `statements:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "WRITE"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "statements:write"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "validation_error",
+              "description": "A required field is missing, or a value is malformed or not supported."
+            },
+            {
+              "code": "bad_request",
+              "description": "The request could not be processed."
+            },
+            {
+              "code": "operation_not_supported",
+              "description": "The statement type or the requested period is not supported for your business."
+            }
+          ],
+          "403": [
+            {
+              "code": "forbidden",
+              "description": "The API key lacks the required scope, or the referenced resources are not accessible to you."
+            }
+          ],
+          "404": [
+            {
+              "code": "not_found",
+              "description": "A resource referenced in the request does not exist or is not accessible to you."
+            }
+          ],
+          "409": [
+            {
+              "code": "conflict",
+              "description": "The `Idempotency-Key` was already used with a different request. Resend the original payload, or use a new key if you are intentionally requesting a different statement."
+            },
+            {
+              "code": "idempotency_key_processing",
+              "description": "A request with the same `Idempotency-Key` is still processing. Wait for the time indicated in the `Retry-After` header, then retry the same payload with the same key."
+            }
+          ],
+          "422": [
+            {
+              "code": "bad_state",
+              "description": "Too many statements are already being generated. Wait for the ongoing statements to finish before requesting new ones."
+            }
+          ],
+          "429": [
+            {
+              "code": "rate_limit_exceeded",
+              "description": "The request rate limit has been exceeded. Retry using the same `Idempotency-Key`."
+            }
+          ]
+        },
+        "tags": [
+          "Statements"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSingleTransactionStatementRequest"
+              },
+              "examples": {
+                "simple": {
+                  "summary": "Statement for a single transaction",
+                  "value": {
+                    "transaction_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                    "format": "pdf"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Statement generation request accepted",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              },
+              "Retry-After": {
+                "description": "Time in seconds before the client should retry.",
+                "schema": {
+                  "type": "integer",
+                  "example": 5
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatementCreationResponse"
+                },
+                "examples": {
+                  "simple": {
+                    "summary": "Statement accepted for generation",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "status": "pending",
+                      "message": "Statement generation is in progress. Check the status with the statement ID.",
+                      "format": "pdf",
+                      "created_at": "2026-10-06T10:12:44Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nReturned when a required field is missing, a value is malformed or not supported, or the statement type or the requested period is not supported for your business.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "examples": {
+                  "validation_error": {
+                    "summary": "Invalid transaction ID",
+                    "value": {
+                      "code": "validation_error",
+                      "message": "transaction_id must be a valid UUID",
+                      "error_id": "01970c4c-5790-7fb5-8331-84dfa075bbe9"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedV2"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenStatementsWrite"
+          },
+          "404": {
+            "description": "Not found\n\nReturned when a resource referenced in the request does not exist or is not accessible to you.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "not_found",
+                  "message": "The referenced resource was not found",
+                  "error_id": "01970c4d-2b4a-7e6f-9c3d-1a2b3c4d5e6f"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictIdempotencyKeyInUse"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContentStatementsBadState"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsV2"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedErrorV2"
+          }
+        }
+      }
+    },
+    "/statements/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "get": {
+        "summary": "Retrieve a statement",
+        "operationId": "getStatement",
+        "description": "Get the status and details of a previously requested statement.\n\nA statement can be `pending`, `completed`, `expired`, or `failed`. A `completed` statement has a file available for download. An `expired` statement is not a failure: its generated file is no longer available for download. A `failed` statement is terminal.\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Statements** | Statements | Read | `statements:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "statements:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "validation_error",
+              "description": "The statement ID is malformed. Use the UUID from the creation response."
+            },
+            {
+              "code": "bad_request",
+              "description": "The request could not be processed."
+            }
+          ],
+          "403": [
+            {
+              "code": "forbidden",
+              "description": "The API key lacks the required scope."
+            }
+          ],
+          "404": [
+            {
+              "code": "not_found",
+              "description": "The statement does not exist or is not accessible to you."
+            }
+          ],
+          "429": [
+            {
+              "code": "rate_limit_exceeded",
+              "description": "The request rate limit has been exceeded."
+            }
+          ]
+        },
+        "tags": [
+          "Statements"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the statement to retrieve, from the creation response.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Statement details, including `pending`, `completed`, `expired`, and `failed` statements",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statement"
+                },
+                "examples": {
+                  "completed": {
+                    "summary": "Completed statement",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "external_action_id": "monthly-close-2026-09",
+                      "type": "transactions",
+                      "status": "completed",
+                      "format": "pdf",
+                      "from": "2026-09-01T00:00:00Z",
+                      "to": "2026-10-01T00:00:00Z",
+                      "location": "/api/1.0/statements/3fa85f64-5717-4562-b3fc-2c963f66afa6/content",
+                      "created_at": "2026-10-06T10:12:44Z",
+                      "updated_at": "2026-10-06T10:13:02Z",
+                      "generation_user_id": "2e815f67-15b1-4894-a88a-40d840e75921"
+                    }
+                  },
+                  "failed": {
+                    "summary": "Failed statement",
+                    "value": {
+                      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "type": "transactions",
+                      "status": "failed",
+                      "format": "pdf",
+                      "from": "2026-09-01T00:00:00Z",
+                      "to": "2026-10-01T00:00:00Z",
+                      "created_at": "2026-10-06T10:12:44Z",
+                      "updated_at": "2026-10-06T16:42:44Z",
+                      "generation_user_id": "2e815f67-15b1-4894-a88a-40d840e75921"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nReturned when the statement ID is malformed.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "examples": {
+                  "validation_error": {
+                    "summary": "Invalid statement ID",
+                    "value": {
+                      "code": "validation_error",
+                      "message": "id must be a valid UUID",
+                      "error_id": "01970c4c-5790-7fb5-8331-84dfa075bbe9"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedV2"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenStatementsRead"
+          },
+          "404": {
+            "description": "Not found\n\nReturned when the statement does not exist or is not accessible to you.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "not_found",
+                  "message": "The statement was not found",
+                  "error_id": "01970c4d-2b4a-7e6f-9c3d-1a2b3c4d5e6f"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequestsV2"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnexpectedErrorV2"
+          }
+        }
+      }
+    },
+    "/statements/{id}/content": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Authorization"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Timestamp"
+        },
+        {
+          "$ref": "#/components/parameters/Revolut-Api-Signature"
+        }
+      ],
+      "get": {
+        "summary": "Download a statement file",
+        "operationId": "getStatementContent",
+        "description": "Download the generated file of a completed statement.\n\nThe response is a binary stream containing the file in the format selected when the statement was created, so the file extension and content type match that format, for example `application/pdf`, `text/csv`, or `application/xml`.\nIf a download is interrupted, discard the partial content and retry the same request with a bounded backoff; do not request a new statement.\n\n:::tip\nTo check the file format without downloading it, retrieve the statement with [Retrieve a statement](https://developer.revolut.com/docs/api/business#get-statement) and check its `format` field.\n:::\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Statements** | Statements | Read | `statements:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {
+            "AccessToken": [
+              "READ"
+            ]
+          }
+        ],
+        "x-api-access": {
+          "scopes": [
+            "statements:read"
+          ]
+        },
+        "x-error-codes": {
+          "400": [
+            {
+              "code": "validation_error",
+              "description": "The statement ID is malformed. Use the UUID from the creation response."
+            },
+            {
+              "code": "bad_request",
+              "description": "The request could not be processed."
+            }
+          ],
+          "403": [
+            {
+              "code": "forbidden",
+              "description": "The API key lacks the required scope."
+            }
+          ],
+          "404": [
+            {
+              "code": "not_found",
+              "description": "The statement does not exist or is not accessible to you."
+            }
+          ],
+          "422": [
+            {
+              "code": "bad_state",
+              "description": "The statement is `pending`, `failed`, or `expired`, so there is no file available for download."
+            }
+          ],
+          "429": [
+            {
+              "code": "rate_limit_exceeded",
+              "description": "The request rate limit has been exceeded."
+            }
+          ]
+        },
+        "tags": [
+          "Statements"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the statement to download, from the creation response.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The generated statement file",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              },
+              "Content-Disposition": {
+                "description": "Attachment with the generated filename.",
+                "schema": {
+                  "type": "string",
+                  "example": "attachment; filename=\"account-statement_01-Sep-2026_30-Sep-2026.pdf\""
+                }
+              },
+              "Cache-Control": {
+                "description": "Prevents reuse of the file without revalidation.",
+                "schema": {
+                  "type": "string",
+                  "example": "no-cache"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/pdf"
+                },
+                "examples": {
+                  "statement_pdf": {
+                    "summary": "A PDF statement",
+                    "value": "@account-statement_01-Sep-2026_30-Sep-2026.pdf"
+                  }
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "text/csv"
+                },
+                "examples": {
+                  "statement_csv": {
+                    "summary": "A CSV statement",
+                    "value": "@account-statement_01-Sep-2026_30-Sep-2026.csv"
+                  }
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "text/plain"
+                },
+                "examples": {
+                  "statement_txt": {
+                    "summary": "An MT940 statement",
+                    "value": "@account-statement_01-Sep-2026_30-Sep-2026.txt"
+                  }
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/xml"
+                },
+                "examples": {
+                  "statement_xml": {
+                    "summary": "A CAMT.053 statement",
+                    "value": "@account-statement_01-Sep-2026_30-Sep-2026.xml"
+                  }
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/zip"
+                },
+                "examples": {
+                  "statement_zip": {
+                    "summary": "A ZIP archive of statements",
+                    "value": "@statements.zip"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nReturned when the statement ID is malformed.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "validation_error",
+                  "message": "id must be a valid UUID",
+                  "error_id": "01970c4c-5790-7fb5-8331-84dfa075bbe9"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedV2"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenStatementsRead"
+          },
+          "404": {
+            "description": "Not found\n\nReturned when the statement does not exist or is not accessible to you.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "not_found",
+                  "message": "The statement was not found",
+                  "error_id": "01970c4d-2b4a-7e6f-9c3d-1a2b3c4d5e6f"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity\n\nReturned when the statement is `pending`, `failed`, or `expired`: there is no file to download yet, or any more.\nAn `expired` statement is not a failure - its generated file is no longer available for download.",
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/Request-Id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorV2"
+                },
+                "example": {
+                  "code": "bad_state",
+                  "message": "The statement file is not available for download",
+                  "error_id": "01970c4d-9a1b-7c3e-8f2d-5b6a7c8d9e0f"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequestsV2"
@@ -13728,7 +14808,7 @@
       "post": {
         "summary": "Add a payment to a payment draft",
         "operationId": "addPaymentDraftPayment",
-        "description": "Add a new payment to an existing payment draft.\n\n:::note\nYou can add payments to drafts created with the API or via the Revolut Business app.\n:::\n\nThe payment uses the same shape as the payments in the [create payment draft](#create-payment-draft) request.\n\nFor more information, see the guides: [Payment drafts](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Transfers** | Payment drafts | Write | `payment-drafts:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "description": "Add a new payment to an existing payment draft.\n\n:::note\nYou can add payments to drafts created with the API or via the Revolut Business app.\n:::\n\nThe payment uses the same shape as the payments in the [create payment draft](https://developer.revolut.com/docs/api/business#create-payment-draft) request.\n\nFor more information, see the guides: [Payment drafts](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Transfers** | Payment drafts | Write | `payment-drafts:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
         "security": [
           {
             "ApiKey": []
@@ -18670,7 +19750,7 @@
                   "role_id": {
                     "type": "string",
                     "maxLength": 40,
-                    "description": "The ID of the role to assign to the team member.\n\nFor default roles (such as `Owner`, `Admin`, `Member`), the ID is the same as the role name.\nFor custom roles, use the UUID returned by the [`GET /roles` operation](#get-roles)."
+                    "description": "The ID of the role to assign to the team member.\n\nFor default roles (such as `Owner`, `Admin`, `Member`), the ID is the same as the role name.\nFor custom roles, use the UUID returned by the [`GET /roles` operation](https://developer.revolut.com/docs/api/business#get-roles)."
                   }
                 },
                 "required": [
@@ -18779,7 +19859,7 @@
       "post": {
         "summary": "Suspend a team member",
         "operationId": "suspendTeamMember",
-        "description": "Suspend a specific team member, preventing them from accessing the business.\n\nTo restore access, use the [Unsuspend a team member](#unsuspend-team-member) operation.\n\n:::note\nYou cannot suspend the business owner.\n:::\n\nFor more information, see the guides: [Manage team members](https://developer.revolut.com/docs/guides/manage-accounts/teams/manage-team-members).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Team** | Team members | Write | `team-members:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "description": "Suspend a specific team member, preventing them from accessing the business.\n\nTo restore access, use the [Unsuspend a team member](https://developer.revolut.com/docs/api/business#unsuspend-team-member) operation.\n\n:::note\nYou cannot suspend the business owner.\n:::\n\nFor more information, see the guides: [Manage team members](https://developer.revolut.com/docs/guides/manage-accounts/teams/manage-team-members).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Team** | Team members | Write | `team-members:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
         "security": [
           {
             "ApiKey": []
@@ -18902,7 +19982,7 @@
       "post": {
         "summary": "Unsuspend a team member",
         "operationId": "unsuspendTeamMember",
-        "description": "Unsuspend a [suspended](#suspend-team-member) team member, restoring their access to the business.\n\n:::note\nYou cannot unsuspend the business owner (the owner cannot be suspended).\n:::\n\nFor more information, see the guides: [Manage team members](https://developer.revolut.com/docs/guides/manage-accounts/teams/manage-team-members).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Team** | Team members | Write | `team-members:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "description": "Unsuspend a [suspended](https://developer.revolut.com/docs/api/business#suspend-team-member) team member, restoring their access to the business.\n\n:::note\nYou cannot unsuspend the business owner (the owner cannot be suspended).\n:::\n\nFor more information, see the guides: [Manage team members](https://developer.revolut.com/docs/guides/manage-accounts/teams/manage-team-members).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Team** | Team members | Write | `team-members:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
         "security": [
           {
             "ApiKey": []
@@ -29247,6 +30327,332 @@
           "code",
           "message"
         ]
+      },
+      "StatementCreatedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date and time when the statement request was created, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+      },
+      "StatementCreationResponse": {
+        "type": "object",
+        "description": "Acknowledgement of a statement creation request. The statement is created in the `pending` state.",
+        "required": [
+          "message",
+          "id",
+          "status",
+          "format",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier of the statement. Use it to check the statement status and download the generated file."
+          },
+          "external_action_id": {
+            "$ref": "#/components/schemas/ExternalActionId"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current status of the statement.\nOn acceptance, this is `pending`.\nKnown values include `pending`, `completed`, `expired`, and `failed` - clients must tolerate additional values."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message describing the statement status and the next step to take."
+          },
+          "format": {
+            "type": "string",
+            "description": "File format of the generated statement.\nMatches the requested format, or the default format of the statement type when no format was requested.\nClients must tolerate additional values."
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/StatementCreatedAt"
+          }
+        }
+      },
+      "Statement": {
+        "type": "object",
+        "description": "A statement created through the Business API and owned by the authenticated business.",
+        "required": [
+          "id",
+          "type",
+          "status",
+          "format",
+          "created_at",
+          "updated_at",
+          "generation_user_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier of the statement."
+          },
+          "external_action_id": {
+            "$ref": "#/components/schemas/ExternalActionId"
+          },
+          "type": {
+            "type": "string",
+            "example": "transactions",
+            "description": "Statement type, for example `transactions`, `accounts`, or `single_transaction`.\nClients must tolerate additional values."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current status of the statement.\nKnown values include `pending`, `completed`, `expired`, and `failed` - clients must tolerate additional values.\nA `completed` statement is `expired` when its generated file is no longer available for download."
+          },
+          "format": {
+            "type": "string",
+            "description": "File format of the generated statement.\nKnown values include `pdf`, `csv`, `txt`, `xml`, and `zip` - clients must tolerate additional values."
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Inclusive start of the statement period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Present only for statement types that have a period."
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Exclusive end of the statement period, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Present only for statement types that have a period."
+          },
+          "location": {
+            "type": "string",
+            "example": "/api/1.0/statements/3fa85f64-5717-4562-b3fc-2c963f66afa6/content",
+            "description": "Relative download path of the generated file. Present only when the statement is `completed`."
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/StatementCreatedAt"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the statement was last updated, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+          },
+          "generation_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user whose context was used to generate the statement."
+          }
+        }
+      },
+      "CreateTransactionsStatementRequest": {
+        "type": "object",
+        "description": "Request to generate a transaction statement.",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/StatementPeriodFrom"
+          },
+          "to": {
+            "$ref": "#/components/schemas/StatementPeriodTo"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "csv"
+            ],
+            "default": "pdf",
+            "description": "Format of the generated statement.\nDefaults to `pdf`.\n\n| Value | Description |\n| ----- | ----------- |\n| **`pdf`** | PDF file. |\n| **`csv`** | CSV file. |"
+          },
+          "external_action_id": {
+            "$ref": "#/components/schemas/ExternalActionId"
+          },
+          "filter": {
+            "type": "object",
+            "description": "Optional filters for the transactions to include.\n\nFilters are combined with AND.\nMultiple values within a filter are combined with OR: a transaction matching any of the provided values is included.\nWhen you provide an amount bound (`amount_gte` or `amount_lte`), you must provide exactly one currency.",
+            "properties": {
+              "account_id": {
+                "type": "array",
+                "maxItems": 100,
+                "description": "Account IDs to include. Omit it or provide an empty array to include all accounts you can access.",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "card_id": {
+                "type": "array",
+                "maxItems": 100,
+                "description": "Card IDs to include. Omit it or provide an empty array to include all cards.",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "counterparty_id": {
+                "type": "array",
+                "maxItems": 100,
+                "description": "Counterparty IDs to include. Omit it or provide an empty array to include all counterparties.",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "team_member_id": {
+                "type": "array",
+                "maxItems": 100,
+                "description": "IDs of the team members whose transactions to include, as registered identity IDs from the Team Members API.",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "transaction_state": {
+                "type": "array",
+                "maxItems": 9,
+                "description": "Restricts the statement to transactions in the given states.\nTo include only completed transactions, omit the field or pass an empty array.",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "completed",
+                    "reverted",
+                    "declined",
+                    "cancelled",
+                    "failed",
+                    "recorded",
+                    "deleted",
+                    "created"
+                  ]
+                }
+              },
+              "expense_state": {
+                "type": "array",
+                "maxItems": 6,
+                "description": "Restricts the statement to transactions with the given expense states.",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "missing_info",
+                    "awaiting_review",
+                    "refund_requested",
+                    "refunded",
+                    "approved",
+                    "rejected"
+                  ]
+                }
+              },
+              "currency": {
+                "type": "array",
+                "maxItems": 100,
+                "description": "Three-letter [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency codes.\nExactly one currency is required when an amount bound is provided.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "in",
+                  "out",
+                  "strict_in",
+                  "strict_out"
+                ],
+                "description": "Direction of the transactions to include. The `strict_` values exclude transfers between the business's own accounts."
+              },
+              "search_text": {
+                "type": "string",
+                "maxLength": 100,
+                "description": "Free-text transaction search."
+              },
+              "amount_gte": {
+                "type": "string",
+                "maxLength": 21,
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                "description": "Inclusive minimum transaction or bill amount, in the currency's major unit, as a decimal string.\nIf `amount_lte` is provided, this value must be less than or equal to it.\nProvide the bound as a positive amount.\nTo search for outgoing transactions, combine with `direction: \"out\"`.\nFor example, to find spending above 10.00 GBP, use `amount_gte: \"10.01\"` and `direction: \"out\"`."
+              },
+              "amount_lte": {
+                "type": "string",
+                "maxLength": 21,
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                "description": "Inclusive maximum transaction or bill amount, in the currency's major unit, as a decimal string.\nProvide the bound as a positive amount.\nTo search for outgoing transactions, combine with `direction: \"out\"`.\nFor example, to find spending of up to 100.00 GBP, use `amount_lte: \"100.00\"` and `direction: \"out\"`."
+              }
+            }
+          }
+        }
+      },
+      "StatementPeriodFrom": {
+        "type": "string",
+        "format": "date",
+        "description": "Inclusive start date of the period, in `YYYY-MM-DD` format, interpreted in UTC.\nMust be today or earlier."
+      },
+      "StatementPeriodTo": {
+        "type": "string",
+        "format": "date",
+        "description": "Exclusive end date of the period, in `YYYY-MM-DD` format, interpreted in UTC.\nMust be later than `from`; equal bounds are rejected, and dates later than tomorrow are rejected."
+      },
+      "CreateAccountStatementRequest": {
+        "type": "object",
+        "description": "Request to generate an account statement.",
+        "required": [
+          "from",
+          "to",
+          "account_ids"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/StatementPeriodFrom"
+          },
+          "to": {
+            "$ref": "#/components/schemas/StatementPeriodTo"
+          },
+          "account_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "IDs of the accounts to include in the statement.\nMust not be empty.\nXML and TXT statements support current accounts only; statements for other account types return a `400 validation_error`.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 32,
+            "default": "pdf",
+            "description": "Format of the generated statement.\nDefaults to `pdf`.\n\n| Value | Description |\n| ----- | ----------- |\n| **`pdf`** | PDF file. |\n| **`csv`** | CSV file. |\n| **`txt`** | MT940 file. |\n| **`xml`** | CAMT.053 file. |\n\nNew formats may be added."
+          },
+          "iso20022_type": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "CAMT.053 version of the generated file.\nRequired when `format` is `xml`.\n| Value | Description |\n| ----- | ----------- |\n| **`camt_053_v02`** | CAMT.053 version 02. |\n| **`camt_053_v08`** | CAMT.053 version 08. |\n| **`camt_053_v12`** | CAMT.053 version 12. |\n\nAdditional values may be added.\nFor other formats, it must be omitted.\nInvalid combinations return a `400 validation_error`."
+          },
+          "external_action_id": {
+            "$ref": "#/components/schemas/ExternalActionId"
+          }
+        }
+      },
+      "CreateSingleTransactionStatementRequest": {
+        "type": "object",
+        "description": "Request to generate a statement for a single transaction.",
+        "required": [
+          "transaction_id"
+        ],
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the transaction.\n\nTo find it, first [retrieve the transactions](https://developer.revolut.com/docs/api/business#get-transactions) of the business.\nFor crypto transactions, wait until the transaction is completed before requesting a statement."
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 32,
+            "default": "pdf",
+            "description": "Format of the generated statement.\nDefaults to `pdf`.\n\n| Value | Description |\n| ----- | ----------- |\n| **`pdf`** | PDF file. |\n\nAdditional values may be added."
+          },
+          "external_action_id": {
+            "$ref": "#/components/schemas/ExternalActionId"
+          }
+        }
+      },
+      "ExternalActionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "\\S",
+        "description": "Client-supplied reference identifying the generation context of this statement.\nReturned in statement responses so you can correlate the statement with your own context."
       }
     },
     "parameters": {
@@ -29293,6 +30699,16 @@
           ]
         },
         "description": "A Base64-encoded Ed25519 [signature](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) of the request data.\nRequired when your API key has signing enabled.\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication)."
+      },
+      "Idempotency-Key": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "A UUID that uniquely identifies this creation request.\nIf you retry the same request, reuse the same value: the originally saved response is returned again.\nReplay is guaranteed up to 24 hours, but can be longer in some cases.\nUsing the same value with a different request body is rejected.\n\n:::note\nThe key is scoped to your business and the endpoint, and it is shared across all of your business's API keys.\n- The same value used on the same endpoint with a different API key of your business returns the original response.\n- The same value used on a different endpoint is treated as a different request.\n:::"
       }
     },
     "responses": {
@@ -29491,6 +30907,86 @@
           }
         }
       },
+      "ForbiddenStatementsWrite": {
+        "description": "Forbidden\n\nReturned when your API key is missing the required `statements:write` permission.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorV2"
+            },
+            "example": {
+              "error_id": "6b0f3e36-1e4a-a2dc-a76e-1318efc9909f",
+              "code": "forbidden",
+              "message": "The following scopes are required: [statements:write]"
+            }
+          }
+        }
+      },
+      "ForbiddenStatementsRead": {
+        "description": "Forbidden\n\nReturned when your API key is missing the required `statements:read` permission.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorV2"
+            },
+            "example": {
+              "error_id": "6b0f3e36-1e4a-a2dc-a76e-1318efc990a0",
+              "code": "forbidden",
+              "message": "The following scopes are required: [statements:read]"
+            }
+          }
+        }
+      },
+      "ConflictIdempotencyKeyInUse": {
+        "description": "Conflict. Returned in either of these cases:\n\n- `idempotency_key_processing`: a request with the same `Idempotency-Key` is still processing.\n  Wait for the time indicated in the `Retry-After` header, then retry the same payload with the same key.\n- `conflict`: the key was already used with a different payload.\n  Resend the original payload, or use a new `Idempotency-Key` if you are intentionally requesting a different statement.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          },
+          "Retry-After": {
+            "description": "Included only when the error code is `idempotency_key_processing`.\nThe number of seconds to wait before retrying the same payload with the same `Idempotency-Key`.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorV2"
+            },
+            "examples": {
+              "conflict": {
+                "summary": "Key used with a different payload",
+                "value": {
+                  "code": "conflict",
+                  "message": "The Idempotency-Key was already used with a different request",
+                  "error_id": "01970c4d-8a7b-6c5d-4e3f-2b1a0c9d8e7f"
+                }
+              },
+              "idempotency_key_processing": {
+                "summary": "Original request still processing",
+                "value": {
+                  "code": "idempotency_key_processing",
+                  "message": "A request with this Idempotency-Key is still processing. Wait for the time indicated in the Retry-After header, then retry.",
+                  "error_id": "01970c4d-8a7b-6c5d-4e3f-2b1a0c9d8e7f"
+                }
+              }
+            }
+          }
+        }
+      },
       "UnprocessableContentAnalyticsNotEnabled": {
         "description": "Unprocessable content\n\nReturned when the Analytics capability is not enabled for your business.\n\nFor more information, see the guide: [Analytics](https://developer.revolut.com/docs/guides/manage-accounts/analytics).",
         "headers": {
@@ -29578,6 +31074,26 @@
           }
         }
       },
+      "UnprocessableContentStatementsBadState": {
+        "description": "Unprocessable content\n\nReturned when too many statements are already being generated.\nA business can have up to 20 statements being generated at the same time, regardless of the channel the requests come from (for example, the Revolut Business app or the Public API).\nWait for the ongoing statements to finish before requesting new ones.",
+        "headers": {
+          "Request-Id": {
+            "$ref": "#/components/headers/Request-Id"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorV2"
+            },
+            "example": {
+              "code": "bad_state",
+              "message": "Too many statement generation requests are already in progress. Wait for ongoing statements to complete before requesting new ones.",
+              "error_id": "01970c4d-5f4e-3d2c-1b0a-9f8e7d6c5b4a"
+            }
+          }
+        }
+      },
       "TooManyRequests": {
         "description": "Too many requests\n\nReturned, for example, when the rate limit has been exceeded.\nIf the response includes the `Retry-After` header, check it for the number of seconds to wait, and retry only after that time has passed - not earlier.",
         "headers": {
@@ -29602,7 +31118,7 @@
         }
       },
       "TooManyRequestsV2": {
-        "description": "Too many requests\n\nReturned when the request rate limit has been exceeded.\nThe response includes a `Retry-After` header: check it for the number of seconds to wait, and retry only after that time has passed - not earlier.",
+        "description": "Too many requests\n\nReturned when the request rate limit has been exceeded.\nIf the response includes a `Retry-After` header, check it for the number of seconds to wait, and retry only after that time has passed - not earlier.",
         "headers": {
           "Request-Id": {
             "$ref": "#/components/headers/Request-Id"
@@ -31684,8 +33200,8 @@
       "description": "The Simulations API is only available in the Sandbox environment. \nIt lets you simulate certain events that are otherwise only possible in the production environment, such as your account's top-up and transfer state changes. \n\nFor more information, see the guides: [Test your flows with simulations (Sandbox only)](https://developer.revolut.com/docs/guides/manage-accounts/api-usage-and-testing/test-flows-with-simulations).\n\n:::note\nTo play around with Sandbox, [create a Sandbox account](https://sandbox-business.revolut.com/).\n:::"
     },
     {
-      "name": "Suppliers",
-      "description": "Manage suppliers for your business.\nCreate, search, retrieve, update, and archive suppliers that your [bills](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/) are matched against, including suppliers synchronised from connected accounting integrations.\n\nFor more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).\n\nSee also the Revolut Help Centre: [Expenses](https://help.revolut.com/business/help/managing-my-business/expenses/) and [BillPay](https://help.revolut.com/business/help/integrating-with-external-apps/introduction-to-billpay/)."
+      "name": "Statements",
+      "description": "Asynchronously generate business statements: transaction statements, account statements, and single-transaction statements.\nCheck the status of a statement and download the generated file.\n\nFor more information, see the guide: [Statements](https://developer.revolut.com/docs/guides/manage-accounts/statements)."
     },
     {
       "name": "Tax rates",
