@@ -7146,14 +7146,13 @@ components:
       in: header
       schema:
         type: string
-        example: '1783616701644'
       required: false
       description: |-
         The current Unix timestamp in **milliseconds**, for example `1783616701644`. This is a request header your integration calculates and sends with every signed request.
 
         Its purpose is replay-attack prevention: it lets Revolut verify the request is fresh and not a captured one re-sent later. The same value is used as the first component of the [signed message](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) for `Revolut-Api-Signature`.
 
-        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it.
+        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it. If the API key doesn't have signing keys, this header must be skipped - see [Signing requirements: When not to sign](https://developer.revolut.com/docs/guides/api-console/signing-requirements#when-not-to-sign).
 
         :::info
         For how to calculate this header and sign your requests, see: [Make a request](https://developer.revolut.com/docs/guides/api-console/make-a-request#authentication-headers)
@@ -7163,14 +7162,13 @@ components:
       in: header
       schema:
         type: string
-        example: XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==
       required: false
       description: |-
         A Base64-encoded Ed25519 signature of the [request data](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) - the timestamp, HTTP method, request path, query string, and body concatenated. This is a request header your integration calculates and sends with every signed request.
 
         Its purpose is authenticity and integrity: it proves the request came from you and wasn't tampered with, so a stolen API key alone isn't enough to impersonate you.
 
-        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it.
+        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it. If the API key doesn't have signing keys, this header must be skipped - see [Signing requirements: When not to sign](https://developer.revolut.com/docs/guides/api-console/signing-requirements#when-not-to-sign).
 
         :::info
         For how to generate the signature, see: [Make a request](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction)
@@ -8847,38 +8845,6 @@ components:
             :::
       required:
         - booking_id
-    Address-v2:
-      title: Address-v2
-      type: object
-      description: Object containing address details.
-      properties:
-        street_line_1:
-          type: string
-          description: Street line 1 information.
-          maxLength: 100
-        street_line_2:
-          type: string
-          description: Street line 2 information.
-          maxLength: 100
-        region:
-          type: string
-          description: The region associated with the address.
-          maxLength: 100
-        city:
-          type: string
-          description: The city associated with the address.
-          maxLength: 100
-        country_code:
-          type: string
-          description: The 2-letter country code of the country associated with the address.
-          maxLength: 2
-        postcode:
-          type: string
-          description: The postcode associated with the address.
-          maxLength: 100
-      required:
-        - country_code
-        - postcode
     Car-Rental-v2:
       title: Car-Rental-v2
       type: object
@@ -8900,15 +8866,15 @@ components:
         pick_up_date:
           type: string
           format: date-time
-          description: The UTC date and time of the pick-up.
+          description: The UTC date and time of the pick-up. If provided, it must be before `drop_off_date`.
         pick_up_location:
-          $ref: '#/components/schemas/Address-v2'
+          $ref: '#/components/schemas/Address-v3'
         drop_off_date:
           type: string
           format: date-time
           description: The UTC date and time of the drop-off.
         drop_off_location:
-          $ref: '#/components/schemas/Address-v2'
+          $ref: '#/components/schemas/Address-v3'
         refundability:
           $ref: '#/components/schemas/Refundability'
         distance_limit:
@@ -8937,6 +8903,7 @@ components:
       required:
         - booking_id
         - drop_off_date
+        - refundability
     Crypto-Transaction:
       title: Crypto-Transaction
       description: Details of a crypto transaction, including the transaction hash, status, and recipient information.
@@ -8975,7 +8942,6 @@ components:
       required:
         - id
         - status
-        - recipient
     Crypto-Seller:
       title: Crypto-Seller
       type: object
@@ -9256,7 +9222,7 @@ components:
         start_date:
           type: string
           format: date-time
-          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the event starts.'
+          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the event starts. If provided with `end_date`, it must be on or before `end_date`.'
         end_date:
           type: string
           format: date-time
@@ -9333,7 +9299,7 @@ components:
       title: Lodging-Check-In-Date
       type: string
       format: date-time
-      description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-in.'
+      description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-in. If provided with `check_out_date`, it must be on or before `check_out_date`.'
     Lodging-Check-Out-Date:
       title: Lodging-Check-Out-Date
       type: string
@@ -10321,6 +10287,38 @@ components:
       oneOf:
         - $ref: '#/components/schemas/Three-Ds'
         - $ref: '#/components/schemas/Three-Ds-Fingerprint-v2'
+    Address-v2:
+      title: Address-v2
+      type: object
+      description: Object containing address details.
+      properties:
+        street_line_1:
+          type: string
+          description: Street line 1 information.
+          maxLength: 100
+        street_line_2:
+          type: string
+          description: Street line 2 information.
+          maxLength: 100
+        region:
+          type: string
+          description: The region associated with the address.
+          maxLength: 100
+        city:
+          type: string
+          description: The city associated with the address.
+          maxLength: 100
+        country_code:
+          type: string
+          description: The 2-letter country code of the country associated with the address.
+          maxLength: 2
+        postcode:
+          type: string
+          description: The postcode associated with the address.
+          maxLength: 100
+      required:
+        - country_code
+        - postcode
     Payment-Risk-Level:
       title: Payment-Risk-Level
       type: string

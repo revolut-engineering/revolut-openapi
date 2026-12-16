@@ -4423,14 +4423,13 @@ components:
       in: header
       schema:
         type: string
-        example: '1783616701644'
       required: false
       description: |-
         The current Unix timestamp in **milliseconds**, for example `1783616701644`. This is a request header your integration calculates and sends with every signed request.
 
         Its purpose is replay-attack prevention: it lets Revolut verify the request is fresh and not a captured one re-sent later. The same value is used as the first component of the [signed message](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) for `Revolut-Api-Signature`.
 
-        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it.
+        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it. If the API key doesn't have signing keys, this header must be skipped - see [Signing requirements: When not to sign](https://developer.revolut.com/docs/guides/api-console/signing-requirements#when-not-to-sign).
 
         :::info
         For how to calculate this header and sign your requests, see: [Make a request](https://developer.revolut.com/docs/guides/api-console/make-a-request#authentication-headers)
@@ -4440,14 +4439,13 @@ components:
       in: header
       schema:
         type: string
-        example: XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==
       required: false
       description: |-
         A Base64-encoded Ed25519 signature of the [request data](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction) - the timestamp, HTTP method, request path, query string, and body concatenated. This is a request header your integration calculates and sends with every signed request.
 
         Its purpose is authenticity and integrity: it proves the request came from you and wasn't tampered with, so a stolen API key alone isn't enough to impersonate you.
 
-        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it.
+        Required in Production when your [API key has signing enabled](https://developer.revolut.com/docs/guides/api-console/signing-requirements). In Sandbox, requests made with a signed key are accepted without it. If the API key doesn't have signing keys, this header must be skipped - see [Signing requirements: When not to sign](https://developer.revolut.com/docs/guides/api-console/signing-requirements#when-not-to-sign).
 
         :::info
         For how to generate the signature, see: [Make a request](https://developer.revolut.com/docs/guides/api-console/make-a-request#message-construction)
@@ -5256,7 +5254,6 @@ components:
       required:
         - id
         - status
-        - recipient
     Crypto-Transactions:
       title: Crypto-Transactions
       type: object
@@ -5495,7 +5492,7 @@ components:
         start_date:
           type: string
           format: date-time
-          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the event starts.'
+          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the event starts. If provided with `end_date`, it must be on or before `end_date`.'
         end_date:
           type: string
           format: date-time
@@ -5615,7 +5612,7 @@ components:
         check_in_date:
           type: string
           format: date-time
-          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-in.'
+          description: '[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-in. If provided with `check_out_date`, it must be on or before `check_out_date`.'
         check_out_date:
           type: string
           format: date-time

@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.2
 info:
   version: 1.0.0
   title: Crypto Ramp API
@@ -241,7 +241,6 @@ paths:
           description: The external identifier of the order to be made. Should be either UUID or ULID.
           schema:
             type: string
-            format: uuid | ulid
         - in: query
           name: feePercentage
           description: The fee percentage that will be applied for the order as partner fee.
@@ -278,7 +277,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/RampRedirectUrl'
               example:
-                ramp_redirect_url: https://ramp.revolut.com?fiatCurrency=GBP&amount=12345&cryptoCurrency=ETH&walletAddress=0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF&countryCode=GB&partnerId=a01798bc-7f0b-14ed-a12b-0e3fac1209ad&externalOrderId=2d1769bc-7aab-92ed-a10b-0232ac12090d&disableFiatAmount=true&disableCryptoCurrency=true&disableWalletAddress=true&disableCountryCode=true&partnerRedirectUrl=https%3A%2F%2Fcrypto.partner.com%2Forder%3ForderId%3D2d1769bc-7aab-92ed-a10b-0232ac12090d
+                ramp_redirect_url: https://ramp.revolut.com?fiatCurrency=GBP&amount=12345&cryptoCurrency=ETH&walletAddress=0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF&countryCode=GB&partnerId=a01798bc-7f0b-14ed-a12b-0e3fac1209ad&externalOrderId=2d1769bc-7aab-42ed-a10b-0232ac12090d&disableFiatAmount=true&disableCryptoCurrency=true&disableWalletAddress=true&disableCountryCode=true&partnerRedirectUrl=https%3A%2F%2Fcrypto.partner.com%2Forder%3ForderId%3D2d1769bc-7aab-42ed-a10b-0232ac12090d
         '400':
           $ref: '#/components/responses/BadRequestErrorResponse'
         '401':
@@ -311,7 +310,6 @@ paths:
           required: true
           schema:
             type: string
-            format: uuid | ulid
         - in: query
           name: wallet
           description: The address of the crypto wallet into which the token transfer was ordered.
@@ -326,7 +324,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Order'
               example:
-                id: a01868cc-71ab-d2ed-a10b-0a32ac1c0b02
+                id: a01868cc-71ab-42ed-a10b-0a32ac1c0b02
                 fiat:
                   amount: 101.22
                   currency: USD
@@ -438,7 +436,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Orders'
               example:
-                - id: a01868cc-71ab-d2ed-a10b-0a32ac1c0b02
+                - id: a01868cc-71ab-42ed-a10b-0a32ac1c0b02
                   fiat:
                     amount: 101.22
                     currency: USD
@@ -741,13 +739,14 @@ components:
         - ending in `*.codes` for the Test environment (where available)
   parameters:
     XApiKey:
-      type: apiKey
       in: header
       name: X-API-KEY
       description: |-
         Your API key that you received during integration setup. 
         For more information, see the **Authorization** section.
       required: true
+      schema:
+        type: string
   schemas:
     Config:
       type: object
@@ -809,34 +808,34 @@ components:
               - revolut
               - apple-pay
               - google-pay
-      example:
-        version: 1.0.0
-        countries:
-          - GB
-          - US
-          - PT
-          - FR
-        fiat:
-          - currency: GBP
-            min_limit: 50
-            max_limit: 500
-          - currency: USD
-            min_limit: 60
-            max_limit: 600
-          - currency: EUR
-            min_limit: 60
-            max_limit: 600
-        crypto:
-          - ETH
-          - BTC
-        feePercentages:
-          - 0.8
-          - 1
-        payment_methods:
-          - card
-          - revolut
-          - apple-pay
-          - google-pay
+      examples:
+        - version: 1.0.0
+          countries:
+            - GB
+            - US
+            - PT
+            - FR
+          fiat:
+            - currency: GBP
+              min_limit: 50
+              max_limit: 500
+            - currency: USD
+              min_limit: 60
+              max_limit: 600
+            - currency: EUR
+              min_limit: 60
+              max_limit: 600
+          crypto:
+            - ETH
+            - BTC
+          feePercentages:
+            - 0.8
+            - 1
+          payment_methods:
+            - card
+            - revolut
+            - apple-pay
+            - google-pay
     CountryCode:
       type: string
       description: The [ISO 3166 Alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code of the country.
@@ -863,9 +862,9 @@ components:
           description: The amount.
         currency:
           $ref: '#/components/schemas/Currency'
-      example:
-        amount: 100
-        currency: USD
+      examples:
+        - amount: 100
+          currency: USD
     MoneyFiat:
       type: object
       required:
@@ -878,11 +877,10 @@ components:
           description: The amount.
         currency:
           type: string
-          format: ISO 4217
           description: The fiat currency [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.
-      example:
-        amount: 100
-        currency: USD
+      examples:
+        - amount: 100
+          currency: USD
     MoneyCrypto:
       type: object
       required:
@@ -896,9 +894,9 @@ components:
         currency:
           type: string
           description: The [cryptocurrency code](https://en.wikipedia.org/wiki/List_of_cryptocurrencies).
-      example:
-        amount: 0.10604352
-        currency: ETH
+      examples:
+        - amount: 0.10604352
+          currency: ETH
     Order:
       type: object
       description: Fiat to crypto exchange order
@@ -1009,48 +1007,8 @@ components:
             network_fee:
               $ref: '#/components/schemas/Money'
               description: Crypto network fee.
-      example:
-        id: a01868cc-71ab-d2ed-a10b-0a32ac1c0b02
-        fiat:
-          amount: 101.22
-          currency: USD
-        crypto:
-          amount: 0.10604352
-          currency: ETH
-        fees:
-          ramp_fee:
-            amount: 2.75
-            currency: USD
-          partner_fee:
-            amount: 1.01
-            currency: USD
-          network_fee:
-            amount: 0.91
-            currency: USD
-        exchange_rate: 0.00089088
-        payment: card
-        created_at: '2022-12-26T11:32:10Z'
-        updated_at: '2022-12-26T11:33:54Z'
-        status: COMPLETED
-        wallet: '0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF'
-        transaction_hash: 76cfb3b4f0acd595fa5b24036e86fd21d3c7b9887b2c8e3d4007598e4cbe6957
-        fees_partner_currency:
-          ramp_fee:
-            amount: 2.35
-            currency: EUR
-          partner_fee:
-            amount: 0.9
-            currency: EUR
-          network_fee:
-            amount: 0.78
-            currency: EUR
-    Orders:
-      type: array
-      description: The list of orders
-      items:
-        $ref: '#/components/schemas/Order'
-      example:
-        - id: a01868cc-71ab-d2ed-a10b-0a32ac1c0b02
+      examples:
+        - id: a01868cc-71ab-42ed-a10b-0a32ac1c0b02
           fiat:
             amount: 101.22
             currency: USD
@@ -1069,55 +1027,95 @@ components:
               currency: USD
           exchange_rate: 0.00089088
           payment: card
-          created_at: '2018-12-26T11:32:10Z'
-          updated_at: '2018-12-26T11:33:54Z'
+          created_at: '2022-12-26T11:32:10Z'
+          updated_at: '2022-12-26T11:33:54Z'
           status: COMPLETED
-          wallet: '0xDC38EE117CAE37750EB1ECC5CFD3DE8E85963B481B93E732C5D0CB66EE6B0C9D'
+          wallet: '0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF'
           transaction_hash: 76cfb3b4f0acd595fa5b24036e86fd21d3c7b9887b2c8e3d4007598e4cbe6957
           fees_partner_currency:
             ramp_fee:
-              amount: 2.64
+              amount: 2.35
               currency: EUR
             partner_fee:
-              amount: 0.97
+              amount: 0.9
               currency: EUR
             network_fee:
-              amount: 0.87
+              amount: 0.78
               currency: EUR
-        - id: 3afb8396-1cee-4562-bd0f-5aea5e674da9
-          fiat:
-            amount: 11.55
-            currency: GBP
-          crypto:
-            amount: 0.00889211
-            currency: ETH
-          fees:
-            ramp_fee:
-              amount: 2.4
+    Orders:
+      type: array
+      description: The list of orders
+      items:
+        $ref: '#/components/schemas/Order'
+      examples:
+        - - id: a01868cc-71ab-42ed-a10b-0a32ac1c0b02
+            fiat:
+              amount: 101.22
+              currency: USD
+            crypto:
+              amount: 0.10604352
+              currency: ETH
+            fees:
+              ramp_fee:
+                amount: 2.75
+                currency: USD
+              partner_fee:
+                amount: 1.01
+                currency: USD
+              network_fee:
+                amount: 0.91
+                currency: USD
+            exchange_rate: 0.00089088
+            payment: card
+            created_at: '2018-12-26T11:32:10Z'
+            updated_at: '2018-12-26T11:33:54Z'
+            status: COMPLETED
+            wallet: '0xDC38EE117CAE37750EB1ECC5CFD3DE8E85963B481B93E732C5D0CB66EE6B0C9D'
+            transaction_hash: 76cfb3b4f0acd595fa5b24036e86fd21d3c7b9887b2c8e3d4007598e4cbe6957
+            fees_partner_currency:
+              ramp_fee:
+                amount: 2.64
+                currency: EUR
+              partner_fee:
+                amount: 0.97
+                currency: EUR
+              network_fee:
+                amount: 0.87
+                currency: EUR
+          - id: 3afb8396-1cee-4562-bd0f-5aea5e674da9
+            fiat:
+              amount: 11.55
               currency: GBP
-            partner_fee:
-              amount: 0.81
-              currency: GBP
-            network_fee:
-              amount: 0.76
-              currency: GBP
-          exchange_rate: 0.00076988
-          payment: card
-          created_at: '2022-01-03T08:44:38Z'
-          updated_at: '2022-01-14T11:37:02Z'
-          status: COMPLETED
-          wallet: 1PUyin99nPbdm3NTa2BViJ1JsEe8e8iAcs
-          transaction_hash: d276938168a948e8eb5c99515baf9fb209c00b24c9521f0d4970c5e9f4dcc886
-          fees_partner_currency:
-            ramp_fee:
-              amount: 2.89
-              currency: EUR
-            partner_fee:
-              amount: 0.97
-              currency: EUR
-            network_fee:
-              amount: 0.91
-              currency: EUR
+            crypto:
+              amount: 0.00889211
+              currency: ETH
+            fees:
+              ramp_fee:
+                amount: 2.4
+                currency: GBP
+              partner_fee:
+                amount: 0.81
+                currency: GBP
+              network_fee:
+                amount: 0.76
+                currency: GBP
+            exchange_rate: 0.00076988
+            payment: card
+            created_at: '2022-01-03T08:44:38Z'
+            updated_at: '2022-01-14T11:37:02Z'
+            status: COMPLETED
+            wallet: 1PUyin99nPbdm3NTa2BViJ1JsEe8e8iAcs
+            transaction_hash: d276938168a948e8eb5c99515baf9fb209c00b24c9521f0d4970c5e9f4dcc886
+            fees_partner_currency:
+              ramp_fee:
+                amount: 2.89
+                currency: EUR
+              partner_fee:
+                amount: 0.97
+                currency: EUR
+              network_fee:
+                amount: 0.91
+                currency: EUR
     Quote:
       type: object
       description: The exchange price between fiat and crypto currencies (including fees).
@@ -1149,19 +1147,19 @@ components:
             :::note
             This Partner fee is also included in the `service_fee` value, which represents the total sum of Partner fee and Revolut Ramp fee.
             :::
-      example:
-        service_fee:
-          amount: 3.76
-          currency: USD
-        network_fee:
-          amount: 0.91
-          currency: USD
-        crypto:
-          amount: 0.10604352
-          currency: ETH
-        partner_fee:
-          amount: 0.77
-          currency: USD
+      examples:
+        - service_fee:
+            amount: 3.76
+            currency: USD
+          network_fee:
+            amount: 0.91
+            currency: USD
+          crypto:
+            amount: 0.10604352
+            currency: ETH
+          partner_fee:
+            amount: 0.77
+            currency: USD
     RampRedirectUrl:
       type: object
       description: Redirect URL to Ramp app widget
@@ -1172,8 +1170,8 @@ components:
           type: string
           format: uri
           description: The URL to Revolut Ramp to which to redirect the customer for the purchase.
-      example:
-        ramp_redirect_url: https://ramp.revolut.com?fiatCurrency=GBP&amount=12345&cryptoCurrency=ETH&walletAddress=0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF&countryCode=GB&partnerId=a01798bc-7f0b-14ed-a12b-0e3fac1209ad&externalOrderId=2d1769bc-7aab-92ed-a10b-0232ac12090d&disableFiatAmount=true&disableCryptoCurrency=true&disableWalletAddress=true&disableCountryCode=true&partnerRedirectUrl=https%3A%2F%2Fcrypto.partner.com%2Forder%3ForderId%3D2d1769bc-7aab-92ed-a10b-0232ac12090d
+      examples:
+        - ramp_redirect_url: https://ramp.revolut.com?fiatCurrency=GBP&amount=12345&cryptoCurrency=ETH&walletAddress=0x96e2B7Bf479f84e7A0a94f0620290B7D3E08f5EF&countryCode=GB&partnerId=a01798bc-7f0b-14ed-a12b-0e3fac1209ad&externalOrderId=2d1769bc-7aab-42ed-a10b-0232ac12090d&disableFiatAmount=true&disableCryptoCurrency=true&disableWalletAddress=true&disableCountryCode=true&partnerRedirectUrl=https%3A%2F%2Fcrypto.partner.com%2Forder%3ForderId%3D2d1769bc-7aab-42ed-a10b-0232ac12090d
     Webhook:
       type: object
       description: Webhook
@@ -1203,33 +1201,33 @@ components:
           description: |-
             The [signing secret](https://developer.revolut.com/docs/guides/crypto-ramp/tutorials/work-with-webhooks/verify-the-payload-signature#webhook-signing-secret) for the webhook.
             Use it to verify the signature for the webhook's request payload.
-      example:
-        id: c518d8cc-114b-d2ed-a10b-0a32ac1c0e4f
-        url: https://crypto.partner.com/revolut
-        events:
-          - ORDER_PROCESSING
-          - ORDER_COMPLETED
-        signing_secret: wsk_h1ETWMz2g1bB7gCONjNp84t2KSSIt7rs
+      examples:
+        - id: c518d8cc-114b-42ed-a10b-0a32ac1c0e4f
+          url: https://crypto.partner.com/revolut
+          events:
+            - ORDER_PROCESSING
+            - ORDER_COMPLETED
+          signing_secret: wsk_h1ETWMz2g1bB7gCONjNp84t2KSSIt7rs
     Webhooks:
       type: array
       description: The list of webhooks
       items:
         $ref: '#/components/schemas/Webhook'
-      example:
-        - id: fb39d967-4a73-4483-8e52-5842e1cad7ef
-          url: https://crypto.partner.com/revolut
-          events:
-            - ORDER_PROCESSING
-            - ORDER_COMPLETED
-          signing_secret: wsk_8fT55z3C5hCr41l6B0b057D85s2043x4
-        - id: 894b00c1-da1f-44bb-b887-62af2e0d3bad
-          url: https://example.com
-          events:
-            - ORDER_PROCESSING
-            - ORDER_COMPLETED
-            - ORDER_CREATED
-            - ORDER_FAILED
-          signing_secret: wsk_7gH67v2D8jEt52n9M1c068F96t3152y7
+      examples:
+        - - id: fb39d967-4a73-4483-8e52-5842e1cad7ef
+            url: https://crypto.partner.com/revolut
+            events:
+              - ORDER_PROCESSING
+              - ORDER_COMPLETED
+            signing_secret: wsk_8fT55z3C5hCr41l6B0b057D85s2043x4
+          - id: 894b00c1-da1f-44bb-b887-62af2e0d3bad
+            url: https://example.com
+            events:
+              - ORDER_PROCESSING
+              - ORDER_COMPLETED
+              - ORDER_CREATED
+              - ORDER_FAILED
+            signing_secret: wsk_7gH67v2D8jEt52n9M1c068F96t3152y7
     WebhookCreateRequest:
       type: object
       description: Webhook create parameters
@@ -1248,11 +1246,11 @@ components:
           description: The list of event types that the webhook is configured to listen to.
           items:
             $ref: '#/components/schemas/EventType'
-      example:
-        url: https://crypto.partner.com/revolut
-        events:
-          - ORDER_PROCESSING
-          - ORDER_COMPLETED
+      examples:
+        - url: https://crypto.partner.com/revolut
+          events:
+            - ORDER_PROCESSING
+            - ORDER_COMPLETED
     WebhookUpdateRequest:
       type: object
       description: Webhook update parameters
@@ -1268,11 +1266,11 @@ components:
           description: List of event types that the webhook is configured to listen to.
           items:
             $ref: '#/components/schemas/EventType'
-      example:
-        url: https://crypto.partner.com/revolut
-        events:
-          - ORDER_PROCESSING
-          - ORDER_COMPLETED
+      examples:
+        - url: https://crypto.partner.com/revolut
+          events:
+            - ORDER_PROCESSING
+            - ORDER_COMPLETED
     BadRequestError:
       type: object
       description: Thrown when request parameter field is invalid
@@ -1282,8 +1280,8 @@ components:
         message:
           type: string
           description: Specifies the invalid parameter that was provided by the user.
-      example:
-        message: Invalid field 'FieldName'
+      examples:
+        - message: Invalid field 'FieldName'
     DisabledByKillSwitchError:
       type: object
       description: Thrown when endpoint is disabled by Kill Switch.
@@ -1293,8 +1291,8 @@ components:
         message:
           type: string
           description: The message displayed to the user when endpoint is disabled by Kill Switch.
-      example:
-        message: Service is not available
+      examples:
+        - message: Service is not available
     NotFoundError:
       type: object
       description: Thrown when resource can't be found
@@ -1304,8 +1302,8 @@ components:
         message:
           type: string
           description: The message displayed to the user when resource cannot be found.
-      example:
-        message: Not found
+      examples:
+        - message: Not found
     UnexpectedError:
       type: object
       description: Thrown when an unexpected error happens.
@@ -1321,13 +1319,13 @@ components:
           type: integer
           format: int64
           description: The timestamp of when the error happened.
-      example:
-        errorId: 201768bc-7fab-12ed-a1bb-0232ac120902
-        timestamp: 1671481582960
+      examples:
+        - errorId: 201768bc-7fab-12ed-a1bb-0232ac120902
+          timestamp: 1671481582960
   examples:
     WebhookExample:
       value:
-        id: c518d8cc-114b-d2ed-a10b-0a32ac1c0e4f
+        id: c518d8cc-114b-42ed-a10b-0a32ac1c0e4f
         url: https://crypto.partner.com/revolut
         events:
           - ORDER_PROCESSING
