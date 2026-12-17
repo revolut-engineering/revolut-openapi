@@ -6179,7 +6179,7 @@
         "in": "header",
         "schema": {
           "type": "string",
-          "example": "Bearer sk_1234567890ABCdefGHIjklMNOpqrSTUvwxYZ_1234567890-Ab_cdeFGHijkLMNopq"
+          "example": "Bearer sk_abcdef12347890_..."
         },
         "required": true,
         "description": "This parameter authorises requests with your [Merchant API Secret key](https://developer.revolut.com/docs/guides/api-console/create-key), passed as a `Bearer` token in all request headers.\n\nIf your API key has signing enabled, every Production request made with it must also be signed with the `Revolut-Api-Timestamp` and `Revolut-Api-Signature` headers. In Sandbox, requests made with a signed key are accepted without them.\n\n:::info\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/merchant#authentication) and [Signing requirements](https://developer.revolut.com/docs/guides/api-console/signing-requirements)\n:::"

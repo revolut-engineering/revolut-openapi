@@ -6461,7 +6461,7 @@ components:
       in: header
       schema:
         type: string
-        example: Bearer sk_1234567890ABCdefGHIjklMNOpqrSTUvwxYZ_1234567890-Ab_cdeFGHijkLMNopq
+        example: Bearer sk_abcdef12347890_...
       required: true
       description: |-
         This parameter authorises requests with your [Merchant API Secret key](https://developer.revolut.com/docs/guides/api-console/create-key), passed as a `Bearer` token in all request headers.
