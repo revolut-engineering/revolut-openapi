@@ -12503,6 +12503,8 @@ paths:
         - Each key can be used to create only one supplier. Reusing a previously used key returns a `409` error, regardless of the request payload.
         - Failed requests do not consume the key, so you can safely retry a failed request with the same key.
 
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
 
@@ -12773,6 +12775,8 @@ paths:
         Each supplier appears once in the results, and normal pagination applies.
         :::
 
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
 
@@ -13028,6 +13032,8 @@ paths:
         The response tells you whether suppliers that you create must have a currency set (`currency_required`), and which currencies your business can use (`available_currencies`).
         A currency is required for some accounting integrations, such as NetSuite, QuickBooks Online, Zoho Books, and Visma eAccounting.
 
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
 
@@ -13111,6 +13117,8 @@ paths:
         The supplier search is read-only.
         The search request is safe to retry and does not require an `Idempotency-Key`.
         :::
+
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
 
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
@@ -13263,6 +13271,8 @@ paths:
 
         Returns suppliers in `active` or `pending` state.
         Archived suppliers return a `404` error.
+
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
 
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
@@ -13456,6 +13466,8 @@ paths:
 
         A successful response does not get any content in return.
         [Retrieve the supplier](https://developer.revolut.com/docs/api/business#get-supplier) to read its current details.
+
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
 
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
@@ -13655,6 +13667,8 @@ paths:
 
         A successful response does not get any content in return.
 
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
+
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
 
@@ -13793,6 +13807,8 @@ paths:
         - A request can contain at most 100 recipients. Duplicate recipients are deduplicated.
 
         A successful response does not get any content in return.
+
+        For more information, see the guide: [Manage suppliers](https://developer.revolut.com/docs/guides/manage-accounts/accounting/manage-suppliers).
 
         ### Required API key permissions
         To call this endpoint, your API key must have the following permissions (scopes):
