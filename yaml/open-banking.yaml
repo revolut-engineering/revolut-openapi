@@ -8599,7 +8599,9 @@ components:
         org_jwks_endpoint:
           type: string
           format: uri
-          description: Public URI endpoint where the [TPP](https://developer.revolut.com/docs/guides/build-banking-apps/glossary) has uploaded their JWKS in JSON format.
+          description: |-
+            Public HTTPS URI endpoint where the [TPP](https://developer.revolut.com/docs/guides/build-banking-apps/glossary) has uploaded their JWKS in JSON format.
+            It must use a hostname (not an IP address) and resolve to public IP addresses only.
         grant_types:
           type: array
           description: |-
@@ -8646,7 +8648,9 @@ components:
         org_jwks_endpoint:
           type: string
           format: uri
-          description: Public URI endpoint where the [TPP](https://developer.revolut.com/docs/guides/build-banking-apps/glossary) has uploaded their JWKS in JSON format.
+          description: |-
+            Public HTTPS URI endpoint where the [TPP](https://developer.revolut.com/docs/guides/build-banking-apps/glossary) has uploaded their JWKS in JSON format.
+            It must use a hostname (not an IP address) and resolve to public IP addresses only.
         org_name:
           type: string
           description: Legal Entity Identifier or other known organisation name.
