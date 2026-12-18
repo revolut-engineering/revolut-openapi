@@ -21630,7 +21630,7 @@
             }
           },
           "400": {
-            "description": "Bad request\n\nFor example:\n- a duplicate `request_id` is being used\n- the specified `charge_bearer` is not supported\n- the exchange reason is required and `exchange_reason_code` is missing\n- the transfer reason is required and `transfer_reason_code` is missing",
+            "description": "Bad request\n\nFor example:\n- a duplicate `request_id` is being used\n- the specified `charge_bearer` is not supported\n- `payment_scheme` is provided for a transfer that is not a SEPA transfer\n- the exchange reason is required and `exchange_reason_code` is missing\n- the transfer reason is required and `transfer_reason_code` is missing",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/Request-Id"
@@ -21656,6 +21656,14 @@
                       "error_id": "6b0f360b-a533-a737-ab12-804f143029a9",
                       "code": 3287,
                       "message": "Specified 'charge_bearer' is not supported for this transaction."
+                    }
+                  },
+                  "payment_scheme_not_applicable": {
+                    "summary": "payment_scheme provided for a non-SEPA transfer",
+                    "value": {
+                      "error_id": "6b0f361e-4d1a-a6c2-b3f4-7e9a52c1d8f0",
+                      "code": 108832,
+                      "message": "Payment scheme is not applicable for this transfer"
                     }
                   },
                   "missing_exchange_reason_code": {
@@ -21702,7 +21710,7 @@
       "post": {
         "summary": "Get an indicative quote for a transfer",
         "operationId": "getIndicativeQuote",
-        "description": "Get a non-binding estimate of fees, the exchange rate, and the expected delivery time for a potential [transfer](https://developer.revolut.com/docs/api/business#create-payment).\nNo money is moved and no resource is created.\n\nThe request mirrors the [`/pay` endpoint](https://developer.revolut.com/docs/api/business#create-payment) that is used to initiate a transfer, but it excludes irrelevant fields that do not affect pricing or delivery time, such as the request ID or reference.\n\nIf the counterparty has multiple payment methods available, for example, 2 accounts, or 1 account and 1 card, you **must specify the account or card** to which you want to transfer the money (`receiver.account_id` or `receiver.card_id` respectively).\nNote that in a single request, you can specify either an account or a card, but not both.\n\n:::note[Sandbox behaviour]\nIn Sandbox, this feature is only available for testing.\nWhile **incomplete** or **invalid requests** will return production-like error responses, **complete and valid requests** in Sandbox do not return real values and `estimated_arrival` will always return `instant`.\n:::\n\nFor more details, see the guides: **Check costs and delivery time before paying** section in [Bank transfers](https://developer.revolut.com/docs/guides/manage-accounts/transfers/bank-transfers#check-costs-and-delivery-time-before-paying) or [Card transfers](https://developer.revolut.com/docs/guides/manage-accounts/transfers/card-transfers#check-costs-and-delivery-time-before-paying).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Transfers** | Payments | Write | `payments:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+        "description": "Get a non-binding estimate of fees, the exchange rate, and the expected delivery time for a potential [transfer](https://developer.revolut.com/docs/api/business#create-payment).\nNo money is moved and no resource is created.\n\nThe request mirrors the [`/pay` endpoint](https://developer.revolut.com/docs/api/business#create-payment) that is used to initiate a transfer (except for the `payment_scheme` parameter), but it excludes irrelevant fields that do not affect pricing or delivery time, such as the request ID or reference.\n\n:::info\nFor SEPA transfers, the quote assumes that the payment scheme is selected automatically. If you explicitly specify a `payment_scheme` when making the transfer, the delivery time might differ from the estimate. For more information, see the `payment_scheme` request parameter in [Create a transfer](https://developer.revolut.com/docs/api/business#create-payment).\n:::\n\nIf the counterparty has multiple payment methods available, for example, 2 accounts, or 1 account and 1 card, you **must specify the account or card** to which you want to transfer the money (`receiver.account_id` or `receiver.card_id` respectively).\nNote that in a single request, you can specify either an account or a card, but not both.\n\n:::note[Sandbox behaviour]\nIn Sandbox, this feature is only available for testing.\nWhile **incomplete** or **invalid requests** will return production-like error responses, **complete and valid requests** in Sandbox do not return real values and `estimated_arrival` will always return `instant`.\n:::\n\nFor more details, see the guides: **Check costs and delivery time before paying** section in [Bank transfers](https://developer.revolut.com/docs/guides/manage-accounts/transfers/bank-transfers#check-costs-and-delivery-time-before-paying) or [Card transfers](https://developer.revolut.com/docs/guides/manage-accounts/transfers/card-transfers#check-costs-and-delivery-time-before-paying).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Transfers** | Payments | Write | `payments:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
         "security": [
           {
             "ApiKey": []
@@ -24746,6 +24754,10 @@
           "prefer_debtor"
         ],
         "description": "The party to which any transaction fees are charged if the resulting transaction route has associated fees: \n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |\n| **`prefer_debtor`** | Selects the SWIFT **OUR** option when available. If the payment doesn't offer the OUR option, this value is ignored and the default fee handling applies — no error `3287` is returned. |\n\n:::note\nSome transactions with fees might not support forced charge bearer selection.\nIf this is the case, the request will return an error.\nThis does **not** apply to `prefer_debtor`, which falls back to default if `debtor` is not available.\n:::"
+      },
+      "PaymentScheme": {
+        "type": "string",
+        "description": "The payment scheme used to route the transfer.\nPossible values are:\n\n| Value | Description |\n| --- | --- |\n| **`sepa_instant`** | Routes the transfer via SEPA Instant. If SEPA Instant is not available for the transfer, the transaction fails. |\n| **`sepa`** | Routes the transfer via regular SEPA. Use this value to force a regular SEPA transfer, for example, when SEPA Instant transfers are failing. |\n\nNew payment schemes may be added.\n\n:::note\n- This field is only applicable to SEPA transfers (EUR payments between SEPA countries). If you provide it for a transfer that is not a SEPA transfer, the request returns error `108832`.\n  To proceed, remove this field from your request and try again.\n- If you don't provide this field for a SEPA transfer, the transfer is first attempted via SEPA Instant. If SEPA Instant is not possible, the transfer is processed as a regular SEPA transfer.\n:::"
       },
       "Counterparty": {
         "type": "object",
@@ -28090,6 +28102,9 @@
           },
           "charge_bearer": {
             "$ref": "#/components/schemas/ChargeBearer"
+          },
+          "payment_scheme": {
+            "$ref": "#/components/schemas/PaymentScheme"
           },
           "transfer_reason_code": {
             "$ref": "#/components/schemas/TransferReasonCode"
